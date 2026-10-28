@@ -1,0 +1,6 @@
+# Compiled output (Eclipse rebuilds this)
+bin/
+*.class
+
+# macOS
+.DS_Store
