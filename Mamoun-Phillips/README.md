@@ -1,19 +1,36 @@
 # CSC-20 with Mamoun/Phillips
 
 - [Week 2 - Review of Java Classes](02%20-%20Week%202%20-%20Review%20of%20Java%20Classes/)
+  - [Lab01 - Integer Array Operations](02%20-%20Week%202%20-%20Review%20of%20Java%20Classes/Lab01%20-%20Integer%20Array%20Operations/) — Get an array’s size and elements, then find the minimum, maximum, and sum.
 - [Week 4 - Review of Parsing and Interpreting](04%20-%20Week%204%20-%20Review%20of%20Parsing%20and%20Interpreting/)
+  - [Lab02 - Movie Record Parsing](04%20-%20Week%204%20-%20Review%20of%20Parsing%20and%20Interpreting/Lab02%20-%20Movie%20Record%20Parsing/) — Use StringTokenizer to read movie titles, years, actors, and runtimes.
 - [Week 5 - Abstraction](05%20-%20Week%205%20-%20Abstraction/)
+  - [Lab03 - Bank Account Interfaces](05%20-%20Week%205%20-%20Abstraction/Lab03%20-%20Bank%20Account%20Interfaces/) — Use Java interfaces to model deposits, withdrawals, and simple interest.
 - [Week 6 - Creating Packages and Importing Classes](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/)
+  - [Lab04 - Arithmetic with Java Packages](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/Lab04%20-%20Arithmetic%20with%20Java%20Packages/) — Put addition, subtraction, multiplication, division, and modulo in separate packages.
+  - [ArrayBasicOps - Matrix Calculator](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/ArrayBasicOps%20-%20Matrix%20Calculator/) — Build a Swing calculator for numerical and string matrices.
+  - [This Java - Constructor Fields and Parameters](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/This%20Java%20-%20Constructor%20Fields%20and%20Parameters.pdf) — Handout on using Java’s this keyword to distinguish fields from constructor parameters.
+  - [TreeTraversalExample - Binary Search Tree and Java this](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/TreeTraversalExample%20-%20Binary%20Search%20Tree%20and%20Java%20this/) — Demonstrate in-order, pre-order, and post-order traversal, plus a runnable node constructor example.
 - [Week 7 - Stacks and Practical Finite State Machines](07%20-%20Week%207%20-%20Stacks%20and%20Practical%20Finite%20State%20Machines/)
+  - [Lab05 - Array-Based Integer Stack](07%20-%20Week%207%20-%20Stacks%20and%20Practical%20Finite%20State%20Machines/Lab05%20-%20Array-Based%20Integer%20Stack/) — Implement StackInt and run the Lab05 test harness.
+  - [PizzaMenu - HTML and JSON Example](07%20-%20Week%207%20-%20Stacks%20and%20Practical%20Finite%20State%20Machines/PizzaMenu%20-%20HTML%20and%20JSON%20Example/) — Load a pizza menu from JSON and render it in HTML.
 - [Week 8 - Introduction to Recursion, Nodes , List and Trees](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/)
 - [Projects 8: Design a Linear regression ML-Object in Java](09%20-%20Projects%208%20-%20Design%20a%20Linear%20regression%20ML-Object%20in%20Java/)
 - [Midterm Exam Nov 2nd 2026](10%20-%20Midterm%20Exam%20Nov%202nd%202026/)
 - [Week 9 - Asymptotic Time Complexity](11%20-%20Week%209%20-%20Asymptotic%20Time%20Complexity/)
+  - [Time Complexity Comparison - O(n x m) and O(n log m)](11%20-%20Week%209%20-%20Asymptotic%20Time%20Complexity/Time%20Complexity%20Comparison%20-%20O%28n%20x%20m%29%20and%20O%28n%20log%20m%29.pdf)
+  - [Lab06 - Canvas Quiz](11%20-%20Week%209%20-%20Asymptotic%20Time%20Complexity/Lab06%20-%20Canvas%20Quiz/)
 - [Projects and Exam Datapoints](12%20-%20Projects%20and%20Exam%20Datapoints/)
 - [Week 10 - Search vs Sort](13%20-%20Week%2010%20-%20Search%20vs%20Sort/)
+  - [Search and Sort - Lecture Slides](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Search%20and%20Sort%20-%20Lecture%20Slides.pdf)
+  - [Lab07 - Linear Search, Selection Sort, and Binary Search](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Lab07%20-%20Linear%20Search%2C%20Selection%20Sort%2C%20and%20Binary%20Search/) — Implement all three algorithms on integer arrays.
+  - [Binary Search and Quick Sort](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Binary%20Search%20and%20Quick%20Sort/) — Implement binary search and quicksort in separate Java classes.
 - [Week 11 - Arrays of Objects / Checkpoint](14%20-%20Week%2011%20-%20Arrays%20of%20Objects%20-%20Checkpoint/)
+  - [Lab08 - ArrayList-Backed String Stack](14%20-%20Week%2011%20-%20Arrays%20of%20Objects%20-%20Checkpoint/Lab08%20-%20ArrayList-Backed%20String%20Stack/) — Implement StackList and test its push, pop, peek, size, and clear operations.
 - [Week 12 - CSH / Recursion / Program Stack](15%20-%20Week%2012%20-%20CSH%20-%20Recursion%20-%20Program%20Stack/)
+  - [Lab09 - Recursive Array Sum and Maximum](15%20-%20Week%2012%20-%20CSH%20-%20Recursion%20-%20Program%20Stack/Lab09%20-%20Recursive%20Array%20Sum%20and%20Maximum/) — Use recursive helpers to compute the sum and maximum of an array.
 - [Week 14 - Iterators with Collections](16%20-%20Week%2014%20-%20Iterators%20with%20Collections/)
+  - [Lab10 - ArrayList and Stack Iterators](16%20-%20Week%2014%20-%20Iterators%20with%20Collections/Lab10%20-%20ArrayList%20and%20Stack%20Iterators/) — Iterate through an ArrayList and visit a stack from top to bottom.
 - [Programming Examples](17%20-%20Programming%20Examples/)
 - [Week 16 - Final Week](18%20-%20Week%2016%20-%20Final%20Week/)
 - [Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API](19%20-%20Object%20Oriented%20Projects%20-%20Speech%20to%20Text%2C%20TTS%2C%20LLM%20API%20and%20Object%2C%20Cloud%20Object%20Googel%20API/)
