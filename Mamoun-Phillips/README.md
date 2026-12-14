@@ -1,8 +1,6 @@
 # CSC-20 with Mamoun/Phillips
 
-- [Week 1 - Syllabus / Introduction](01%20-%20Week%201%20-%20Syllabus%20-%20Introduction/)
 - [Week 2 - Review of Java Classes](02%20-%20Week%202%20-%20Review%20of%20Java%20Classes/)
-- [Week 3 - Checkpoint Exam](03%20-%20Week%203%20-%20Checkpoint%20Exam/)
 - [Week 4 - Review of Parsing and Interpreting](04%20-%20Week%204%20-%20Review%20of%20Parsing%20and%20Interpreting/)
 - [Week 5 - Abstraction](05%20-%20Week%205%20-%20Abstraction/)
 - [Week 6 - Creating Packages and Importing Classes](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/)
