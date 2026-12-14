@@ -13,8 +13,15 @@
   - [TreeTraversalExample - Binary Search Tree and Java this](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/TreeTraversalExample%20-%20Binary%20Search%20Tree%20and%20Java%20this/) — Demonstrate in-order, pre-order, and post-order traversal, plus a runnable node constructor example.
 - [Week 7 - Stacks and Practical Finite State Machines](07%20-%20Week%207%20-%20Stacks%20and%20Practical%20Finite%20State%20Machines/)
   - [Lab05 - Array-Based Integer Stack](07%20-%20Week%207%20-%20Stacks%20and%20Practical%20Finite%20State%20Machines/Lab05%20-%20Array-Based%20Integer%20Stack/) — Implement StackInt and run the Lab05 test harness.
-  - [PizzaMenu - HTML and JSON Example](07%20-%20Week%207%20-%20Stacks%20and%20Practical%20Finite%20State%20Machines/PizzaMenu%20-%20HTML%20and%20JSON%20Example/) — Load a pizza menu from JSON and render it in HTML.
+  - [PizzaMenu - HTML, JSON, and XML](07%20-%20Week%207%20-%20Stacks%20and%20Practical%20Finite%20State%20Machines/PizzaMenu%20-%20HTML%20and%20JSON%20Example/) — View the standalone HTML menu, load it from JSON, or inspect the menu data in XML.
 - [Week 8 - Introduction to Recursion, Nodes , List and Trees](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/)
+  - [Recursion Lecture Slides](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/CSC%2020%20%20Recursion%20slides08-%20Updated%282%29.pptx%20%282%29.pdf)
+  - [Fibonacci Comparison](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/Fibonacci%20Comparison/) — Compare recursive and iterative implementations.
+  - [Tree Traversal Example](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/Tree%20Traversal%20Example/) — Traverse a binary search tree in-order, pre-order, and post-order.
+  - [LinearSearch3D - 3D Array Linear Search](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/LinearSearch3D%20-%203D%20Array%20Linear%20Search/) — Find the first occurrence of an integer and print its three indices.
+  - [Array Search Examples](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/Array%20Search%20Examples/) — Search one-, two-, and three-dimensional arrays.
+  - [Multitasking and Threading - Python Example](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/Multitasking%20and%20Threading-%20python%20Example.pdf)
+  - [Tree in an Array Example](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/TreeInAn%20ArrayExample-2.pdf)
 - [Projects 8: Design a Linear regression ML-Object in Java](09%20-%20Projects%208%20-%20Design%20a%20Linear%20regression%20ML-Object%20in%20Java/)
 - [Midterm Exam Nov 2nd 2026](10%20-%20Midterm%20Exam%20Nov%202nd%202026/)
 - [Week 9 - Asymptotic Time Complexity](11%20-%20Week%209%20-%20Asymptotic%20Time%20Complexity/)
