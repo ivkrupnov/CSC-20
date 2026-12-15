@@ -44,8 +44,12 @@
 - [Projects and Exam Datapoints](12%20-%20Projects%20and%20Exam%20Datapoints/)
 - [Week 10 - Search vs Sort](13%20-%20Week%2010%20-%20Search%20vs%20Sort/)
   - [Search and Sort - Lecture Slides](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Search%20and%20Sort%20-%20Lecture%20Slides.pdf)
+  - [Sorting Extra for Chapter 9 (PowerPoint)](13%20-%20Week%2010%20-%20Search%20vs%20Sort/CSC%2020%20_Sorting_Extra%20for%20Chapter%209%20.pptx)
+  - [Sorting Extra for Chapter 9 (PDF)](13%20-%20Week%2010%20-%20Search%20vs%20Sort/CSC%2020%20_Sorting_Extra%20for%20Chapter%209%20.pptx-1.pdf)
   - [Lab07 - Linear Search, Selection Sort, and Binary Search](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Lab07%20-%20Linear%20Search%2C%20Selection%20Sort%2C%20and%20Binary%20Search/) — Implement all three algorithms on integer arrays.
-  - [Binary Search and Quick Sort](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Binary%20Search%20and%20Quick%20Sort/) — Implement binary search and quicksort in separate Java classes.
+  - [Binary Search and Quick Sort](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Binary%20Search%20and%20Quick%20Sort/) — Implement binary search and quicksort in separate Java classes. [Original repository](https://github.com/ivkrupnov/CSC20-Binary-Serach-And-Quick-Sort)
+  - [BinarySearch](13%20-%20Week%2010%20-%20Search%20vs%20Sort/BinarySearch/) — Print each midpoint while searching for 30 in a sorted array.
+  - [QuickSortExample](13%20-%20Week%2010%20-%20Search%20vs%20Sort/QuickSortExample/) — Print each pivot and the array after each partition.
   - [Find with Swing](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Find%20with%20Swing/) — Find the index of an integer in an array using a Swing search box.
   - [LinkedListSearchNodes](13%20-%20Week%2010%20-%20Search%20vs%20Sort/LinkedListSearchNodes/) — Build a linked list from custom nodes and follow each link to find a character.
   - [LinkListExample 1](13%20-%20Week%2010%20-%20Search%20vs%20Sort/LinkListExample%201/) — Search for a character in Java’s `LinkedList` containing A through E.
