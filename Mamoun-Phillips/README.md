@@ -18,11 +18,15 @@
   - [Recursion Lecture Slides](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/CSC%2020%20%20Recursion%20slides08-%20Updated%282%29.pptx%20%282%29.pdf)
   - [Fibonacci Comparison](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/Fibonacci%20Comparison/) — Compare recursive and iterative implementations.
   - [Tree Traversal Example](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/Tree%20Traversal%20Example/) — Traverse a binary search tree in-order, pre-order, and post-order.
+  - [Tree Traversal important for Exam](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/Tree%20Traversal%20important%20for%20Exam/) — Print all three traversal orders or watch them step by step in Swing. [Original repository](https://github.com/ivkrupnov/CSC20-Tree-Traversal)
   - [LinearSearch3D - 3D Array Linear Search](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/LinearSearch3D%20-%203D%20Array%20Linear%20Search/) — Find the first occurrence of an integer and print its three indices.
   - [Array Search Examples](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/Array%20Search%20Examples/) — Search one-, two-, and three-dimensional arrays.
   - [Multitasking and Threading - Python Example](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/Multitasking%20and%20Threading-%20python%20Example.pdf)
   - [Tree in an Array Example](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/TreeInAn%20ArrayExample-2.pdf)
 - [Projects 8: Design a Linear regression ML-Object in Java](09%20-%20Projects%208%20-%20Design%20a%20Linear%20regression%20ML-Object%20in%20Java/)
+  - [ExcelData](09%20-%20Projects%208%20-%20Design%20a%20Linear%20regression%20ML-Object%20in%20Java/ExcelData/) — Add sample student records to an Excel workbook and read them back.
+  - [CSC 120 - JSON as Object and ML-1.pdf](09%20-%20Projects%208%20-%20Design%20a%20Linear%20regression%20ML-Object%20in%20Java/CSC%20120%20-%20JSON%20as%20Object%20and%20ML-1.pdf)
+  - [DocMamounP](09%20-%20Projects%208%20-%20Design%20a%20Linear%20regression%20ML-Object%20in%20Java/DocMamounP/) — Use linear regression to predict home prices from floor area.
 - [Midterm Exam Nov 2nd 2026](10%20-%20Midterm%20Exam%20Nov%202nd%202026/)
 - [Week 9 - Asymptotic Time Complexity](11%20-%20Week%209%20-%20Asymptotic%20Time%20Complexity/)
   - [Time Complexity Comparison - O(n x m) and O(n log m)](11%20-%20Week%209%20-%20Asymptotic%20Time%20Complexity/Time%20Complexity%20Comparison%20-%20O%28n%20x%20m%29%20and%20O%28n%20log%20m%29.pdf)
