@@ -68,6 +68,17 @@
 - [Week 14 - Iterators with Collections](16%20-%20Week%2014%20-%20Iterators%20with%20Collections/)
   - [Lab10 - ArrayList and Stack Iterators](16%20-%20Week%2014%20-%20Iterators%20with%20Collections/Lab10%20-%20ArrayList%20and%20Stack%20Iterators/) — Iterate through an ArrayList and visit a stack from top to bottom.
 - [Programming Examples](17%20-%20Programming%20Examples/)
+  - [CompareTwoTrees](17%20-%20Programming%20Examples/CompareTwoTrees/) — Compare two binary trees recursively to check that their shapes and node values match.
+  - [BinaryOptimizationDemo](17%20-%20Programming%20Examples/BinaryOptimizationDemo/) — Compare multiplication by 16 with a left shift and test odd or even numbers with a bit mask.
+  - [FSM Context](17%20-%20Programming%20Examples/FSM%20Context/) — Switch between teacher, student, and admin views and try the two-question student quiz.
+  - [Iteration Example 1](17%20-%20Programming%20Examples/Iteration%20Example%201/) — Print preorder, inorder, and postorder traversals of a binary tree stored in an array.
+  - [Iteration Example 2- GUI](17%20-%20Programming%20Examples/Iteration%20Example%202-%20GUI/) — Draw the tree and show the rule and visit order for each traversal.
+  - [Iteration Example 2- GUI-2](17%20-%20Programming%20Examples/Iteration%20Example%202-%20GUI-2/) — This version lacks `TreeData.getTree()`. Use the preceding GUI to run the example.
+  - [HeapifyGUI](17%20-%20Programming%20Examples/HeapifyGUI/) — Step through the comparisons and swaps that turn an array into a min-heap.
+  - [Speech2TextPython OOP Example Mamoun](17%20-%20Programming%20Examples/Speech2TextPython%20OOP%20Example%20Mamoun/) — List microphones, record a five-second audio clip, and transcribe speech.
+  - [Web Service add two numbers with Text](17%20-%20Programming%20Examples/Web%20Service%20add%20two%20numbers%20with%20Text/) — Send two numbers and a message to a Flask endpoint and get their sum and a timestamped reply.
+  - [Develop a Java application for Two-Dimensional Array Operations and Matrix Processing](17%20-%20Programming%20Examples/Assignment.pdf)
+  - [MatrixProcessingExample1](17%20-%20Programming%20Examples/MatrixProcessingExample1/) — Add, subtract, and multiply matrices, then slide a 3 × 3 filter across a 5 × 5 matrix.
 - [Week 16 - Final Week](18%20-%20Week%2016%20-%20Final%20Week/)
 - [Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API](19%20-%20Object%20Oriented%20Projects%20-%20Speech%20to%20Text%2C%20TTS%2C%20LLM%20API%20and%20Object%2C%20Cloud%20Object%20Googel%20API/)
 - [Projects: OOP Web Application Concepts](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/)
