@@ -1,0 +1,67 @@
+{
+    "folders": [
+        { "path": "Java_Client" },
+        { "path": "Python_Flask_Server" }
+    ],
+    "settings": {
+        "files.exclude": {
+            "**/*.class": true,
+            "**/__pycache__": true,
+            "**/.venv": true
+        }
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Create Python environment",
+                "hide": true,
+                "type": "process",
+                "command": "python3",
+                "windows": { "command": "py" },
+                "args": ["-m", "venv", ".venv"],
+                "options": { "cwd": "${workspaceFolder:Python_Flask_Server}" },
+                "problemMatcher": []
+            },
+            {
+                "label": "1. Set up Flask",
+                "dependsOn": "Create Python environment",
+                "type": "process",
+                "command": "${workspaceFolder:Python_Flask_Server}/.venv/bin/python",
+                "windows": { "command": "${workspaceFolder:Python_Flask_Server}/.venv/Scripts/python.exe" },
+                "args": ["-m", "pip", "install", "-r", "requirements.txt"],
+                "options": { "cwd": "${workspaceFolder:Python_Flask_Server}" },
+                "problemMatcher": []
+            },
+            {
+                "label": "2. Start Flask",
+                "type": "process",
+                "command": "${workspaceFolder:Python_Flask_Server}/.venv/bin/python",
+                "windows": { "command": "${workspaceFolder:Python_Flask_Server}/.venv/Scripts/python.exe" },
+                "args": ["app.py"],
+                "options": { "cwd": "${workspaceFolder:Python_Flask_Server}" },
+                "presentation": { "panel": "dedicated" },
+                "problemMatcher": []
+            },
+            {
+                "label": "Compile Java client",
+                "hide": true,
+                "type": "process",
+                "command": "javac",
+                "args": ["JavaWebServiceClient.java"],
+                "options": { "cwd": "${workspaceFolder:Java_Client}" },
+                "problemMatcher": []
+            },
+            {
+                "label": "3. Run Java client",
+                "dependsOn": "Compile Java client",
+                "type": "process",
+                "command": "java",
+                "args": ["JavaWebServiceClient"],
+                "options": { "cwd": "${workspaceFolder:Java_Client}" },
+                "presentation": { "panel": "dedicated", "clear": true },
+                "problemMatcher": []
+            }
+        ]
+    }
+}

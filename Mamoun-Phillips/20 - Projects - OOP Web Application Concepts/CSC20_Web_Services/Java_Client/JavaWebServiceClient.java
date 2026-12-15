@@ -1,0 +1,71 @@
+import java.net.URI;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+
+public class JavaWebServiceClient {
+    // Assumes a server listening on this host/port with /add
+    private static final String BASE_URL = "http://127.0.0.1:3000";
+    private static final HttpClient client = HttpClient.newHttpClient();
+
+    // Sends values via GET query parameters
+    public static void sendDataGet(double firstNumber, double secondNumber, String comment) {
+        try {
+            String encodedComment = URLEncoder.encode(comment, StandardCharsets.UTF_8);
+            String url = BASE_URL + "/add?firstNumber=" + firstNumber
+                    + "&secondNumber=" + secondNumber + "&comment=" + encodedComment;
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(url))
+                    .GET().build();
+
+            HttpResponse<String> response = client.send(request,
+                    HttpResponse.BodyHandlers.ofString());
+            System.out.println("\n===== GET RESPONSE (HTTP " + response.statusCode() + ") =====");
+            System.out.println(response.body());
+        } catch (Exception e) {
+            System.err.println("GET error: " + e.getMessage());
+        }
+    }
+
+    // Sends values via POST JSON body
+    public static void sendDataPost(double firstNumber, double secondNumber, String comment) {
+        try {
+            String json = "{\"firstNumber\":" + firstNumber
+                    + ",\"secondNumber\":" + secondNumber
+                    + ",\"comment\":\"" + escapeJson(comment) + "\"}";
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(BASE_URL + "/add"))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(json))
+                    .build();
+
+            HttpResponse<String> response = client.send(request,
+                    HttpResponse.BodyHandlers.ofString());
+            System.out.println("\n===== POST RESPONSE (HTTP " + response.statusCode() + ") =====");
+            System.out.println(response.body());
+        } catch (Exception e) {
+            System.err.println("POST error: " + e.getMessage());
+        }
+    }
+
+    private static String escapeJson(String text) {
+        return text.replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r");
+    }
+
+    public static void main(String[] args) {
+        double firstNumber = 10;
+        double secondNumber = 20;
+        String comment = "Hello from Java client";
+
+        // Run either Flask or Spring server at 127.0.0.1:3000 before testing.
+        sendDataGet(firstNumber, secondNumber, comment);
+        sendDataPost(firstNumber, secondNumber, comment);
+    }
+}

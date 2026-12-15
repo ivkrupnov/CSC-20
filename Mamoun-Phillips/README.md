@@ -98,3 +98,14 @@
   - [Create an Application that Add two numbers with Python and Flask Webservices API-JSON -Microservice](19%20-%20Object%20Oriented%20Projects%20-%20Speech%20to%20Text%2C%20TTS%2C%20LLM%20API%20and%20Object%2C%20Cloud%20Object%20Googel%20API/CSC-20-Calculator-Projects/CSC-20%20Addition%20of%20Two%20Numbers%20Python/app.py) — Send two numbers to `/add` with GET or POST and receive a JSON result.
   - [JSON Web Token (JWT).pdf](19%20-%20Object%20Oriented%20Projects%20-%20Speech%20to%20Text%2C%20TTS%2C%20LLM%20API%20and%20Object%2C%20Cloud%20Object%20Googel%20API/JSON%20Web%20Token%20%28JWT%29.pdf)
 - [Projects: OOP Web Application Concepts](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/)
+  - [Java Application to Call a Web Service Using GET and POST-1.pdf](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/Java%20Application%20to%20Call%20a%20Web%20Service%20Using%20GET%20and%20POST-1.pdf)
+  - [Python_Flask_Server](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/CSC20_Web_Services/Python_Flask_Server/) — Add two numbers in Flask and return the sum and comment as JSON.
+  - [Java_Client](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/CSC20_Web_Services/Java_Client/) — Send the same inputs as GET query parameters and a POST JSON body.
+  - [Java_Local_Function](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/Java_Local_Function/) — Call a Java method directly to add 10 and 20 without starting a server.
+  - [Java_SpringBoot_Server](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/Java_SpringBoot_Server/) — Handle GET and POST at `/add` with a Java Spring Boot controller.
+  - [TypeScript_Node_Express_Server](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/TypeScript_Node_Express_Server/) — Validate the inputs and return the result from an Express server.
+  - [Run the Java Client against any of the Servers for Web Services](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/CSC20_Web_Services/) — Run the Java client with Flask in VS Code and compare both responses with the saved output.
+  - [Adding2NumbersWith Message.ipynb](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/Adding2NumbersWith%20Message.ipynb) — Run a separate Flask endpoint that returns the sum and a timestamped message.
+  - [request.json](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/request.json) — Send 7, 2, and `Hello!` to the notebook. The expected answer is 9.
+  - [slides13 Maps Set Hash TreeSet and TreeMap slides13.pptx-1.pdf](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/slides13%20Maps%20Set%20Hash%20TreeSet%20and%20TreeMap%20slides13.pptx-1.pdf)
+  - [Convolutions CSC 20- CSC 130 .pdf](20%20-%20Projects%20-%20OOP%20Web%20Application%20Concepts/Convolutions%20CSC%2020-%20CSC%20130%20.pdf)
