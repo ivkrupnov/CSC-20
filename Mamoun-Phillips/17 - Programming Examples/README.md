@@ -20,3 +20,4 @@ Compile each Java example separately. Several projects use the class name `Main`
 
 - [Assignment.pdf](Assignment.pdf) describes the five operations and shows how to calculate each result.
 - [MatrixProcessingExample1](MatrixProcessingExample1/) includes the Java source and instructions for running the example.
+- [Week 16 solution](../18%20-%20Week%2016%20-%20Final%20Week/Develop%20a%20Java%20application%20for%20Two-Dimensional%20Array%20Operations%20and%20Matrix%20Processing/) runs the assignment examples and accepts custom matrices.

@@ -42,6 +42,16 @@
   - [Time Complexity Comparison - O(n x m) and O(n log m)](11%20-%20Week%209%20-%20Asymptotic%20Time%20Complexity/Time%20Complexity%20Comparison%20-%20O%28n%20x%20m%29%20and%20O%28n%20log%20m%29.pdf)
   - [Lab06 - Canvas Quiz](11%20-%20Week%209%20-%20Asymptotic%20Time%20Complexity/Lab06%20-%20Canvas%20Quiz/) — Review ten questions on Big-O notation, worst-case analysis, and array operations.
 - [Projects and Exam Datapoints](12%20-%20Projects%20and%20Exam%20Datapoints/)
+  - [Find with Swing](12%20-%20Projects%20and%20Exam%20Datapoints/Find%20with%20Swing/) — Find the index of an integer in an array using a Swing search box.
+  - [LinkedListSearchNodes](12%20-%20Projects%20and%20Exam%20Datapoints/LinkedListSearchNodes/) — Build a linked list from custom nodes and follow each link to find a character.
+  - [LinkListExample 1](12%20-%20Projects%20and%20Exam%20Datapoints/LinkListExample%201/) — Search for a character in Java’s `LinkedList` containing A through E.
+  - [OComplexityExamples](12%20-%20Projects%20and%20Exam%20Datapoints/OComplexityExamples/) — Compare iteration counts and Big-O bounds for eight loop patterns in the console.
+  - [OComplexityExamplesGUI](12%20-%20Projects%20and%20Exam%20Datapoints/OComplexityExamplesGUI/) — Change the inputs in Swing and compare loop code, output, and complexity.
+  - [PolymorphicExample1](12%20-%20Projects%20and%20Exam%20Datapoints/PolymorphicExample1/) — Call `sound()` on a dog and a cat through the same `Animal` reference.
+  - [SimpleNestedLoopExample](12%20-%20Projects%20and%20Exam%20Datapoints/SimpleNestedLoopExample/) — Trace two loop counters and count the inner loop’s executions.
+  - [Test Stack 1](12%20-%20Projects%20and%20Exam%20Datapoints/Test%20Stack%201/) — Practice stack operations, test overflow and underflow, and check balanced parentheses.
+  - [Test Stack 2 GUI](12%20-%20Projects%20and%20Exam%20Datapoints/Test%20Stack%202%20GUI/) — Push, pop, peek, and clear strings in a Swing stack with a chosen capacity.
+  - [TOH](12%20-%20Projects%20and%20Exam%20Datapoints/TOH/) — Trace the seven moves that solve the Tower of Hanoi for three disks.
 - [Week 10 - Search vs Sort](13%20-%20Week%2010%20-%20Search%20vs%20Sort/)
   - [Search and Sort - Lecture Slides](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Search%20and%20Sort%20-%20Lecture%20Slides.pdf)
   - [Sorting Extra for Chapter 9 (PowerPoint)](13%20-%20Week%2010%20-%20Search%20vs%20Sort/CSC%2020%20_Sorting_Extra%20for%20Chapter%209%20.pptx)
@@ -50,17 +60,8 @@
   - [Binary Search and Quick Sort](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Binary%20Search%20and%20Quick%20Sort/) — Implement binary search and quicksort in separate Java classes. [Original repository](https://github.com/ivkrupnov/CSC20-Binary-Serach-And-Quick-Sort)
   - [BinarySearch](13%20-%20Week%2010%20-%20Search%20vs%20Sort/BinarySearch/) — Print each midpoint while searching for 30 in a sorted array.
   - [QuickSortExample](13%20-%20Week%2010%20-%20Search%20vs%20Sort/QuickSortExample/) — Print each pivot and the array after each partition.
-  - [Find with Swing](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Find%20with%20Swing/) — Find the index of an integer in an array using a Swing search box.
-  - [LinkedListSearchNodes](13%20-%20Week%2010%20-%20Search%20vs%20Sort/LinkedListSearchNodes/) — Build a linked list from custom nodes and follow each link to find a character.
-  - [LinkListExample 1](13%20-%20Week%2010%20-%20Search%20vs%20Sort/LinkListExample%201/) — Search for a character in Java’s `LinkedList` containing A through E.
-  - [OComplexityExamples](13%20-%20Week%2010%20-%20Search%20vs%20Sort/OComplexityExamples/) — Compare iteration counts and Big-O bounds for eight loop patterns in the console.
-  - [OComplexityExamplesGUI](13%20-%20Week%2010%20-%20Search%20vs%20Sort/OComplexityExamplesGUI/) — Change the inputs in Swing and compare loop code, output, and complexity.
-  - [PolymorphicExample1](13%20-%20Week%2010%20-%20Search%20vs%20Sort/PolymorphicExample1/) — Call `sound()` on a dog and a cat through the same `Animal` reference.
-  - [SimpleNestedLoopExample](13%20-%20Week%2010%20-%20Search%20vs%20Sort/SimpleNestedLoopExample/) — Trace two loop counters and count the inner loop’s executions.
-  - [Test Stack 1](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Test%20Stack%201/) — Practice stack operations, test overflow and underflow, and check balanced parentheses.
-  - [Test Stack 2 GUI](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Test%20Stack%202%20GUI/) — Push, pop, peek, and clear strings in a Swing stack with a chosen capacity.
-  - [TOH](13%20-%20Week%2010%20-%20Search%20vs%20Sort/TOH/) — Trace the seven moves that solve the Tower of Hanoi for three disks.
   - [Trace code Example](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Trace%20code%20Example/) — Trace two recursive calls and check the exact console output.
+  - [Projects and Exam Datapoints](12%20-%20Projects%20and%20Exam%20Datapoints/) — Ten related Java examples for exam review.
 - [Week 11 - Arrays of Objects / Checkpoint](14%20-%20Week%2011%20-%20Arrays%20of%20Objects%20-%20Checkpoint/)
   - [Lab08 - ArrayList-Backed String Stack](14%20-%20Week%2011%20-%20Arrays%20of%20Objects%20-%20Checkpoint/Lab08%20-%20ArrayList-Backed%20String%20Stack/) — Implement StackList and test its push, pop, peek, size, and clear operations.
 - [Week 12 - CSH / Recursion / Program Stack](15%20-%20Week%2012%20-%20CSH%20-%20Recursion%20-%20Program%20Stack/)
@@ -83,6 +84,7 @@
   - [CSC 20 -OOP and Programing concepts-simple Data Structures Assessment.pdf](18%20-%20Week%2016%20-%20Final%20Week/CSC%2020%20-OOP%20and%20Programing%20concepts-simple%20Data%20Structures%20Assessment.pdf) — Review the oral exam rubric, scoring criteria, and sample interview questions.
   - [LinkedListSearchNodes](18%20-%20Week%2016%20-%20Final%20Week/LinkedListSearchNodes/) — Follow the links between nodes to search for a character from A through E.
   - [MatrixProcessingExample1](18%20-%20Week%2016%20-%20Final%20Week/MatrixProcessingExample1/) — Practice matrix addition, subtraction, both types of multiplication, and convolution.
+  - [Develop a Java application for Two-Dimensional Array Operations and Matrix Processing](18%20-%20Week%2016%20-%20Final%20Week/Develop%20a%20Java%20application%20for%20Two-Dimensional%20Array%20Operations%20and%20Matrix%20Processing/) — Run the five examples or enter your own matrices in the console or Swing calculator.
 - [Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API](19%20-%20Object%20Oriented%20Projects%20-%20Speech%20to%20Text%2C%20TTS%2C%20LLM%20API%20and%20Object%2C%20Cloud%20Object%20Googel%20API/)
   - [Java_OOP_SingleFile_Main](19%20-%20Object%20Oriented%20Projects%20-%20Speech%20to%20Text%2C%20TTS%2C%20LLM%20API%20and%20Object%2C%20Cloud%20Object%20Googel%20API/Java_OOP_SingleFile_Main/) — Create a course section, assign a teacher, and print five students using one Java file.
   - [Java_OOP_Student_Teacher_CourseSection](19%20-%20Object%20Oriented%20Projects%20-%20Speech%20to%20Text%2C%20TTS%2C%20LLM%20API%20and%20Object%2C%20Cloud%20Object%20Googel%20API/Java_OOP_Student_Teacher_CourseSection/) — Build the same roster with separate classes and an `ArrayList` of students.
