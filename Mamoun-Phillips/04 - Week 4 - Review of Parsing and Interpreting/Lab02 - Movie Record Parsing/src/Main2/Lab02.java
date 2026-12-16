@@ -9,14 +9,10 @@
  *    the year to int and the runtime to float, stores each field in its own
  *    PARALLEL array, then prints the four lists (titles, years, stars, runtimes).
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "Lab02 - Movie Record Parsing".
- *    2. Open src/Main2/Lab02.java and click "Run" above main().
- *
- *  HOW TO RUN IN A TERMINAL (package Main2 -> run from src/)
- *    cd "Lab02 - Movie Record Parsing/src"
- *    javac Main2/Lab02.java
- *    java Main2.Lab02
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/04 - Week 4 - Review of Parsing and Interpreting/Lab02 - Movie Record Parsing"
+ *    javac -d out src/Main2/*.java
+ *    java -cp out Main2.Lab02
  *
  *  DATA STRUCTURE : PARALLEL ARRAYS - titles[i], years[i], stars[i] and
  *                   runtimes[i] all describe the SAME movie i.

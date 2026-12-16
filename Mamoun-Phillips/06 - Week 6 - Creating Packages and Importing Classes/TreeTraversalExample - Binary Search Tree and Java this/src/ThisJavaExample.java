@@ -9,15 +9,10 @@
  *        null
  *        null
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "TreeTraversalExample - Binary Search
- *       Tree and Java this" (the folder that contains src/).
- *    2. Open src/ThisJavaExample.java and click "Run" above main().
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd src
- *    javac ThisJavaExample.java
- *    java ThisJavaExample
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/06 - Week 6 - Creating Packages and Importing Classes/TreeTraversalExample - Binary Search Tree and Java this"
+ *    javac -d out src/*.java
+ *    java -cp out ThisJavaExample
  *
  *  KEY IDEA - SHADOWING
  *    Inside Node(int key), the PARAMETER 'key' hides the FIELD 'key'.

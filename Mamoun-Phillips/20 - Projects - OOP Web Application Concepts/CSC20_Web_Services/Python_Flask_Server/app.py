@@ -7,16 +7,12 @@
 #    and replies with JSON: {"firstNumber":..,"secondNumber":..,"sum":..,"comment":..}
 #    ../Java_Client/JavaWebServiceClient.java calls this server.
 #
-#  HOW TO RUN IN VS CODE
-#    Easiest: open ../CSC20.code-workspace, then Terminal > Run Task... >
-#      "1. Set up Flask" (once) and "2. Start Flask".
-#    Manual (Terminal in this folder):
-#      python3 -m venv .venv
-#      source .venv/bin/activate                  (Windows: .venv\Scripts\activate)
-#      python -m pip install -r requirements.txt
-#      python app.py
-#    Test in a browser: http://127.0.0.1:3000/add?firstNumber=10&secondNumber=20&comment=Hello
-#    Stop with Ctrl+C.
+#  TERMINAL (from the CSC-20 folder; one-time .venv setup is in requirements.txt):
+#    source .venv/bin/activate
+#    cd "Mamoun-Phillips/20 - Projects - OOP Web Application Concepts/CSC20_Web_Services/Python_Flask_Server"
+#    python app.py
+#  TEST (in a second terminal):
+#    curl "http://127.0.0.1:3000/add?firstNumber=10&secondNumber=20&comment=Hello"
 #
 #  ERROR HANDLING: missing number -> 400, non-number -> 400, bad JSON -> 400. Each request is O(1).
 # =====================================================================================

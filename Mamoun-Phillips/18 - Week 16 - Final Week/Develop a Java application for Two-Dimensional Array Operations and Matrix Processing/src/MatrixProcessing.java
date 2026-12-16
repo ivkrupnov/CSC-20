@@ -18,10 +18,12 @@
  *    A 2-D array fits because a matrix is a grid: we can jump straight to any cell
  *    by its (row, column) index in O(1) time.
  *
- *  HOW TO RUN (see README.md in this folder for the full steps)
- *    This file has no main(). Run Main.java instead:
- *      VS Code: open THIS project folder, open src/Main.java, click "Run" above main().
- *      Terminal: javac -encoding UTF-8 -d out src/*.java   then   java -cp out Main
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/18 - Week 16 - Final Week/Develop a Java application for Two-Dimensional Array Operations and Matrix Processing"
+ *    javac -d out src/*.java
+ *    java -cp out Main10
+ *    java -cp out Main10 --menu
+ *    java -cp out Main10 --gui
  *
  *  TIME COMPLEXITY SUMMARY (r = rows, c = columns)
  *    add / subtract / cell-by-cell multiply ....... O(r * c)   (visit each cell once)

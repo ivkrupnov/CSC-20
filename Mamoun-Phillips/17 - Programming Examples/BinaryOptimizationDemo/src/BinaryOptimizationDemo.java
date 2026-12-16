@@ -9,14 +9,10 @@
  *       numbers and 0 for even numbers, so n & 1 gives the same as n % 2
  *       (for n >= 0).
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "BinaryOptimizationDemo".
- *    2. Open src/BinaryOptimizationDemo.java and click "Run" above main().
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd BinaryOptimizationDemo/src
- *    javac BinaryOptimizationDemo.java
- *    java BinaryOptimizationDemo
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/17 - Programming Examples/BinaryOptimizationDemo"
+ *    javac -d out src/*.java
+ *    java -cp out BinaryOptimizationDemo
  *
  *  EXPECTED OUTPUT
  *    a = 2,  Binary of a: 10

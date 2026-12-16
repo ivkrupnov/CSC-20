@@ -15,7 +15,10 @@
  *  EMPTY STACK: pop() and peek() return the String "Empty" instead of
  *  throwing IndexOutOfBoundsException.
  *
- *  Run it from Lab08.java - this class has no main().
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/14 - Week 11 - Arrays of Objects - Checkpoint/Lab08 - ArrayList-Backed String Stack"
+ *    javac -d out src/Main/*.java
+ *    java -cp out Main.Lab08
  * ============================================================================
  */
 package Main;                                             // same package as Lab08

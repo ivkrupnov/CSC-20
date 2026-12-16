@@ -1,10 +1,10 @@
 /*
  * =====================================================================================
  *  (same file as Midterm Q2 - OComplexityExamplesGUI)
- *  HOW TO RUN IN VS CODE
- *    Open the OComplexityExamplesGUI folder, open src/ComplexityExamplesGUI.java, click "Run".
- *    Pick an example in the drop-down, type n and m, click "Run Example".
- *  TERMINAL:  javac -encoding UTF-8 -d out src/*.java   then   java -cp out ComplexityExamplesGUI
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/10 - Midterm Exam Nov 2nd 2026/Q2- OComplexityExamplesGUI"
+ *    javac -d out src/*.java
+ *    java -cp out ComplexityExamplesGUI
  *
  *  HOW IT WORKS (event flow)
  *    - The "examples" array holds 8 Example OBJECTS; each stores a title, the loop code

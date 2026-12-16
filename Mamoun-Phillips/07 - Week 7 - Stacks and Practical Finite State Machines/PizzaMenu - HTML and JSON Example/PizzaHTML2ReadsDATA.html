@@ -13,14 +13,10 @@
      PizzaHTML2ReadsDATA.html THIS page: loads the JSON with fetch() and
                               generates the HTML at run time
 
-   HOW TO RUN IN VS CODE
-     Browsers block fetch() for pages opened as file://, so serve the folder:
-     Option A (Live Server extension): right-click this file > "Open with
-              Live Server".
-     Option B (terminal in this folder):
-              python3 -m http.server 8000
-              then open http://localhost:8000/PizzaHTML2ReadsDATA.html
-     pizza_menu.html (the static version) can simply be double-clicked.
+   TERMINAL (from the CSC-20 folder):
+     cd "Mamoun-Phillips/07 - Week 7 - Stacks and Practical Finite State Machines/PizzaMenu - HTML and JSON Example"
+     python3 -m http.server 8000
+   then open http://localhost:8000/PizzaHTML2ReadsDATA.html
 
    HOW IT WORKS (script at the bottom of the page)
      1. On page load, loadJson("./pizza_menu.json") runs.

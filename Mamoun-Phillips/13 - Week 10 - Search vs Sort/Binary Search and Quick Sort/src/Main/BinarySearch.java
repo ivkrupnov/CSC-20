@@ -2,10 +2,10 @@
  * =====================================================================================
  *  BinarySearch.java  -  iterative binary search on a sorted int array
  * =====================================================================================
- *  HOW TO RUN IN VS CODE
- *    Open the "Binary Search and Quick Sort" folder, open src/Main/BinarySearch.java,
- *    click "Run" above main().
- *  TERMINAL:  javac -d bin src/Main/*.java   then   java -cp bin Main.BinarySearch
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/13 - Week 10 - Search vs Sort/Binary Search and Quick Sort"
+ *    javac -d out src/Main/*.java
+ *    java -cp out Main.BinarySearch
  *  OUTPUT:  0  3  -1
  *
  *  WHY SORTED? Binary search decides "go left or go right" by comparing with the middle.

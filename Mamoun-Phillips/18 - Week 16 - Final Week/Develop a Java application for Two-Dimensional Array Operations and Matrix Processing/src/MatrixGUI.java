@@ -6,13 +6,13 @@
  *    Shows a window with: an Operation drop-down, two editable text boxes (Matrix A and
  *    Matrix B / Filter), a read-only Result box, and a Calculate button.
  *    When the user clicks Calculate, calculateResult() reads the two text boxes, turns
- *    them into int[][] with Main.parseMatrix, runs the chosen Main.Operation, and shows
+ *    them into int[][] with Main10.parseMatrix, runs the chosen Main10.Operation, and shows
  *    the answer. It uses the SAME math as the console version (MatrixProcessing).
  *
- *  HOW TO RUN IN VS CODE
- *    Open this project folder, open src/MatrixGUI.java, click "Run" above main().
- *    (or run Main with the argument --gui).  Terminal:
- *      javac -encoding UTF-8 -d out src/*.java   then   java -cp out MatrixGUI
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/18 - Week 16 - Final Week/Develop a Java application for Two-Dimensional Array Operations and Matrix Processing"
+ *    javac -d out src/*.java
+ *    java -cp out MatrixGUI
  *
  *  OOP / EVENT CONCEPTS (good exam talking points)
  *    - MatrixGUI "extends JPanel": it IS a panel (inheritance), so it can be put in a window.
@@ -36,7 +36,7 @@ public final class MatrixGUI extends JPanel {                      // final = no
     private static final Color ERROR = new Color(165, 48, 35);     // red used for error messages
 
     // ---------- FIELDS: the widgets this object owns (its "state") ----------
-    private final JComboBox<Main.Operation> operation = new JComboBox<>(Main.Operation.values()); // drop-down listing all 6 operations
+    private final JComboBox<Main10.Operation> operation = new JComboBox<>(Main10.Operation.values()); // drop-down listing all 6 operations
     private final JTextArea left = new JTextArea();                // editable box for Matrix A
     private final JTextArea right = new JTextArea();               // editable box for Matrix B or the filter
     private final JTextArea result = new JTextArea();              // read-only box that shows the answer
@@ -124,13 +124,13 @@ public final class MatrixGUI extends JPanel {                      // final = no
     }
 
     /** Returns the Operation object currently picked in the drop-down. */
-    private Main.Operation selected() {
-        return (Main.Operation) operation.getSelectedItem();       // getSelectedItem() returns Object, so cast it
+    private Main10.Operation selected() {
+        return (Main10.Operation) operation.getSelectedItem();       // getSelectedItem() returns Object, so cast it
     }
 
     /** Puts the chosen operation's example matrices into the boxes and calculates them. */
     private void loadExample() {
-        Main.Operation op = selected();                            // which operation is selected?
+        Main10.Operation op = selected();                            // which operation is selected?
         rightTitle.setText(op.secondLabel());                      // "Matrix B" or "Filter"
         left.setText(MatrixProcessing.formatMatrix(op.first));     // show example A as text
         right.setText(MatrixProcessing.formatMatrix(op.second));   // show example B / filter as text
@@ -156,17 +156,17 @@ public final class MatrixGUI extends JPanel {                      // final = no
         clearResult();                                             // start from a clean state
         String input = "Matrix A";                                 // remembers which step we are on, for error messages
         try {
-            int[][] a = Main.parseMatrix(left.getText());          // text in the left box -> 2-D array
+            int[][] a = Main10.parseMatrix(left.getText());          // text in the left box -> 2-D array
             input = rightTitle.getText();                          // now we are parsing the right box
-            int[][] b = Main.parseMatrix(right.getText());         // text in the right box -> 2-D array
+            int[][] b = Main10.parseMatrix(right.getText());         // text in the right box -> 2-D array
             input = "Dimensions";                                  // now any error is about mismatched sizes
             int[][] answer = selected().calculate(a, b);           // run add / subtract / multiply / convolution
             result.setText(MatrixProcessing.formatMatrix(answer)); // show the answer as a lined-up grid
             result.setCaretPosition(0);                            // scroll result to the top
-            resultTitle.setText("Result   " + Main.size(answer));  // e.g. "Result   3 x 3"
+            resultTitle.setText("Result   " + Main10.size(answer));  // e.g. "Result   3 x 3"
             status.setForeground(GREEN);                           // success colour
-            status.setText("Matrix A   " + Main.size(a) + "       " + rightTitle.getText()
-                    + "   " + Main.size(b) + "       Result   " + Main.size(answer)); // summary of all sizes
+            status.setText("Matrix A   " + Main10.size(a) + "       " + rightTitle.getText()
+                    + "   " + Main10.size(b) + "       Result   " + Main10.size(answer)); // summary of all sizes
         } catch (IllegalArgumentException ex) {                    // bad number, uneven rows, or wrong sizes
             status.setForeground(ERROR);                           // red
             status.setText(input + "  —  " + ex.getMessage());     // e.g. "Matrix A - Row 2 needs 3 values."

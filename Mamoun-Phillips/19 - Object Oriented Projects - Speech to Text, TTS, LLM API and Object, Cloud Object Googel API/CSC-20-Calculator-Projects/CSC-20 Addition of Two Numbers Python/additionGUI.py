@@ -1,13 +1,11 @@
 # This file builds the desktop calculator window with Tkinter.
-# Run from this project folder with: /usr/bin/python3 additionGUI.py
+# TERMINAL (from the CSC-20 folder; one-time .venv setup is in requirements.txt):
+#   source .venv/bin/activate
+#   cd "Mamoun-Phillips/19 - Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API/CSC-20-Calculator-Projects/CSC-20 Addition of Two Numbers Python"
+#   python additionGUI.py
+# (Tkinter on Homebrew Python needs, once: brew install python-tk)
 #
 # =====================================================================================
-#  HOW TO RUN IN VS CODE
-#    Open the "CSC-20 Addition of Two Numbers Python" folder, open additionGUI.py and
-#    click Run (triangle, top right). addition.py must be in the same folder.
-#  TERMINAL:  python3 additionGUI.py
-#    (If you get "No module named _tkinter", use the system Python:  /usr/bin/python3 additionGUI.py
-#     or install Python from python.org, which includes Tkinter.)
 #
 #  OOP: AdditionGUI is a class. __init__ builds the window and stores the widgets in
 #  "self." attributes (the object's state). calculate() is the method that runs when the

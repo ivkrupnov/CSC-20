@@ -3,7 +3,10 @@
  *  This is NOT normal matrix multiplication. A and B must be the same size.
  *  Time: O(rows * cols).
  *  TRACE: C[0][0]=1, D[0][0]=2 -> 2;  C[0][1]=2, D[0][1]=3 -> 6.
- *  Run it through Main.java (this class has no main()).
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/17 - Programming Examples/MatrixProcessingExample1"
+ *    javac -d out src/*.java
+ *    java -cp out Main9
  */
 public class CellMultiplication {
 

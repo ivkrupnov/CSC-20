@@ -12,14 +12,10 @@
  *                       BankUtility.calculateInterest(...)
  *    Lab03 implements all three and runs a small deposit/withdraw scenario.
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "Lab03 - Bank Account Interfaces".
- *    2. Open src/Main/Lab03.java and click "Run" above main().
- *
- *  HOW TO RUN IN A TERMINAL (package Main -> run from src/)
- *    cd "Lab03 - Bank Account Interfaces/src"
- *    javac Main/Lab03.java
- *    java Main.Lab03
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/05 - Week 5 - Abstraction/Lab03 - Bank Account Interfaces"
+ *    javac -d out src/Main/*.java
+ *    java -cp out Main.Lab03
  *
  *  EXPECTED OUTPUT
  *    Welcome to the Bank.

@@ -2,8 +2,10 @@
  * =====================================================================================
  *  BinarySearchExample.java  -  binary search that PRINTS every middle it checks
  * =====================================================================================
- *  HOW TO RUN IN VS CODE: open the BinarySearch folder, open src/BinarySearchExample.java, click "Run".
- *  TERMINAL:  javac -d out src/*.java   then   java -cp out BinarySearchExample
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/13 - Week 10 - Search vs Sort/BinarySearch"
+ *    javac -d out src/*.java
+ *    java -cp out BinarySearchExample
  *
  *  TRACE target 30 in {5,10,15,20,25,30,35,40,45} (indexes 0..8):
  *    left=0 right=8 -> mid=4 (25)  30 > 25 -> left = 5

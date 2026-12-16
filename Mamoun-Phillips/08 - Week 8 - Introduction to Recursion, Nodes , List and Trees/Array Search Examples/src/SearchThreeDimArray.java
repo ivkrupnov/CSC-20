@@ -6,15 +6,10 @@
  *    Prints a 3-D array as 2 "layers" (each layer is a 2x3 grid), asks for a
  *    number, then searches layer -> row -> column and prints its position.
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick the "Array Search Examples" folder.
- *    2. Open src/SearchThreeDimArray.java and click "Run" above main().
- *    3. Type a whole number in the TERMINAL panel and press Enter.
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd "Array Search Examples/src"
- *    javac SearchThreeDimArray.java
- *    java SearchThreeDimArray
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/08 - Week 8 - Introduction to Recursion, Nodes , List and Trees/Array Search Examples"
+ *    javac -d out src/*.java
+ *    java -cp out SearchThreeDimArray
  *
  *  DATA STRUCTURE : 3-D array numbers[layer][row][col]
  *                   numbers.length              = 2 layers

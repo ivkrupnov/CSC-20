@@ -8,16 +8,10 @@
  *    Fibonacci: F(0)=0, F(1)=1, F(n)=F(n-1)+F(n-2)
  *               0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, ...
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick the "Fibonacci Comparison" folder.
- *    2. Open src/FibonacciComparison.java and click "Run" above main().
- *    3. Type a number (try 10, then 40) in the TERMINAL panel, press Enter.
- *       At 40+ the recursive version takes seconds; iterative stays instant.
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd "Fibonacci Comparison/src"
- *    javac FibonacciComparison.java
- *    java FibonacciComparison
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/08 - Week 8 - Introduction to Recursion, Nodes , List and Trees/Fibonacci Comparison"
+ *    javac -d out src/*.java
+ *    java -cp out FibonacciComparison
  *
  *  KEY EXAM POINTS
  *    Recursive : TIME O(2^n) - each call makes 2 more calls and recomputes the

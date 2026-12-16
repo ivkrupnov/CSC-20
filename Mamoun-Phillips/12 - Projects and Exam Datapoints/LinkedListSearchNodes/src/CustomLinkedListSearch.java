@@ -26,10 +26,10 @@
  *  TRACE: find('Z')  -> A, B, C, D, E all fail -> current becomes null -> loop ends -> false
  *  EMPTY LIST: head == null, so the while loop never runs and find returns false.
  *
- *  HOW TO RUN IN VS CODE
- *    Open this project folder, open src/CustomLinkedListSearch.java, click "Run" above main.
- *    Type a letter (e.g. C) in the TERMINAL panel and press Enter.
- *  TERMINAL:  javac -d out src/*.java   then   java -cp out CustomLinkedListSearch
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/12 - Projects and Exam Datapoints/LinkedListSearchNodes"
+ *    javac -d out src/*.java
+ *    java -cp out CustomLinkedListSearch
  * =====================================================================================
  */
 

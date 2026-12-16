@@ -4,14 +4,10 @@
  * ============================================================================
  *  Lab08.java  (package Main)  -  Tester for the ArrayList-backed StackList
  * ============================================================================
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "Lab08 - ArrayList-Backed String Stack".
- *    2. Open src/Main/Lab08.java and click "Run" above main().
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd "Lab08 - ArrayList-Backed String Stack/src"
- *    javac Main/Lab08.java Main/StackList.java
- *    java Main.Lab08
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/14 - Week 11 - Arrays of Objects - Checkpoint/Lab08 - ArrayList-Backed String Stack"
+ *    javac -d out src/Main/*.java
+ *    java -cp out Main.Lab08
  *
  *  EXPECTED OUTPUT (one per line)
  *    Empty                <- pop on an empty stack

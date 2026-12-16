@@ -1,18 +1,12 @@
 Java OOP: Student, Teacher, and CourseSection
 
 Files:
-- Student.java: Student class and constructor
-- Teacher.java: Teacher class and constructor
-- CourseSection.java: Course section, teacher reference, and ArrayList of students
-- Main.java: Creates teacher, five students, section, and displays output
-
-How to run:
-1. Place all four .java files in the same folder.
-2. Open a terminal/command prompt in that folder.
-3. Compile:
-   javac *.java
-4. Run:
-   java Main
+- Student1.java: Student1 class and constructor
+- Teacher1.java: Teacher1 class and constructor
+- CourseSection1.java: Course section, teacher reference, and ArrayList of students
+- Main13.java: Creates teacher, five students, section, and displays output
+(The classes were Student, Teacher, CourseSection and Main; renamed so every class
+name in the repo is unique. The single-file version keeps the original names.)
 
 Expected output:
 ================================
@@ -31,19 +25,13 @@ ID: 5, Name: Noor Salem
 Total Students: 5
 
 <!-- vscode-run:start -->
-## Run in VS Code
+## Run
 
-1. One-time setup: install a JDK (17 or newer) and the **Extension Pack for Java** extension. See the [VS Code guide](../../VSCODE_GUIDE.md).
-2. Choose **File > Open Folder...** and open this folder, `Java_OOP_Student_Teacher_CourseSection`. Open only this folder, not the folder above it.
-3. Open `Main.java` and click **Run** above `public static void main` (or press **F5**).
-4. The output appears in the **TERMINAL** panel (or the **DEBUG CONSOLE**). No input is needed.
-
-**Terminal** (in VS Code: **Terminal > New Terminal**, which opens in this folder):
+Open the **CSC-20** folder in VS Code, open `Main13.java`, and click **Run** above `main`. Or in the terminal, from the CSC-20 folder:
 
 ```sh
-javac -encoding UTF-8 -d out *.java
-java -cp out Main
+cd "Mamoun-Phillips/19 - Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API/Java_OOP_Student_Teacher_CourseSection"
+javac -d out *.java
+java -cp out Main13
 ```
-
-The compiled `.class` files go into `out/`, which git ignores.
 <!-- vscode-run:end -->

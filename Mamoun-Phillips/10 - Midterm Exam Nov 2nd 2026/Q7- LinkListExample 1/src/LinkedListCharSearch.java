@@ -14,10 +14,10 @@
  *    (Java "autoboxes" 'A' into a Character object).
  *  TRACE: target 'D' -> A no, B no, C no, D yes -> found = true, break.
  *
- *  HOW TO RUN IN VS CODE
- *    Open this project folder, open src/LinkedListCharSearch.java, click "Run",
- *    then type a letter in the TERMINAL panel and press Enter.
- *  TERMINAL:  javac -d out src/*.java   then   java -cp out LinkedListCharSearch
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/10 - Midterm Exam Nov 2nd 2026/Q7- LinkListExample 1"
+ *    javac -d out src/*.java
+ *    java -cp out LinkedListCharSearch
  * =====================================================================================
  */
 

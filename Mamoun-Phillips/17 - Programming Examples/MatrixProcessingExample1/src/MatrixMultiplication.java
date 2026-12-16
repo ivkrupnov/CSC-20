@@ -7,7 +7,10 @@
  *  Time: O(rowsA * colsB * colsA)  - three nested loops.
  *  TRACE (handout): row 0 of E = {1,2,3,4}, column 0 of F = {1,2,3,4}
  *                   result[0][0] = 1*1 + 2*2 + 3*3 + 4*4 = 30
- *  Run it through Main.java (this class has no main()).
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/17 - Programming Examples/MatrixProcessingExample1"
+ *    javac -d out src/*.java
+ *    java -cp out Main9
  */
 
 

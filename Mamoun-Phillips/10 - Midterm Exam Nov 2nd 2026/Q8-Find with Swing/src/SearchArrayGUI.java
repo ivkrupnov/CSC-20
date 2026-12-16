@@ -16,9 +16,10 @@
  *  TRACE: search 100 -> all 10 checks fail -> returns -1 -> "not found"
  *  EMPTY ARRAY: arr.length is 0, so the loop never runs and -1 ("not found") is returned.
  *
- *  HOW TO RUN IN VS CODE
- *    Open this project folder, open src/SearchArrayGUI.java, click "Run" above main().
- *  TERMINAL:  javac -d out src/*.java   then   java -cp out SearchArrayGUI
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/10 - Midterm Exam Nov 2nd 2026/Q8-Find with Swing"
+ *    javac -d out src/*.java
+ *    java -cp out SearchArrayGUI
  * =====================================================================================
  */
 

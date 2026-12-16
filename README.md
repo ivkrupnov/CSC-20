@@ -4,3 +4,5 @@ CSC-20 projects from lecture and lab.
 
 - [Mamoun/Phillips · Weekly course index](Mamoun-Phillips/)
 - [Gabriella · Lab](Gabriella/)
+
+Open this whole folder in VS Code to run any Mamoun/Phillips project: see the [VS Code guide](Mamoun-Phillips/VSCODE_GUIDE.md).

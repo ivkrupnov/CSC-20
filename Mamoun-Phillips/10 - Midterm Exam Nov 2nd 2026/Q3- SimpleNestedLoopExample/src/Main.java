@@ -16,8 +16,10 @@
  *  COMPLEXITY: because j grows like repeated powers, the inner loop only runs about
  *    log(log n) times, so the total is about O(n log log n) - far less than O(n^2).
  *
- *  HOW TO RUN IN VS CODE: open this project folder, open src/Main.java, click "Run".
- *  TERMINAL:  javac -d out src/*.java   then   java -cp out Main
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/10 - Midterm Exam Nov 2nd 2026/Q3- SimpleNestedLoopExample"
+ *    javac -d out src/*.java
+ *    java -cp out Main
  * =====================================================================================
  */
 

@@ -1,12 +1,5 @@
 """Flask JSON microservice for Iteration 3.
 
-Setup and run from the repository root:
-    cd "CSC-20 Addition of Two Numbers Python"
-    python3 -m venv .venv
-    source .venv/bin/activate
-    python -m pip install -r requirements.txt
-    python app.py
-
 Test from a second Terminal window while the server is running:
     curl http://127.0.0.1:5000/
     curl http://127.0.0.1:5000/test
@@ -15,16 +8,12 @@ Test from a second Terminal window while the server is running:
 """
 
 # =====================================================================================
-#  HOW TO RUN IN VS CODE
-#    1. Open the "CSC-20 Addition of Two Numbers Python" folder.
-#    2. Terminal > New Terminal, then:
-#         python3 -m venv .venv            (once - makes a private Python environment)
-#         source .venv/bin/activate        (macOS/Linux;  Windows: .venv\Scripts\activate)
-#         python -m pip install -r requirements.txt   (once - installs Flask)
-#    3. Ctrl/Cmd+Shift+P > "Python: Select Interpreter" > pick the .venv one.
-#    4. Open app.py and click Run, or type:  python app.py
-#    5. Open http://127.0.0.1:5000/add?num1=10&num2=20 in a browser -> {"num1":10.0,"num2":20.0,"result":30.0}
-#    Stop the server with Ctrl+C in the terminal.
+#  TERMINAL (from the CSC-20 folder; one-time .venv setup is in requirements.txt):
+#    source .venv/bin/activate
+#    cd "Mamoun-Phillips/19 - Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API/CSC-20-Calculator-Projects/CSC-20 Addition of Two Numbers Python"
+#    python app.py
+#  TEST (in a second terminal):
+#    curl "http://127.0.0.1:5000/add?num1=10&num2=20"
 #
 #  WEB CONCEPTS
 #    - A "route" maps a URL path to a Python function (@app.route).

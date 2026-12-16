@@ -20,7 +20,10 @@
  *    inOrder(0)   : D B E A F C G   (Left, Root, Right)
  *    postOrder(0) : D E B F G C A   (Left, Right, Root)
  *
- *  Run Main.java (this class has no main()).
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/17 - Programming Examples/Iteration Example 1"
+ *    javac -d out src/*.java
+ *    java -cp out Main6
  *  BIG-O : each traversal visits every index once -> O(n); recursion depth
  *          O(log n) because an array-stored tree is complete (balanced).
  * ============================================================================

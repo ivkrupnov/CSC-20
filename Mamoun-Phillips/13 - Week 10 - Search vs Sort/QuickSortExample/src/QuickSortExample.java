@@ -2,8 +2,10 @@
  * =====================================================================================
  *  QuickSortExample.java  -  quicksort with the LAST element as pivot (Lomuto partition)
  * =====================================================================================
- *  HOW TO RUN IN VS CODE: open the QuickSortExample folder, open src/QuickSortExample.java, click "Run".
- *  TERMINAL:  javac -d out src/*.java   then   java -cp out QuickSortExample
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/13 - Week 10 - Search vs Sort/QuickSortExample"
+ *    javac -d out src/*.java
+ *    java -cp out QuickSortExample
  *
  *  TRACE of the FIRST partition on {8, 3, 1, 7, 0, 10, 2}, pivot = 2 (last), i = -1:
  *    j=0: 8 > 2 skip      j=1: 3 > 2 skip

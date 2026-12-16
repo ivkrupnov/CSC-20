@@ -7,7 +7,7 @@
 | [Q3- SimpleNestedLoopExample](Q3-%20SimpleNestedLoopExample/) | [`Main`](Q3-%20SimpleNestedLoopExample/src/Main.java) | Trace the values of `i` and `j` and count how often the inner loop runs. |
 | [Q4-TOH](Q4-TOH/) | [`TOHPS`](Q4-TOH/src/TOHPS.java) | Print the seven moves that solve the Tower of Hanoi for three disks. |
 | [Q5-Test Stack 2 GUI](Q5-Test%20Stack%202%20GUI/) | [`StackLauncher`](Q5-Test%20Stack%202%20GUI/src/StackLauncher.java) | Set a stack capacity, then push, pop, peek, and clear strings in Swing. |
-| [Q6-PolymorphicExample1](Q6-PolymorphicExample1/) | [`Main`](Q6-PolymorphicExample1/src/Main.java) | Call `sound()` through one `Animal` reference to print `Bark` or `Meow`. |
+| [Q6-PolymorphicExample1](Q6-PolymorphicExample1/) | [`Main1`](Q6-PolymorphicExample1/src/Main1.java) | Call `sound()` through one `Animal` reference to print `Bark` or `Meow`. |
 | [Q7- LinkListExample 1](Q7-%20LinkListExample%201/) | [`LinkedListCharSearch`](Q7-%20LinkListExample%201/src/LinkedListCharSearch.java) | Search a linked list of characters from A through E for a typed character. |
 | [Q8-Find with Swing](Q8-Find%20with%20Swing/) | [`SearchArrayGUI`](Q8-Find%20with%20Swing/src/SearchArrayGUI.java) | Search an integer array in Swing and display the zero-based index or a message if the value is missing. |
 

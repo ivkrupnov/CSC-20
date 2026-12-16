@@ -6,24 +6,14 @@ This [Week 10 assignment](https://github.com/ivkrupnov/CSC20-Binary-Serach-And-Q
 - [QuickSort.java](src/Main/QuickSort.java) chooses the middle element as the pivot, partitions the array in place, and recursively sorts the two sides.
 
 <!-- vscode-run:start -->
-## Run in VS Code
+## Run
 
-1. One-time setup: install a JDK (17 or newer) and the **Extension Pack for Java** extension. See the [VS Code guide](../../VSCODE_GUIDE.md).
-2. Choose **File > Open Folder...** and open this folder, `Binary Search and Quick Sort`. Open only this folder, not the folder above it.
-3. Open one of the start files below and click **Run** above `public static void main` (or press **F5**).
-
-| Start file | Class | What happens |
-| --- | --- | --- |
-| `src/Main/BinarySearch.java` | `Main.BinarySearch` | Prints to the terminal |
-| `src/Main/QuickSort.java` | `Main.QuickSort` | Prints to the terminal |
-
-**Terminal** (in VS Code: **Terminal > New Terminal**, which opens in this folder):
+Open the **CSC-20** folder in VS Code, open one of `src/Main/BinarySearch.java`, `src/Main/QuickSort.java`, and click **Run** above `main`. Or in the terminal, from the CSC-20 folder:
 
 ```sh
-javac -encoding UTF-8 -d out $(find src -name "*.java")
+cd "Mamoun-Phillips/13 - Week 10 - Search vs Sort/Binary Search and Quick Sort"
+javac -d out src/Main/*.java
 java -cp out Main.BinarySearch
 java -cp out Main.QuickSort
 ```
-
-The compiled `.class` files go into `out/`, which git ignores.
 <!-- vscode-run:end -->

@@ -2,18 +2,10 @@
  * ============================================================================
  *  TreeTraversalGUI.java  (package Main)  -  Animated BST traversal visualizer
  * ============================================================================
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "Tree Traversal important for Exam"
- *       (the folder that contains src/).
- *    2. Open src/Main/TreeTraversalGUI.java and click "Run" above main().
- *    3. A window opens with the example tree 8, 3, 10, 1, 6 already built.
- *       Click "In-order (LNR)" / "Pre-order (NLR)" / "Post-order (LRN)" to
- *       watch the nodes light up one by one.
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd "Tree Traversal important for Exam/src"
- *    javac Main/TreeTraversalGUI.java
- *    java Main.TreeTraversalGUI
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/08 - Week 8 - Introduction to Recursion, Nodes , List and Trees/Tree Traversal important for Exam"
+ *    javac -d out src/Main/*.java
+ *    java -cp out Main.TreeTraversalGUI
  *
  *  WHAT HAPPENS ON A BUTTON CLICK (common exam question)
  *    "Insert"           -> insertFromField() -> insertRec()  (new Node created)

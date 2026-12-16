@@ -6,10 +6,10 @@
  *    Prints some app info to the console, applies the native look-and-feel, and then
  *    creates a StackGUI window object (see StackGUI.java for the stack itself).
  *
- *  HOW TO RUN IN VS CODE
- *    Open the "Test Stack 2 GUI" folder, open src/StackLauncher.java, click "Run" above main().
- *    (StackGUI.java has no main(), so always start the app from THIS file.)
- *  TERMINAL:  javac -encoding UTF-8 -d out src/*.java   then   java -cp out StackLauncher
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/10 - Midterm Exam Nov 2nd 2026/Q5-Test Stack 2 GUI"
+ *    javac -d out src/*.java
+ *    java -cp out StackLauncher
  * =====================================================================================
  */
 import javax.swing.*;                                              // SwingUtilities, UIManager, JOptionPane, ToolTipManager

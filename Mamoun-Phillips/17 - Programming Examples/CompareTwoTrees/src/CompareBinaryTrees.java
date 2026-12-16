@@ -9,14 +9,10 @@
  *        Are the two trees identical?
  *        true
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "CompareTwoTrees".
- *    2. Open src/CompareBinaryTrees.java and click "Run" above main().
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd CompareTwoTrees/src
- *    javac CompareBinaryTrees.java
- *    java CompareBinaryTrees
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/17 - Programming Examples/CompareTwoTrees"
+ *    javac -d out src/*.java
+ *    java -cp out CompareBinaryTrees
  *
  *  BOTH TREES
  *            10

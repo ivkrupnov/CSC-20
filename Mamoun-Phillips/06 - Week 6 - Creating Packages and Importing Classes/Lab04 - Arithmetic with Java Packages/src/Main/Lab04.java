@@ -15,15 +15,10 @@
  *    src/divide/Divide.java     package divide;
  *    src/modulo/Modulo.java     package modulo;
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "Lab04 - Arithmetic with Java Packages"
- *       (the folder that contains src/).
- *    2. Open src/Main/Lab04.java and click "Run" above main().
- *
- *  HOW TO RUN IN A TERMINAL (compile everything from src/)
- *    cd "Lab04 - Arithmetic with Java Packages/src"
- *    javac Main/Lab04.java add/Add.java subtract/Subtract.java multiply/Multiply.java divide/Divide.java modulo/Modulo.java
- *    java Main.Lab04
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/06 - Week 6 - Creating Packages and Importing Classes/Lab04 - Arithmetic with Java Packages"
+ *    javac -d out $(find src -name "*.java")
+ *    java -cp out Main.Lab04
  *
  *  EXPECTED OUTPUT
  *    2 + 10 = 12

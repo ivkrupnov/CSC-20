@@ -8,17 +8,10 @@
  *    For the stack it builds a list in POP order (top first), so it prints
  *    9 down to 0, and it puts every item back so the stack is unchanged.
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "Lab10 - ArrayList and Stack Iterators".
- *    2. Open src/Main/Lab10.java and click "Run" above main().
- *    Expected output:
- *        0 1 2 3 4 5 6 7 8 9
- *        9 8 7 6 5 4 3 2 1 0
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd "Lab10 - ArrayList and Stack Iterators/src"
- *    javac Main/Lab10.java
- *    java Main.Lab10
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/16 - Week 14 - Iterators with Collections/Lab10 - ArrayList and Stack Iterators"
+ *    javac -d out src/Main/*.java
+ *    java -cp out Main.Lab10
  *
  *  KEY IDEAS
  *    Iterator : an object that remembers a position in a collection.

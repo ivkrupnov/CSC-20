@@ -2,9 +2,10 @@
  * =====================================================================================
  *  QuickSort.java  -  recursive quicksort (middle element as pivot)
  * =====================================================================================
- *  HOW TO RUN IN VS CODE
- *    Open the "Binary Search and Quick Sort" folder, open src/Main/QuickSort.java, click "Run".
- *  TERMINAL:  javac -d bin src/Main/*.java   then   java -cp bin Main.QuickSort
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/13 - Week 10 - Search vs Sort/Binary Search and Quick Sort"
+ *    javac -d out src/Main/*.java
+ *    java -cp out Main.QuickSort
  *  OUTPUT:  1 2 3 4 5 6 7 8 9
  *
  *  IDEA (divide and conquer)

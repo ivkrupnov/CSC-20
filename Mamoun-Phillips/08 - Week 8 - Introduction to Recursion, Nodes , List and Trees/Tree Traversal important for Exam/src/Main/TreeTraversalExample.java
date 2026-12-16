@@ -8,15 +8,10 @@
  *    Inserts 8, 3, 10, 1, 6 into a Binary Search Tree and prints the
  *    In-Order, Pre-Order and Post-Order traversals.
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "Tree Traversal important for Exam"
- *       (the folder that contains src/).
- *    2. Open src/Main/TreeTraversalExample.java and click "Run" above main().
- *
- *  HOW TO RUN IN A TERMINAL (package Main -> compile and run from src/)
- *    cd "Tree Traversal important for Exam/src"
- *    javac Main/TreeTraversalExample.java
- *    java Main.TreeTraversalExample
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/08 - Week 8 - Introduction to Recursion, Nodes , List and Trees/Tree Traversal important for Exam"
+ *    javac -d out src/Main/*.java
+ *    java -cp out Main.TreeTraversalExample
  *
  *  DATA STRUCTURE : Binary Search Tree of linked Node objects
  *                   (key, left, right). null child = empty subtree.

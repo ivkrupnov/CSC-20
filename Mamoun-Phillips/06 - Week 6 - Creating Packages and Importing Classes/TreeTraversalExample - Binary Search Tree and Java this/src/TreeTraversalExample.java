@@ -6,15 +6,10 @@
  *    Inserts the keys 8, 3, 10, 1, 6 into a Binary Search Tree (BST), then
  *    prints the tree in In-Order, Pre-Order and Post-Order.
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick this project folder (the one with src/).
- *    2. Open src/TreeTraversalExample.java and click "Run" above main().
- *    3. Output appears in the TERMINAL / DEBUG CONSOLE (no input needed).
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd src
- *    javac TreeTraversalExample.java
- *    java TreeTraversalExample
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/06 - Week 6 - Creating Packages and Importing Classes/TreeTraversalExample - Binary Search Tree and Java this"
+ *    javac -d out src/*.java
+ *    java -cp out TreeTraversalExample
  *
  *  DATA STRUCTURE : Binary Search Tree made of linked Node objects.
  *    Each Node stores: key (int), left (Node), right (Node).

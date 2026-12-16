@@ -1,9 +1,9 @@
 /*
  * =====================================================================================
- *  HOW TO RUN IN VS CODE
- *    Open the OComplexityExamples folder, open src/ComplexityExamples.java, click "Run".
- *    Type a menu number (1-9) and the requested n / m in the TERMINAL panel.
- *  TERMINAL:  javac -encoding UTF-8 -d out src/*.java   then   java -cp out ComplexityExamples
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/12 - Projects and Exam Datapoints/OComplexityExamples"
+ *    javac -d out src/*.java
+ *    java -cp out ComplexityExamples
  *
  *  BIG-O CHEAT SHEET (what each example demonstrates)
  *    1  for i < n                         -> n steps            O(n)

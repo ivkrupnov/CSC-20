@@ -7,10 +7,10 @@
  *    When Calculate is clicked, the lambda inside addActionListener reads the fields,
  *    calls the matching static method from addition.java, and shows the answer.
  *
- *  HOW TO RUN IN VS CODE
- *    Open the "CSC-20 Addition of Two Numbers Java" folder, open additionGUI.java,
- *    click "Run" above main(). (addition.java must be in the same folder.)
- *  TERMINAL:   javac *.java   then   java additionGUI
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/19 - Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API/CSC-20-Calculator-Projects/CSC-20 Addition of Two Numbers Java"
+ *    javac -d out *.java
+ *    java -cp out additionGUI
  *
  *  EVENT FLOW (good exam answer): user clicks button -> Swing calls the listener ->
  *  listener parses the text -> calls addition.add(...) etc. -> resultLabel.setText(...)

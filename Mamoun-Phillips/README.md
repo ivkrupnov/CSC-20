@@ -1,6 +1,6 @@
 # CSC-20 with Mamoun/Phillips
 
-> **Running a project:** see [VSCODE_GUIDE.md](VSCODE_GUIDE.md) for one-time VS Code setup, the "open one project folder" rule, debugger tips for tracing code, and a table of every project's start file. Each project's README has a **Run in VS Code** section, and every source file starts with a comment block that says what it does, how to run it, its data structure, Big-O, and a sample trace.
+> **Running a project:** open the whole **CSC-20** folder in VS Code, open any file with `main`, and click **Run**. Every source file starts with a `TERMINAL` block of commands, and each project's README has a **Run** section. See [VSCODE_GUIDE.md](VSCODE_GUIDE.md) for one-time setup, debugger tips, and the list of renamed classes (`Main`, `Main1`, `Main2`, ...).
 
 - [Week 2 - Review of Java Classes](02%20-%20Week%202%20-%20Review%20of%20Java%20Classes/)
   - [Lab01 - Integer Array Operations](02%20-%20Week%202%20-%20Review%20of%20Java%20Classes/Lab01%20-%20Integer%20Array%20Operations/) — Get an array’s size and elements, then find the minimum, maximum, and sum.
@@ -49,7 +49,7 @@
   - [LinkListExample 1](12%20-%20Projects%20and%20Exam%20Datapoints/LinkListExample%201/) — Search for a character in Java’s `LinkedList` containing A through E.
   - [OComplexityExamples](12%20-%20Projects%20and%20Exam%20Datapoints/OComplexityExamples/) — Compare iteration counts and Big-O bounds for eight loop patterns in the console.
   - [OComplexityExamplesGUI](12%20-%20Projects%20and%20Exam%20Datapoints/OComplexityExamplesGUI/) — Change the inputs in Swing and compare loop code, output, and complexity.
-  - [PolymorphicExample1](12%20-%20Projects%20and%20Exam%20Datapoints/PolymorphicExample1/) — Call `sound()` on a dog and a cat through the same `Animal` reference.
+  - [PolymorphicExample1](12%20-%20Projects%20and%20Exam%20Datapoints/PolymorphicExample1/) — Call `sound()` on a dog and a cat through the same `Animal1` reference.
   - [SimpleNestedLoopExample](12%20-%20Projects%20and%20Exam%20Datapoints/SimpleNestedLoopExample/) — Trace two loop counters and count the inner loop’s executions.
   - [Test Stack 1](12%20-%20Projects%20and%20Exam%20Datapoints/Test%20Stack%201/) — Practice stack operations, test overflow and underflow, and check balanced parentheses.
   - [Test Stack 2 GUI](12%20-%20Projects%20and%20Exam%20Datapoints/Test%20Stack%202%20GUI/) — Push, pop, peek, and clear strings in a Swing stack with a chosen capacity.
@@ -76,7 +76,7 @@
   - [FSM Context](17%20-%20Programming%20Examples/FSM%20Context/) — Switch between teacher, student, and admin views and try the two-question student quiz.
   - [Iteration Example 1](17%20-%20Programming%20Examples/Iteration%20Example%201/) — Print preorder, inorder, and postorder traversals of a binary tree stored in an array.
   - [Iteration Example 2- GUI](17%20-%20Programming%20Examples/Iteration%20Example%202-%20GUI/) — Draw the tree and show the rule and visit order for each traversal.
-  - [Iteration Example 2- GUI-2](17%20-%20Programming%20Examples/Iteration%20Example%202-%20GUI-2/) — This version lacks `TreeData.getTree()`. Use the preceding GUI to run the example.
+  - [Iteration Example 2- GUI-2](17%20-%20Programming%20Examples/Iteration%20Example%202-%20GUI-2/) — Same window, but `TreeData2` exposes the tree as a public field instead of a getter.
   - [HeapifyGUI](17%20-%20Programming%20Examples/HeapifyGUI/) — Step through the comparisons and swaps that turn an array into a min-heap.
   - [Speech2TextPython OOP Example Mamoun](17%20-%20Programming%20Examples/Speech2TextPython%20OOP%20Example%20Mamoun/) — List microphones, record a five-second audio clip, and transcribe speech.
   - [Web Service add two numbers with Text](17%20-%20Programming%20Examples/Web%20Service%20add%20two%20numbers%20with%20Text/) — Send two numbers and a message to a Flask endpoint and get their sum and a timestamped reply.

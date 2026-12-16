@@ -27,10 +27,10 @@
  *    insert / contains: O(h)  -> O(log n) if balanced, O(n) worst case (a straight line)
  *    each traversal:    O(n)  (every node visited once)
  *
- *  HOW TO RUN IN VS CODE
- *    Open the "Q1- TreeTraversalVisualiverGUI with Quiz" folder, open
- *    src/TreeTraversalVisualizer.java, click "Run" above main().
- *  TERMINAL:  javac -encoding UTF-8 -d out src/*.java   then   java -cp out TreeTraversalVisualizer
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/10 - Midterm Exam Nov 2nd 2026/Q1- TreeTraversalVisualiverGUI with Quiz"
+ *    javac -d out src/*.java
+ *    java -cp out TreeTraversalVisualizer
  * =====================================================================================
  */
 import javax.swing.*;                                              // Swing widgets (JFrame, JButton, JLabel, Timer ...)

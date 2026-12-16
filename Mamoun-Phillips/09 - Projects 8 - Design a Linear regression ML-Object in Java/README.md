@@ -5,16 +5,13 @@
 - [DocMamounP](DocMamounP/) contains the [linear regression notebook](DocMamounP/1_linear_regression1.ipynb), data, and diagrams. Run it from that folder to fit a line to [home prices](DocMamounP/homeprices.csv), predict prices for the [listed areas](DocMamounP/areas.csv), and save the results in [prediction.csv](DocMamounP/prediction.csv).
 
 <!-- vscode-run:start -->
-## Run in VS Code
+## Run
 
-Both projects are Jupyter notebooks. Install the **Python** and **Jupyter** extensions first.
+Open the notebook, pick the **.venv** kernel (top right), and click **Run All**. One-time Python setup, in the terminal from the CSC-20 folder:
 
-1. **File > Open Folder...** and open `DocMamounP` (or `ExcelData`), the folder that holds the notebook and its data files.
-2. Install the libraries once in the terminal:
-   - `DocMamounP`: `pip install pandas numpy scikit-learn matplotlib`
-   - `ExcelData`: `pip install openpyxl`
-3. Open the `.ipynb` file, click **Select Kernel** (top right), and choose Python 3.
-4. Run the cells top to bottom with Shift+Enter, or click **Run All**. The first cell of each notebook explains what it does.
-
-See also the [VS Code guide](../VSCODE_GUIDE.md).
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 <!-- vscode-run:end -->

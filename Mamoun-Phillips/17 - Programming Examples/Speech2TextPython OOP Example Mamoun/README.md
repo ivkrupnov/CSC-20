@@ -9,15 +9,15 @@
 The same three notebooks are also in folder 19.
 
 <!-- vscode-run:start -->
-## Run in VS Code
+## Run
 
-1. Install the **Python** and **Jupyter** extensions. Then install the libraries in the terminal: `pip install SpeechRecognition PyAudio` (on macOS run `brew install portaudio` first if PyAudio fails).
-2. **File > Open Folder...** and open this folder.
-3. Open `Testing recording Mamoun1.ipynb`, choose a Python 3 kernel, and run the first cell to list the microphones. Note your microphone's **Device ID**.
-4. Set `DEVICE_ID` (in the second cell) and `MICROPHONE_ID` (in `Mamoun S2T Example-v2.ipynb`) to that ID.
-5. Run `Mamoun S2T Example-v2.ipynb` (or `Mamoun S2T Example-1.ipynb` for the default microphone). Speak when it says **Speak now...**. Type **Q** in the input box at the top of VS Code to quit.
+Open the notebook, pick the **.venv** kernel (top right), and click **Run All**. Run `Testing recording Mamoun1.ipynb` first to find your microphone's **Device ID**, then set `DEVICE_ID` / `MICROPHONE_ID`. Needs a microphone and internet. One-time setup, from the CSC-20 folder:
 
-Allow VS Code to use the microphone when macOS asks. Speech recognition uses Google's web API, so it needs an internet connection.
-
-See also the [VS Code guide](../../VSCODE_GUIDE.md).
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+brew install portaudio
+pip install PyAudio
+```
 <!-- vscode-run:end -->

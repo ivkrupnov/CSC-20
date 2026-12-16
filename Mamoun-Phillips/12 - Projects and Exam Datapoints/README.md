@@ -5,7 +5,7 @@
 - [LinkListExample 1](LinkListExample%201/) — Search for a character in Java’s `LinkedList` containing A through E.
 - [OComplexityExamples](OComplexityExamples/) — Compare iteration counts and Big-O bounds for eight loop patterns in the console.
 - [OComplexityExamplesGUI](OComplexityExamplesGUI/) — Change the inputs in Swing and compare loop code, output, and complexity.
-- [PolymorphicExample1](PolymorphicExample1/) — Call `sound()` on a dog and a cat through the same `Animal` reference.
+- [PolymorphicExample1](PolymorphicExample1/) — Call `sound()` on a dog and a cat through the same `Animal1` reference.
 - [SimpleNestedLoopExample](SimpleNestedLoopExample/) — Trace two loop counters and count the inner loop’s executions.
 - [Test Stack 1](Test%20Stack%201/) — Practice stack operations, test overflow and underflow, and check balanced parentheses.
 - [Test Stack 2 GUI](Test%20Stack%202%20GUI/) — Push, pop, peek, and clear strings in a Swing stack with a chosen capacity.

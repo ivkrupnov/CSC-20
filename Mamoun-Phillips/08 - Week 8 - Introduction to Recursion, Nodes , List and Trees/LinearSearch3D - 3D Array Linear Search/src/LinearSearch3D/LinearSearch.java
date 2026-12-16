@@ -7,16 +7,10 @@
  *    linSearch(), which checks every cell in order [i][j][k] and prints the
  *    FIRST position where the target is found, or "<target> not found."
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick the "LinearSearch3D - 3D Array Linear
- *       Search" folder (the one that contains src/).
- *    2. Open src/LinearSearch3D/LinearSearch.java and click "Run" above main().
- *    3. Type a number in the TERMINAL panel and press Enter.
- *
- *  HOW TO RUN IN A TERMINAL (because of the package, run from src/)
- *    cd "LinearSearch3D - 3D Array Linear Search/src"
- *    javac LinearSearch3D/LinearSearch.java
- *    java LinearSearch3D.LinearSearch
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/08 - Week 8 - Introduction to Recursion, Nodes , List and Trees/LinearSearch3D - 3D Array Linear Search"
+ *    javac -d out src/LinearSearch3D/*.java
+ *    java -cp out LinearSearch3D.LinearSearch
  *
  *  DATA STRUCTURE : 3-D array nums[i][j][k]: 3 blocks, each 2 rows of 3 ints.
  *  TIME           : O(n) where n = total cells (3*2*3 = 18). Best case O(1).

@@ -1,13 +1,10 @@
 # This file contains the arithmetic functions shared by the console, GUI, and web apps.
-# Run the console calculator with: python3 addition.py
+# TERMINAL (from the CSC-20 folder; one-time .venv setup is in requirements.txt):
+#   source .venv/bin/activate
+#   cd "Mamoun-Phillips/19 - Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API/CSC-20-Calculator-Projects/CSC-20 Addition of Two Numbers Python"
+#   python addition.py
 #
 # =====================================================================================
-#  HOW TO RUN IN VS CODE
-#    1. Install the "Python" extension (Microsoft) once.
-#    2. File > Open Folder... -> pick "CSC-20 Addition of Two Numbers Python".
-#    3. Open addition.py and click the Run (triangle) button at the top right,
-#       then type the answers in the TERMINAL panel.
-#  TERMINAL (in this folder):  python3 addition.py
 #  Example: 7 <Enter> 3 <Enter> multiply <Enter>  ->  The product is: 21
 #
 #  additionGUI.py does "import addition" and calls these same functions.

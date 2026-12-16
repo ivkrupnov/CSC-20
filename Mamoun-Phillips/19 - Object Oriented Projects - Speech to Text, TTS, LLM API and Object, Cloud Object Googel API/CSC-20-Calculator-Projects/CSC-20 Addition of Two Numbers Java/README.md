@@ -1,24 +1,14 @@
 # CSC-20 Addition of Two Numbers Java
 
 <!-- vscode-run:start -->
-## Run in VS Code
+## Run
 
-1. One-time setup: install a JDK (17 or newer) and the **Extension Pack for Java** extension. See the [VS Code guide](../../../VSCODE_GUIDE.md).
-2. Choose **File > Open Folder...** and open this folder, `CSC-20 Addition of Two Numbers Java`. Open only this folder, not the folder above it.
-3. Open one of the start files below and click **Run** above `public static void main` (or press **F5**).
-
-| Start file | Class | What happens |
-| --- | --- | --- |
-| `addition.java` | `addition` | Reads keyboard input in the terminal |
-| `additionGUI.java` | `additionGUI` | Opens a window |
-
-**Terminal** (in VS Code: **Terminal > New Terminal**, which opens in this folder):
+Open the **CSC-20** folder in VS Code, open one of `addition.java`, `additionGUI.java`, and click **Run** above `main`. Or in the terminal, from the CSC-20 folder:
 
 ```sh
-javac -encoding UTF-8 -d out *.java
+cd "Mamoun-Phillips/19 - Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API/CSC-20-Calculator-Projects/CSC-20 Addition of Two Numbers Java"
+javac -d out *.java
 java -cp out addition
 java -cp out additionGUI
 ```
-
-The compiled `.class` files go into `out/`, which git ignores.
 <!-- vscode-run:end -->

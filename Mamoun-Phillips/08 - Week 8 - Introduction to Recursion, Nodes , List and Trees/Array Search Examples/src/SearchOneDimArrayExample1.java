@@ -7,17 +7,10 @@
  *    then walks the array from left to right (linear search) and prints the
  *    index where it was found, or "was not found".
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick the "Array Search Examples" folder.
- *    2. Open src/SearchOneDimArrayExample1.java.
- *    3. Click "Run" above main() (needs the "Extension Pack for Java").
- *    4. Type a letter in the TERMINAL panel and press Enter (it is case
- *       sensitive: 'C' is found, 'c' is not).
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd "Array Search Examples/src"
- *    javac SearchOneDimArrayExample1.java
- *    java SearchOneDimArrayExample1
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/08 - Week 8 - Introduction to Recursion, Nodes , List and Trees/Array Search Examples"
+ *    javac -d out src/*.java
+ *    java -cp out SearchOneDimArrayExample1
  *
  *  DATA STRUCTURE : 1-D array of char (fixed size, index 0..5).
  *  TIME           : O(n) worst case (target at the end or missing),

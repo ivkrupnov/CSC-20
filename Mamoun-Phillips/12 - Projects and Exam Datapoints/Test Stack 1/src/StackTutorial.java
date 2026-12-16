@@ -20,10 +20,10 @@
  *  TRACE (runTutorial): push 10,20,30,40,50 -> top is 50. pop x3 removes 50, 40, 30 -> [20, 10].
  *  BALANCED PARENTHESES "(()": push '(' , push '(' , ')' pops one -> stack not empty -> NOT balanced.
  *
- *  HOW TO RUN IN VS CODE
- *    Open the "Test Stack 1" folder, open src/StackTutorial.java, click "Run" above main().
- *    At the end type y (interactive menu) or n in the TERMINAL panel.
- *  TERMINAL:  javac -encoding UTF-8 -d out src/*.java   then   java -cp out StackTutorial
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/12 - Projects and Exam Datapoints/Test Stack 1"
+ *    javac -d out src/*.java
+ *    java -cp out StackTutorial
  * =====================================================================================
  */
 

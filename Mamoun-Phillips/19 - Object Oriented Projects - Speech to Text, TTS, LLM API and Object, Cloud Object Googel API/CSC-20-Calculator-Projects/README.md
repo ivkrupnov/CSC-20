@@ -14,27 +14,27 @@ The [Swing](CSC-20%20Addition%20of%20Two%20Numbers%20Java/additionGUI.java) and 
 
 [app.py](CSC-20%20Addition%20of%20Two%20Numbers%20Python/app.py) accepts `num1` and `num2` as GET parameters or a JSON POST body at `/add`. It returns the sum as JSON. Missing or invalid inputs produce HTTP 400.
 
-Run the service from the [Python folder](CSC-20%20Addition%20of%20Two%20Numbers%20Python/).
-
-```sh
-python3 -m pip install -r requirements.txt
-python3 app.py
-```
-
 <!-- vscode-run:start -->
-## Run in VS Code
+## Run
 
-**Java** (needs the Extension Pack for Java): **File > Open Folder...** and open `CSC-20 Addition of Two Numbers Java`. Open `addition.java` (console: type in the **TERMINAL** panel) or `additionGUI.java` (window), then click **Run** above `main`. See that folder's README for terminal commands.
-
-**Python** (needs the Python extension): **File > Open Folder...** and open `CSC-20 Addition of Two Numbers Python`, then:
+Java (or open the file in VS Code and click **Run**). In the terminal, from the CSC-20 folder:
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+cd "Mamoun-Phillips/19 - Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API/CSC-20-Calculator-Projects/CSC-20 Addition of Two Numbers Java"
+javac -d out *.java
+java -cp out addition
+java -cp out additionGUI
 ```
 
-Select the `.venv` interpreter (**Python: Select Interpreter**), open `addition.py` (console) or `additionGUI.py` (Tkinter window), and click **Run Python File**. For the web service, run `app.py` and open <http://127.0.0.1:5000/add?num1=2&num2=3>, or POST JSON `{"num1": 2, "num2": 3}` to `/add`.
+Python (after the one-time `.venv` setup in `requirements.txt` at the CSC-20 folder):
 
-See also the [VS Code guide](../../VSCODE_GUIDE.md).
+```sh
+source .venv/bin/activate
+cd "Mamoun-Phillips/19 - Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API/CSC-20-Calculator-Projects/CSC-20 Addition of Two Numbers Python"
+python addition.py
+python additionGUI.py
+python app.py
+```
+
+Test `app.py` from a second terminal: `curl "http://127.0.0.1:5000/add?num1=10&num2=20"`. Tkinter on Homebrew Python needs `brew install python-tk` once.
 <!-- vscode-run:end -->

@@ -3,7 +3,7 @@
  *  BinaryTreeGUI.java (Iteration Example 2)  -  window that draws the tree
  *  and shows the visit order for each traversal
  * ============================================================================
- *  Start the program from Main.java (it creates this window).
+ *  Start the program from Main7.java (it creates this window).
  *
  *  LAYOUT : NORTH = heading, CENTER = tree drawing + output box,
  *           SOUTH = 4 buttons + status line.
@@ -18,12 +18,11 @@
  *                     Postorder D E B F G C A
  *
  *  LIMITATION : TreeDrawingPanel has fixed x/y positions for exactly
- *               7 nodes (3 levels). More than 7 letters in TreeData would
+ *               7 nodes (3 levels). More than 7 letters in TreeData1 would
  *               throw ArrayIndexOutOfBoundsException while drawing.
  *
- *  GUI-2 NOTE : in the "Iteration Example 2- GUI-2" folder, TreeData has no
- *               getTree() method, so the constructor line below does not
- *               compile there. Use TreeData.tree in that folder instead.
+ *  GUI-2 NOTE : the "Iteration Example 2- GUI-2" copy has no getTree();
+ *               its TreeData2 has a public field, read as TreeData2.tree.
  * ============================================================================
  */
 import javax.swing.*;                                     // JFrame, JPanel, JButton, JLabel, JTextArea
@@ -31,7 +30,7 @@ import java.awt.*;                                        // layouts, Color, Fon
 
 public class BinaryTreeGUI extends JFrame {               // this class IS the window
 
-    private BinaryTree tree;                              // traversal logic + data
+    private BinaryTree1 tree;                              // traversal logic + data
     private JTextArea outputArea;                         // shows name, rule and visit order
     private JLabel statusLabel;                           // one-line status at the bottom
 
@@ -39,7 +38,7 @@ public class BinaryTreeGUI extends JFrame {               // this class IS the w
     public BinaryTreeGUI() {
 
         // Load tree data from the separate data source
-        tree = new BinaryTree(TreeData.getTree());       // the BinaryTree object is created HERE
+        tree = new BinaryTree1(TreeData1.getTree());       // the BinaryTree1 object is created HERE
 
         setTitle("Binary Tree Traversal Application");   // window title
         setSize(700, 600);                                // width x height

@@ -9,13 +9,11 @@
  *      POST /add   body {"firstNumber":10,"secondNumber":20,"comment":"Hello"} -> JSON result
  *    Spring automatically turns the returned Result record into JSON.
  *
- *  HOW TO RUN IN VS CODE  (needs Maven: brew install maven, or VS Code "Extension Pack for Java")
- *    1. Open the Java_SpringBoot_Server folder (the one with pom.xml).
- *    2. Open this file and click "Run" above main()  -  VS Code downloads Spring the first time.
- *       or Terminal:  mvn spring-boot:run
- *    3. Browser: http://127.0.0.1:8080/add?firstNumber=10&secondNumber=20&comment=Hello
- *    To use it with the Java client (which calls port 3000), run instead:
- *       mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=3000
+ *  TERMINAL (from the CSC-20 folder; needs Maven: brew install maven):
+ *    cd "Mamoun-Phillips/20 - Projects - OOP Web Application Concepts/Java_SpringBoot_Server"
+ *    mvn spring-boot:run
+ *  TEST (in a second terminal):
+ *    curl "http://127.0.0.1:3000/add?firstNumber=10&secondNumber=20&comment=Hello"
  *
  *  OOP / ANNOTATION CONCEPTS
  *    @SpringBootApplication  - marks the starting class; turns on auto-configuration.

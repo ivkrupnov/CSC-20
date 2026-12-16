@@ -7,17 +7,10 @@
  *    using recursion. Each public "wrapper" method hides the extra index
  *    parameter and calls a private recursive "helper" that starts at index 0.
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "Lab09 - Recursive Array Sum and Maximum".
- *    2. Open src/Main/Lab09.java and click "Run" above main().
- *    Expected output:
- *        60
- *        15
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd "Lab09 - Recursive Array Sum and Maximum/src"
- *    javac Main/Lab09.java
- *    java Main.Lab09
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/15 - Week 12 - CSH - Recursion - Program Stack/Lab09 - Recursive Array Sum and Maximum"
+ *    javac -d out src/Main/*.java
+ *    java -cp out Main.Lab09
  *
  *  RECURSION CHECKLIST
  *    1) BASE CASE that stops   : sum -> index == length (return 0)

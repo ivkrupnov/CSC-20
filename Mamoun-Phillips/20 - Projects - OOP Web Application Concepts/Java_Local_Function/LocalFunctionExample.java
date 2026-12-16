@@ -3,8 +3,10 @@
  *
  *  Compare with the web-service projects: here addNumbers() runs inside the SAME program,
  *  so there is no server, no HTTP, no JSON - the call is a normal Java method call.
- *  HOW TO RUN IN VS CODE: open the Java_Local_Function folder, open this file, click "Run".
- *  TERMINAL:  javac LocalFunctionExample.java   then   java LocalFunctionExample
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/20 - Projects - OOP Web Application Concepts/Java_Local_Function"
+ *    javac -d out *.java
+ *    java -cp out LocalFunctionExample
  *  Output: First 10.0, Second 20.0, Sum 30.0, Comment "Hello from local Java method".  O(1).
  */
 public class LocalFunctionExample {

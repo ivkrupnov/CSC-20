@@ -14,14 +14,10 @@
  *                  screen that belongs to the new state.
  *    The program is always in exactly ONE state. It starts in "Teacher".
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "FSM Context" (the folder with src/).
- *    2. Open src/ContextBasedGUI.java and click "Run" above main().
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd "FSM Context/src"
- *    javac ContextBasedGUI.java
- *    java ContextBasedGUI
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/17 - Programming Examples/FSM Context"
+ *    javac -d out src/*.java
+ *    java -cp out ContextBasedGUI
  *
  *  WHAT HAPPENS ON A CLICK
  *    drop-down change      -> lambda in the constructor -> updateGUI(context)

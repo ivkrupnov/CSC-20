@@ -5,16 +5,16 @@
 | [CompareTwoTrees](CompareTwoTrees/) | [`CompareBinaryTrees`](CompareTwoTrees/src/CompareBinaryTrees.java) | Compare two binary trees recursively to check that their shapes and node values match. |
 | [BinaryOptimizationDemo](BinaryOptimizationDemo/) | [`BinaryOptimizationDemo`](BinaryOptimizationDemo/src/BinaryOptimizationDemo.java) | Compare multiplication by 16 with a left shift and test odd or even numbers with a bit mask. |
 | [FSM Context](FSM%20Context/) | [`ContextBasedGUI`](FSM%20Context/src/ContextBasedGUI.java) | Switch between teacher, student, and admin views and try the two-question student quiz. |
-| [Iteration Example 1](Iteration%20Example%201/) | [`Main`](Iteration%20Example%201/src/Main.java) | Print preorder, inorder, and postorder traversals of a binary tree stored in an array. |
-| [Iteration Example 2- GUI](Iteration%20Example%202-%20GUI/) | [`Main`](Iteration%20Example%202-%20GUI/src/Main.java) | Draw the tree and show the rule and visit order for each traversal. |
-| [Iteration Example 2- GUI-2](Iteration%20Example%202-%20GUI-2/) | [`Main`](Iteration%20Example%202-%20GUI-2/src/Main.java) | Compare the version that exposes the tree as a public field. See the build note below. |
-| [HeapifyGUI](HeapifyGUI/) | [`Main`](HeapifyGUI/src/Main.java) | Step through the comparisons and swaps that turn an array into a min-heap. |
+| [Iteration Example 1](Iteration%20Example%201/) | [`Main6`](Iteration%20Example%201/src/Main6.java) | Print preorder, inorder, and postorder traversals of a binary tree stored in an array. |
+| [Iteration Example 2- GUI](Iteration%20Example%202-%20GUI/) | [`Main7`](Iteration%20Example%202-%20GUI/src/Main7.java) | Draw the tree and show the rule and visit order for each traversal. |
+| [Iteration Example 2- GUI-2](Iteration%20Example%202-%20GUI-2/) | [`Main8`](Iteration%20Example%202-%20GUI-2/src/Main8.java) | Compare the version that exposes the tree as a public field. See the note below. |
+| [HeapifyGUI](HeapifyGUI/) | [`Main5`](HeapifyGUI/src/Main5.java) | Step through the comparisons and swaps that turn an array into a min-heap. |
 | [Speech2TextPython OOP Example Mamoun](Speech2TextPython%20OOP%20Example%20Mamoun/) | Python notebooks | List microphones, record a five-second audio clip, and transcribe speech. |
 | [Web Service add two numbers with Text](Web%20Service%20add%20two%20numbers%20with%20Text/) | [Flask notebook](Web%20Service%20add%20two%20numbers%20with%20Text/Adding2NumbersWith%20Message.ipynb) | Send two numbers and a message to a Flask endpoint and get their sum and a timestamped reply. |
 
-Compile each Java example separately. Several projects use the class name `Main`.
+Every class name in the repo is unique (`Main`, `Main1`, `Main2`, ...), so all examples can be open in VS Code at once.
 
-**Iteration Example 2** — [GUI](Iteration%20Example%202-%20GUI/) runs as supplied. In [GUI-2](Iteration%20Example%202-%20GUI-2/), [TreeData.java](Iteration%20Example%202-%20GUI-2/src/TreeData.java) exposes a field, but [BinaryTreeGUI.java](Iteration%20Example%202-%20GUI-2/src/BinaryTreeGUI.java#L42) calls a missing getter. To run this version, replace `TreeData.getTree()` with `TreeData.tree` on line 42.
+**Iteration Example 2** — [GUI](Iteration%20Example%202-%20GUI/) reads the letters through a getter, `TreeData1.getTree()`. In [GUI-2](Iteration%20Example%202-%20GUI-2/), [TreeData2.java](Iteration%20Example%202-%20GUI-2/src/TreeData2.java) exposes a public field, so [BinaryTreeGUI1.java](Iteration%20Example%202-%20GUI-2/src/BinaryTreeGUI1.java) reads `TreeData2.tree`. The original GUI-2 file still called the missing getter and did not compile; that line is fixed.
 
 ## Develop a Java application for Two-Dimensional Array Operations and Matrix Processing
 

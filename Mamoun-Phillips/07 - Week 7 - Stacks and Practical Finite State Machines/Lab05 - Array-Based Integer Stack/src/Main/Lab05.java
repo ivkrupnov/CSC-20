@@ -8,16 +8,10 @@
  *    Creates a StackInt (from package Main16), pushes 0..9, and prints the
  *    results of isEmpty / peek / size / pop / toString / clear.
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "Lab05 - Array-Based Integer Stack"
- *       (the folder that contains src/). Both packages (Main and Main16) must
- *       be under src/ so the import works.
- *    2. Open src/Main/Lab05.java and click "Run" above main().
- *
- *  HOW TO RUN IN A TERMINAL (run from src/ so both packages are found)
- *    cd "Lab05 - Array-Based Integer Stack/src"
- *    javac Main/Lab05.java Main16/StackInt.java
- *    java Main.Lab05
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/07 - Week 7 - Stacks and Practical Finite State Machines/Lab05 - Array-Based Integer Stack"
+ *    javac -d out src/Main/*.java src/Main16/*.java
+ *    java -cp out Main.Lab05
  *
  *  EXPECTED OUTPUT (one value per line)
  *    true, -1, 0, [0,1,2,3,4,5,6,7,8,9], false, 9, 10,

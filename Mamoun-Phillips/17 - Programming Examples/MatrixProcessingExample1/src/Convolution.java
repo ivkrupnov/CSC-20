@@ -7,7 +7,10 @@
  *  TRACE with A = 1..25 and filter {{0,0,0},{1,1,1},{0,0,0}}:
  *    i=0, j=0: window rows 0..2, cols 0..2 -> only middle row counts -> 6+7+8 = 21
  *    i=0, j=1: window moves one column right -> 7+8+9 = 24
- *  Run it through Main.java (this class has no main()).
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/17 - Programming Examples/MatrixProcessingExample1"
+ *    javac -d out src/*.java
+ *    java -cp out Main9
  */
 
 //  1. Select a 3 × 3 section of the input matrix.

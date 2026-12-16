@@ -20,7 +20,10 @@
  *    -> reads pushInput, checks edge cases, stack.add(value) (OBJECT STATE CHANGES),
  *    -> updateStackDisplay() + updateStatusLabels() + appendToLog().
  *
- *  HOW TO RUN: start StackLauncher.java (this class has no main()).
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/10 - Midterm Exam Nov 2nd 2026/Q5-Test Stack 2 GUI"
+ *    javac -d out src/*.java
+ *    java -cp out StackLauncher
  * =====================================================================================
  */
 import javax.swing.*;                                              // Swing widgets

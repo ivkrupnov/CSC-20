@@ -2,13 +2,10 @@
  * =====================================================================================
  *  Lab07.java  -  Linear Search, Selection Sort, Binary Search on an int array
  * =====================================================================================
- *  HOW TO RUN IN VS CODE
- *    File > Open Folder... -> "Lab07 - Linear Search, Selection Sort, and Binary Search"
- *    (VS Code reads the Eclipse .project/.classpath, or uses src/ as the source folder).
- *    Open src/Main/Lab07.java and click "Run" above main().
- *  TERMINAL (from the Lab07 folder):
- *    javac -d bin src/Main/Lab07.java   then   java -cp bin Main.Lab07
- *    ("Main" is the PACKAGE name, so the full class name is Main.Lab07)
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/13 - Week 10 - Search vs Sort/Lab07 - Linear Search, Selection Sort, and Binary Search"
+ *    javac -d out src/Main/*.java
+ *    java -cp out Main.Lab07
  *  EXPECTED OUTPUT:  false  true  -1  2
  *
  *  DATA STRUCTURE: int[] - fixed-size array with O(1) access by index.

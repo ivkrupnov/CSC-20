@@ -7,16 +7,10 @@
  *    row (row-major order) and prints "found at row R, column C" or
  *    "was not found".
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick the "Array Search Examples" folder.
- *    2. Open src/SearchTwoDimArray.java and click "Run" above main().
- *    3. Type a whole number in the TERMINAL panel and press Enter.
- *       (Typing letters throws InputMismatchException: nextInt() needs an int.)
- *
- *  HOW TO RUN IN A TERMINAL
- *    cd "Array Search Examples/src"
- *    javac SearchTwoDimArray.java
- *    java SearchTwoDimArray
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/08 - Week 8 - Introduction to Recursion, Nodes , List and Trees/Array Search Examples"
+ *    javac -d out src/*.java
+ *    java -cp out SearchTwoDimArray
  *
  *  DATA STRUCTURE : 2-D array = an array of rows; numbers[row][col].
  *                   numbers.length = number of rows (3),

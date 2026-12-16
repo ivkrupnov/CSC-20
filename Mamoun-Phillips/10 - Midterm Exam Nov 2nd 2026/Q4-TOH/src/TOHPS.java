@@ -15,8 +15,10 @@
  *  Recursion depth (program stack) = N, so extra memory is O(N).
  *  OUTPUT for N = 3:  1->3, 1->2, 3->2, 1->3, 2->1, 2->3, 1->3   Total moves = 7
  *
- *  HOW TO RUN IN VS CODE: open this project folder, open src/TOHPS.java, click "Run".
- *  TERMINAL:  javac -d out src/*.java   then   java -cp out TOHPS
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/10 - Midterm Exam Nov 2nd 2026/Q4-TOH"
+ *    javac -d out src/*.java
+ *    java -cp out TOHPS
  * =====================================================================================
  */
 public class TOHPS {

@@ -1,0 +1,21 @@
+# Python packages for every Python program and notebook in this repo.
+# One-time setup, in the terminal from the CSC-20 folder:
+#   python3 -m venv .venv
+#   source .venv/bin/activate
+#   pip install -r requirements.txt
+# Then, in each new terminal: source .venv/bin/activate
+# In VS Code pick ".venv" as the Python interpreter / notebook kernel.
+# Speech notebooks also need: brew install portaudio   then   pip install PyAudio
+
+ipykernel
+Flask>=3.1,<4
+gspread
+google-auth
+num2words
+python-dotenv
+pandas
+numpy
+scikit-learn
+matplotlib
+openpyxl
+SpeechRecognition

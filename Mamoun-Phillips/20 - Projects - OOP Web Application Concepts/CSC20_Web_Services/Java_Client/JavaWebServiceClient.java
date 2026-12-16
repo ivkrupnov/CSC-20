@@ -9,14 +9,10 @@
  *    and prints each HTTP status code and response body. The server (Flask, Spring Boot,
  *    or TypeScript/Express) does the adding and replies with JSON.
  *
- *  HOW TO RUN IN VS CODE  (a server must be running first!)
- *    Easiest: File > Open Workspace from File... -> CSC20_Web_Services/CSC20.code-workspace
- *      Terminal > Run Task... -> "1. Set up Flask" (once), then "2. Start Flask",
- *      then "3. Run Java client".
- *    Manual: start ../Python_Flask_Server/app.py (port 3000), then open this folder,
- *      open JavaWebServiceClient.java and click "Run" above main().
- *    TERMINAL (this folder):  javac JavaWebServiceClient.java   then   java JavaWebServiceClient
- *    No server running -> you will see "GET error: ..." and "POST error: ..." (connection refused).
+ *  TERMINAL (from the CSC-20 folder; start the Flask, Spring Boot or TypeScript server first):
+ *    cd "Mamoun-Phillips/20 - Projects - OOP Web Application Concepts/CSC20_Web_Services/Java_Client"
+ *    javac -d out *.java
+ *    java -cp out JavaWebServiceClient
  *
  *  WEB CONCEPTS
  *    GET  http://127.0.0.1:3000/add?firstNumber=10.0&secondNumber=20.0&comment=Hello+from+Java+client

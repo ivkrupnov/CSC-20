@@ -13,7 +13,10 @@
  *    clear: top = -1 ("lazy" clear - old values stay in the array but are
  *           unreachable, so this is O(1) instead of erasing every slot)
  *
- *  Run it from Lab05.java (src/Main/Lab05.java) - this class has no main().
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/07 - Week 7 - Stacks and Practical Finite State Machines/Lab05 - Array-Based Integer Stack"
+ *    javac -d out src/Main/*.java src/Main16/*.java
+ *    java -cp out Main.Lab05
  *
  *  BIG-O : push, pop, peek, isEmpty, size, clear are all O(1).
  *          toString is O(n) (visits every item).

@@ -10,10 +10,10 @@
  *    The method name "substract" is spelled that way in the code - keep it the same or
  *    additionGUI.java will not compile.
  *
- *  HOW TO RUN IN VS CODE
- *    File > Open Folder... -> pick "CSC-20 Addition of Two Numbers Java".
- *    Open addition.java, click "Run" above main(), then type the answers in the TERMINAL.
- *  TERMINAL (in this folder):   javac addition.java   then   java addition
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/19 - Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API/CSC-20-Calculator-Projects/CSC-20 Addition of Two Numbers Java"
+ *    javac -d out *.java
+ *    java -cp out addition
  *  Example: 7 <Enter> 3 <Enter> multiply <Enter>   ->  The product is: 21
  *
  *  Edge cases: typing a non-number throws InputMismatchException; "divide" with 0 as the

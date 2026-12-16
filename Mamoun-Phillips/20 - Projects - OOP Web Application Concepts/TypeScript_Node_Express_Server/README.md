@@ -2,11 +2,6 @@
 
 Requires Node.js.
 
-## Install and run
-```bash
-npm install
-npm start
-```
 Server: http://127.0.0.1:3000/
 
 GET browser test:
@@ -18,18 +13,15 @@ POST: `http://127.0.0.1:3000/add`, JSON body:
 ```
 
 <!-- vscode-run:start -->
-## Run in VS Code
+## Run
 
-1. Install Node.js. **File > Open Folder...** and open this folder (the one with `package.json`).
-2. In the terminal, run each of these in order:
+Needs Node.js. In the terminal, from the CSC-20 folder:
 
-   ```sh
-   npm install
-   npm start
-   ```
+```sh
+cd "Mamoun-Phillips/20 - Projects - OOP Web Application Concepts/TypeScript_Node_Express_Server"
+npm install
+npm start
+```
 
-3. Leave it running. It serves <http://127.0.0.1:3000>. Test it with <http://127.0.0.1:3000/add?firstNumber=10&secondNumber=20&comment=Hello> or the Java client in `../CSC20_Web_Services/Java_Client`.
-4. Stop it with Ctrl+C.
-
-See also the [VS Code guide](../../VSCODE_GUIDE.md).
+Test from a second terminal: `curl "http://127.0.0.1:3000/add?firstNumber=10&secondNumber=20&comment=Hello"`
 <!-- vscode-run:end -->

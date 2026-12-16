@@ -8,13 +8,12 @@
 //      POST /add  with a JSON body                             -> JSON result
 //    Invalid or missing numbers -> HTTP 400 with {"error": "..."}.
 //
-//  HOW TO RUN IN VS CODE  (needs Node.js: https://nodejs.org or "brew install node")
-//    1. Open the TypeScript_Node_Express_Server folder.
-//    2. Terminal > New Terminal:
-//         npm install        (once - downloads express, tsx, typescript)
-//         npm start          (runs "tsx server.ts")
-//    3. Browser: http://127.0.0.1:3000/add?firstNumber=10&secondNumber=20&comment=Hello
-//    Stop with Ctrl+C.
+//  TERMINAL (from the CSC-20 folder; needs Node.js):
+//    cd "Mamoun-Phillips/20 - Projects - OOP Web Application Concepts/TypeScript_Node_Express_Server"
+//    npm install
+//    npm start
+//  TEST (in a second terminal):
+//    curl "http://127.0.0.1:3000/add?firstNumber=10&secondNumber=20&comment=Hello"
 // =====================================================================================
 
 // Import the Express web framework

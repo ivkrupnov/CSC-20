@@ -2,15 +2,10 @@
  * ============================================================================
  *  MatrixGUI.java  (package arrayops)  -  Swing "Matrix Calculator" (3 tabs)
  * ============================================================================
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "ArrayBasicOps - Matrix Calculator"
- *       (the folder that contains src/).
- *    2. Open src/arrayops/MatrixGUI.java and click "Run" above main().
- *
- *  HOW TO RUN IN A TERMINAL (compile the whole package from src/)
- *    cd "ArrayBasicOps - Matrix Calculator/src"
- *    javac arrayops/*.java
- *    java arrayops.MatrixGUI
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/06 - Week 6 - Creating Packages and Importing Classes/ArrayBasicOps - Matrix Calculator"
+ *    javac -d out src/arrayops/*.java
+ *    java -cp out arrayops.MatrixGUI
  *
  *  THE THREE TABS
  *    1) Numerical Matrix : type two int matrices (one row per line, numbers

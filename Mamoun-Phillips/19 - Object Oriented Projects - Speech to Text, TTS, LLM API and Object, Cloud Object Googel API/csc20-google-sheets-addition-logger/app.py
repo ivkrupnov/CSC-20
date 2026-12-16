@@ -10,16 +10,12 @@
 #    the hood the gspread library signs a JSON Web Token (JWT) with that key to prove
 #    who it is to Google - see "JSON Web Token (JWT).pdf" in the parent folder.
 #
-#  HOW TO RUN IN VS CODE
-#    1. Open the csc20-google-sheets-addition-logger folder.
-#    2. Terminal > New Terminal:
-#         python3 -m venv .venv  &&  source .venv/bin/activate     (Windows: .venv\Scripts\activate)
-#         python -m pip install -r requirements.txt
-#    3. Copy .env.example to .env and fill in SPREADSHEET_ID (the long id in the sheet URL).
-#    4. Put your service-account key file here as credentials.json, and share the sheet
-#       with the service account's e-mail as an Editor. NEVER commit .env or credentials.json.
-#    5. Select the .venv interpreter (Cmd/Ctrl+Shift+P > Python: Select Interpreter),
-#       then run:  python app.py   and open http://127.0.0.1:5000
+#  TERMINAL (from the CSC-20 folder; one-time .venv setup is in requirements.txt):
+#    source .venv/bin/activate
+#    cd "Mamoun-Phillips/19 - Object Oriented Projects - Speech to Text, TTS, LLM API and Object, Cloud Object Googel API/csc20-google-sheets-addition-logger"
+#    cp .env.example .env
+#    python app.py
+#  (fill in .env and add the service-account JSON key before the first run)
 #
 #  OOP / WEB TALKING POINTS
 #    - "app" is a Flask OBJECT; @app.route registers home() as the handler for "/".

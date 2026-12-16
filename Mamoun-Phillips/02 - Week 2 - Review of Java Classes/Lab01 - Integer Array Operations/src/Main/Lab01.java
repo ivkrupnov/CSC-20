@@ -8,17 +8,10 @@
  *    professor's built-in auto-grader: it calls every method, including on
  *    an EMPTY array, and prints a grade out of 25.
  *
- *  HOW TO RUN IN VS CODE
- *    1. File > Open Folder... and pick "Lab01 - Integer Array Operations".
- *    2. Open src/Main/Lab01.java and click "Run" above main().
- *    Expected output:
- *        Grade: 25 / 25
- *        Comments: Great work!
- *
- *  HOW TO RUN IN A TERMINAL (package Main -> run from src/)
- *    cd "Lab01 - Integer Array Operations/src"
- *    javac Main/Lab01.java
- *    java Main.Lab01
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/02 - Week 2 - Review of Java Classes/Lab01 - Integer Array Operations"
+ *    javac -d out src/Main/*.java
+ *    java -cp out Main.Lab01
  *
  *  DATA STRUCTURE : one-dimensional int array stored in a private field.
  *  BIG-O          : getSize O(1), getElement O(1),
