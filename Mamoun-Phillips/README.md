@@ -1,5 +1,7 @@
 # CSC-20 with Mamoun/Phillips
 
+> **Running a project:** see [VSCODE_GUIDE.md](VSCODE_GUIDE.md) for one-time VS Code setup, the "open one project folder" rule, debugger tips for tracing code, and a table of every project's start file. Each project's README has a **Run in VS Code** section, and every source file starts with a comment block that says what it does, how to run it, its data structure, Big-O, and a sample trace.
+
 - [Week 2 - Review of Java Classes](02%20-%20Week%202%20-%20Review%20of%20Java%20Classes/)
   - [Lab01 - Integer Array Operations](02%20-%20Week%202%20-%20Review%20of%20Java%20Classes/Lab01%20-%20Integer%20Array%20Operations/) — Get an array’s size and elements, then find the minimum, maximum, and sum.
 - [Week 4 - Review of Parsing and Interpreting](04%20-%20Week%204%20-%20Review%20of%20Parsing%20and%20Interpreting/)

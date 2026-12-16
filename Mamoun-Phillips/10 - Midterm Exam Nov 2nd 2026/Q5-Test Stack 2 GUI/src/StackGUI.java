@@ -1,44 +1,69 @@
-import javax.swing.*;
-import javax.swing.border.TitledBorder;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.image.BufferedImage;
-import java.util.ArrayList;
+/*
+ * =====================================================================================
+ *  StackGUI.java  -  a STACK of Strings with a Swing window  (same file as Midterm Q5)
+ * =====================================================================================
+ *  WHAT THIS FILE DOES
+ *    1) Type a capacity and click "Initialize Stack".
+ *    2) Push values, Pop, Peek, or Clear. The right panel shows the stack TOP FIRST
+ *       (the top has an arrow), and the bottom panel logs every operation with the time.
+ *
+ *  DATA STRUCTURE: STACK (LIFO) stored in ArrayList<String> stack.
+ *    The END of the ArrayList is the TOP of the stack.
+ *      push  = stack.add(value)                 O(1) amortized
+ *      pop   = stack.remove(stack.size() - 1)   O(1)
+ *      peek  = stack.get(stack.size() - 1)      O(1)
+ *      updateStackDisplay (redraw whole list)   O(n)
+ *    maxSize is the capacity chosen by the user -> "Stack Overflow" when full,
+ *    "Stack Underflow" when popping an empty stack.
+ *
+ *  EVENT FLOW (exam talking point): click Push -> ActionListener -> pushElement()
+ *    -> reads pushInput, checks edge cases, stack.add(value) (OBJECT STATE CHANGES),
+ *    -> updateStackDisplay() + updateStatusLabels() + appendToLog().
+ *
+ *  HOW TO RUN: start StackLauncher.java (this class has no main()).
+ * =====================================================================================
+ */
+import javax.swing.*;                                              // Swing widgets
+import javax.swing.border.TitledBorder;                            // border with a title
+import java.awt.*;                                                 // layouts, Color, Font, Graphics2D
+import java.awt.event.ActionEvent;                                 // button-click event
+import java.awt.event.ActionListener;                              // interface for click handlers
+import java.awt.image.BufferedImage;                               // in-memory image (for the window icon)
+import java.util.ArrayList;                                        // the list that stores the stack
 
 /**
  * Stack GUI Application - Main Implementation
  * Provides a graphical interface for stack operations
  */
-public class StackGUI extends JFrame {
+public class StackGUI extends JFrame {                             // this object IS the window
     // Stack implementation
-    private ArrayList<String> stack;
-    private int maxSize;
-    private boolean stackInitialized = false;
+    private ArrayList<String> stack;                               // the stack data; last element = TOP
+    private int maxSize;                                           // capacity set by the user
+    private boolean stackInitialized = false;                      // false until "Initialize Stack" succeeds
 
     // GUI Components
-    private JTextField sizeInput;
-    private JTextField pushInput;
+    private JTextField sizeInput;                                  // capacity input
+    private JTextField pushInput;                                  // value to push
     private JButton initButton;
     private JButton pushButton;
     private JButton popButton;
     private JButton peekButton;
     private JButton clearButton;
-    private JList<String> stackDisplay;
-    private DefaultListModel<String> listModel;
-    private JLabel statusLabel;
-    private JLabel stackInfoLabel;
-    private JTextArea logArea;
-    private JScrollPane logScrollPane;
+    private JList<String> stackDisplay;                            // visual list of the stack (top first)
+    private DefaultListModel<String> listModel;                    // the data behind stackDisplay
+    private JLabel statusLabel;                                    // last action / error message
+    private JLabel stackInfoLabel;                                 // "Size 3/5 | Available"
+    private JTextArea logArea;                                     // operation history
+    private JScrollPane logScrollPane;                             // scroll bars for the log
 
     /**
      * Constructor - Initialize the GUI
      */
     public StackGUI() {
-        initializeComponents();
-        setupLayout();
-        setupEventHandlers();
-        setWindowProperties();
+        initializeComponents();                                    // 1. create widgets + empty stack
+        setupLayout();                                             // 2. arrange them in panels
+        setupEventHandlers();                                      // 3. connect buttons to methods
+        setWindowProperties();                                     // 4. title, size, icon
     }
 
     /**
@@ -46,11 +71,11 @@ public class StackGUI extends JFrame {
      */
     private void initializeComponents() {
         // Initialize stack
-        stack = new ArrayList<>();
-        maxSize = 0;
+        stack = new ArrayList<>();                                 // empty stack
+        maxSize = 0;                                               // no capacity until initialized
 
         // Input components
-        sizeInput = new JTextField(10);
+        sizeInput = new JTextField(10);                            // 10 columns wide
         pushInput = new JTextField(15);
 
         // Buttons
@@ -61,7 +86,7 @@ public class StackGUI extends JFrame {
         clearButton = new JButton("Clear");
 
         // List for stack display
-        listModel = new DefaultListModel<>();
+        listModel = new DefaultListModel<>();                      // model = the items; JList = how they look
         stackDisplay = new JList<>(listModel);
         stackDisplay.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         stackDisplay.setFont(new Font("Monospaced", Font.PLAIN, 14));
@@ -71,15 +96,15 @@ public class StackGUI extends JFrame {
         stackInfoLabel = new JLabel("Stack Info: Size 0/0");
 
         // Log area
-        logArea = new JTextArea(8, 30);
+        logArea = new JTextArea(8, 30);                            // 8 rows x 30 columns
         logArea.setEditable(false);
         logArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
-        logArea.setBackground(new Color(248, 248, 248));
+        logArea.setBackground(new Color(248, 248, 248));           // light grey
         logScrollPane = new JScrollPane(logArea);
         logScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
 
         // Initially disable stack operation buttons
-        setStackOperationsEnabled(false);
+        setStackOperationsEnabled(false);                          // cannot push/pop before initializing
 
         // Add initial log message
         appendToLog("Welcome to Stack GUI! Please initialize the stack first.");
@@ -89,7 +114,7 @@ public class StackGUI extends JFrame {
      * Setup the layout of components
      */
     private void setupLayout() {
-        setLayout(new BorderLayout());
+        setLayout(new BorderLayout());                             // NORTH / WEST / CENTER / SOUTH regions
 
         // Top panel - Stack initialization
         JPanel topPanel = new JPanel(new FlowLayout());
@@ -100,7 +125,7 @@ public class StackGUI extends JFrame {
 
         // Left panel - Stack operations
         JPanel leftPanel = new JPanel();
-        leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
+        leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS)); // stack children vertically
         leftPanel.setBorder(new TitledBorder("Stack Operations"));
 
         // Push panel
@@ -110,13 +135,13 @@ public class StackGUI extends JFrame {
         pushPanel.add(pushButton);
 
         // Button panel
-        JPanel buttonPanel = new JPanel(new GridLayout(1, 3, 5, 5));
+        JPanel buttonPanel = new JPanel(new GridLayout(1, 3, 5, 5)); // Pop | Peek | Clear
         buttonPanel.add(popButton);
         buttonPanel.add(peekButton);
         buttonPanel.add(clearButton);
 
         leftPanel.add(pushPanel);
-        leftPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        leftPanel.add(Box.createRigidArea(new Dimension(0, 10))); // 10 px vertical spacer
         leftPanel.add(buttonPanel);
         leftPanel.add(Box.createRigidArea(new Dimension(0, 10)));
 
@@ -153,10 +178,10 @@ public class StackGUI extends JFrame {
      */
     private void setupEventHandlers() {
         // Initialize button
-        initButton.addActionListener(new ActionListener() {
+        initButton.addActionListener(new ActionListener() {        // anonymous class implementing ActionListener
             @Override
             public void actionPerformed(ActionEvent e) {
-                initializeStack();
+                initializeStack();                                 // click -> set capacity
             }
         });
 
@@ -164,7 +189,7 @@ public class StackGUI extends JFrame {
         pushButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                pushElement();
+                pushElement();                                     // click -> push
             }
         });
 
@@ -172,7 +197,7 @@ public class StackGUI extends JFrame {
         popButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                popElement();
+                popElement();                                      // click -> pop
             }
         });
 
@@ -180,7 +205,7 @@ public class StackGUI extends JFrame {
         peekButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                peekElement();
+                peekElement();                                     // click -> peek
             }
         });
 
@@ -188,12 +213,12 @@ public class StackGUI extends JFrame {
         clearButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                clearStack();
+                clearStack();                                      // click -> clear
             }
         });
 
         // Enter key support for inputs
-        sizeInput.addActionListener(e -> initializeStack());
+        sizeInput.addActionListener(e -> initializeStack());       // pressing Enter in a text field fires its ActionListener
         pushInput.addActionListener(e -> pushElement());
     }
 
@@ -222,23 +247,24 @@ public class StackGUI extends JFrame {
      * Create a simple stack icon
      */
     private Image createStackIcon() {
-        int size = 32;
-        BufferedImage icon = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g2d = icon.createGraphics();
-        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        int size = 32;                                             // 32 x 32 pixels
+        BufferedImage icon = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB); // transparent image
+        Graphics2D g2d = icon.createGraphics();                    // "pen" for drawing on the image
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON); // smooth edges
 
         // Draw stack representation
         g2d.setColor(Color.BLUE);
         for (int i = 0; i < 4; i++) {
-            g2d.fillRect(4, 4 + i * 6, 24, 4);
+            g2d.fillRect(4, 4 + i * 6, 24, 4);                     // four bars stacked on top of each other
         }
 
-        g2d.dispose();
+        g2d.dispose();                                             // release drawing resources
         return icon;
     }
 
     /**
      * Initialize the stack with specified size
+     * Edge cases: empty input, non-number, size <= 0, size > 100.
      */
     private void initializeStack() {
         try {
@@ -248,7 +274,7 @@ public class StackGUI extends JFrame {
                 return;
             }
 
-            int size = Integer.parseInt(sizeText);
+            int size = Integer.parseInt(sizeText);                 // throws NumberFormatException on "abc"
             if (size <= 0) {
                 showError("Stack size must be greater than 0.");
                 return;
@@ -259,11 +285,11 @@ public class StackGUI extends JFrame {
                 return;
             }
 
-            maxSize = size;
-            stack.clear();
-            stackInitialized = true;
+            maxSize = size;                                        // STATE CHANGE: new capacity
+            stack.clear();                                         // start empty
+            stackInitialized = true;                               // operations now allowed
 
-            setStackOperationsEnabled(true);
+            setStackOperationsEnabled(true);                       // enable Push/Pop/Peek/Clear
             updateStackDisplay();
             updateStatusLabels();
 
@@ -278,28 +304,29 @@ public class StackGUI extends JFrame {
 
     /**
      * Push element to stack
+     * Time: O(1) for the push itself (+ O(n) to redraw the list).
      */
     private void pushElement() {
-        if (!stackInitialized) {
+        if (!stackInitialized) {                                   // guard: must initialize first
             showError("Please initialize the stack first.");
             return;
         }
 
-        String value = pushInput.getText().trim();
-        if (value.isEmpty()) {
+        String value = pushInput.getText().trim();                 // what the user typed
+        if (value.isEmpty()) {                                     // edge case: nothing typed
             showError("Please enter a value to push.");
             return;
         }
 
-        if (stack.size() >= maxSize) {
+        if (stack.size() >= maxSize) {                             // edge case: OVERFLOW
             showError("Stack Overflow! Cannot push '" + value + "'. Stack is full.");
             appendToLog("PUSH FAILED: Stack overflow - " + value);
             return;
         }
 
-        stack.add(value);
-        pushInput.setText("");
-        updateStackDisplay();
+        stack.add(value);                                          // PUSH: add to the end (= new top)
+        pushInput.setText("");                                     // clear the input box
+        updateStackDisplay();                                      // redraw
         updateStatusLabels();
 
         appendToLog("PUSHED: " + value + " (Size: " + stack.size() + "/" + maxSize + ")");
@@ -309,6 +336,7 @@ public class StackGUI extends JFrame {
 
     /**
      * Pop element from stack
+     * Time: O(1) for the pop itself.
      */
     private void popElement() {
         if (!stackInitialized) {
@@ -316,13 +344,13 @@ public class StackGUI extends JFrame {
             return;
         }
 
-        if (stack.isEmpty()) {
+        if (stack.isEmpty()) {                                     // edge case: UNDERFLOW
             showError("Stack Underflow! Cannot pop from empty stack.");
             appendToLog("POP FAILED: Stack underflow - stack is empty");
             return;
         }
 
-        String poppedValue = stack.remove(stack.size() - 1);
+        String poppedValue = stack.remove(stack.size() - 1);       // POP: remove the last element (the top)
         updateStackDisplay();
         updateStatusLabels();
 
@@ -333,6 +361,7 @@ public class StackGUI extends JFrame {
 
     /**
      * Peek at top element
+     * Time: O(1). The stack is NOT changed.
      */
     private void peekElement() {
         if (!stackInitialized) {
@@ -346,13 +375,13 @@ public class StackGUI extends JFrame {
             return;
         }
 
-        String topValue = stack.get(stack.size() - 1);
+        String topValue = stack.get(stack.size() - 1);            // PEEK: read the top without removing
         appendToLog("PEEKED: " + topValue + " (top element)");
         statusLabel.setText("Status: Top element is '" + topValue + "'");
         statusLabel.setForeground(Color.MAGENTA);
 
         // Highlight the top element in the list
-        stackDisplay.setSelectedIndex(0);
+        stackDisplay.setSelectedIndex(0);                          // row 0 in the display is the top
     }
 
     /**
@@ -364,8 +393,8 @@ public class StackGUI extends JFrame {
             return;
         }
 
-        int elementsCleared = stack.size();
-        stack.clear();
+        int elementsCleared = stack.size();                        // remember how many for the log
+        stack.clear();                                             // remove all elements
         updateStackDisplay();
         updateStatusLabels();
 
@@ -376,16 +405,17 @@ public class StackGUI extends JFrame {
 
     /**
      * Update the visual display of the stack
+     * Walks the ArrayList BACKWARDS so the top (last index) is shown first. O(n).
      */
     private void updateStackDisplay() {
-        listModel.clear();
+        listModel.clear();                                         // wipe the old display
 
         if (stack.isEmpty()) {
             listModel.addElement("(empty stack)");
         } else {
             // Display stack from top to bottom
-            for (int i = stack.size() - 1; i >= 0; i--) {
-                String prefix = (i == stack.size() - 1) ? "→ " : "  ";
+            for (int i = stack.size() - 1; i >= 0; i--) {          // from last index down to 0
+                String prefix = (i == stack.size() - 1) ? "→ " : "  "; // arrow marks the top
                 listModel.addElement(prefix + stack.get(i));
             }
         }
@@ -397,7 +427,7 @@ public class StackGUI extends JFrame {
     private void updateStatusLabels() {
         if (stackInitialized) {
             stackInfoLabel.setText("Stack Info: Size " + stack.size() + "/" + maxSize +
-                    " | " + (stack.isEmpty() ? "Empty" :
+                    " | " + (stack.isEmpty() ? "Empty" :          // nested ternary: Empty / Full / Available
                     stack.size() == maxSize ? "Full" : "Available"));
         }
     }
@@ -417,7 +447,7 @@ public class StackGUI extends JFrame {
      * Show error message
      */
     private void showError(String message) {
-        JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.ERROR_MESSAGE); // pop-up box
         statusLabel.setText("Status: " + message);
         statusLabel.setForeground(Color.RED);
     }
@@ -426,15 +456,15 @@ public class StackGUI extends JFrame {
      * Append message to log area
      */
     private void appendToLog(String message) {
-        logArea.append(java.time.LocalTime.now().toString().substring(0, 8) + " - " + message + "\n");
-        logArea.setCaretPosition(logArea.getDocument().getLength());
+        logArea.append(java.time.LocalTime.now().toString().substring(0, 8) + " - " + message + "\n"); // "HH:MM:SS - msg"
+        logArea.setCaretPosition(logArea.getDocument().getLength()); // auto-scroll to the newest line
     }
 
     /**
      * Get the current stack state (for testing or external access)
      */
     public ArrayList<String> getStackContents() {
-        return new ArrayList<>(stack);
+        return new ArrayList<>(stack);                             // return a COPY so callers cannot change our stack
     }
 
     /**

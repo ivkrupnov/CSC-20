@@ -1,4 +1,18 @@
-import javax.swing.*;
+/*
+ * =====================================================================================
+ *  StackLauncher.java  -  starts the Stack GUI  (same file as Midterm Q5)
+ * =====================================================================================
+ *  WHAT THIS FILE DOES
+ *    Prints some app info to the console, applies the native look-and-feel, and then
+ *    creates a StackGUI window object (see StackGUI.java for the stack itself).
+ *
+ *  HOW TO RUN IN VS CODE
+ *    Open the "Test Stack 2 GUI" folder, open src/StackLauncher.java, click "Run" above main().
+ *    (StackGUI.java has no main(), so always start the app from THIS file.)
+ *  TERMINAL:  javac -encoding UTF-8 -d out src/*.java   then   java -cp out StackLauncher
+ * =====================================================================================
+ */
+import javax.swing.*;                                              // SwingUtilities, UIManager, JOptionPane, ToolTipManager
 
 /**
  * Stack GUI Application Launcher
@@ -31,13 +45,13 @@ public class StackLauncher {
         setSystemLookAndFeel();
 
         // Launch the GUI on the Event Dispatch Thread
-        SwingUtilities.invokeLater(new Runnable() {
+        SwingUtilities.invokeLater(new Runnable() {                // anonymous Runnable: code to run later on the Swing thread
             @Override
             public void run() {
                 try {
                     // Create and display the main GUI
-                    StackGUI stackGUI = new StackGUI();
-                    stackGUI.setVisible(true);
+                    StackGUI stackGUI = new StackGUI();            // OBJECT CREATED: the window (and its empty stack)
+                    stackGUI.setVisible(true);                     // show the window
 
                     System.out.println("Stack GUI application launched successfully!");
 
@@ -174,11 +188,12 @@ public class StackLauncher {
      */
     public static void launchWithArgs(String[] args) {
         // Parse command line arguments if needed
-        boolean debugMode = false;
-        boolean verboseMode = false;
+        // (Note: main() never calls this method, so these flags are only used if you call it yourself.)
+        boolean debugMode = false;                                 // set by -debug / --debug
+        boolean verboseMode = false;                               // set by -verbose / --verbose
 
-        for (String arg : args) {
-            switch (arg.toLowerCase()) {
+        for (String arg : args) {                                  // look at each command-line word
+            switch (arg.toLowerCase()) {                           // switch on a String (case-insensitive here)
                 case "-debug":
                 case "--debug":
                     debugMode = true;

@@ -1,15 +1,55 @@
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
+/*
+ * ============================================================================
+ *  ContextBasedGUI.java  -  One window, three "contexts" (a simple FSM)
+ * ============================================================================
+ *  WHAT IT DOES
+ *    A drop-down at the top picks the context: Teacher, Student or Admin.
+ *    Each choice REBUILDS the center panel with different buttons. The
+ *    Student view has a two-question multiple-choice quiz that is scored.
+ *
+ *  WHY "FSM" (Finite State Machine)
+ *    STATES      : Teacher, Student, Admin (a finite set)
+ *    INPUT/EVENT : the user picks a value in the drop-down
+ *    TRANSITION  : updateGUI(newState) removes the old screen and draws the
+ *                  screen that belongs to the new state.
+ *    The program is always in exactly ONE state. It starts in "Teacher".
+ *
+ *  HOW TO RUN IN VS CODE
+ *    1. File > Open Folder... and pick "FSM Context" (the folder with src/).
+ *    2. Open src/ContextBasedGUI.java and click "Run" above main().
+ *
+ *  HOW TO RUN IN A TERMINAL
+ *    cd "FSM Context/src"
+ *    javac ContextBasedGUI.java
+ *    java ContextBasedGUI
+ *
+ *  WHAT HAPPENS ON A CLICK
+ *    drop-down change      -> lambda in the constructor -> updateGUI(context)
+ *    Teacher/Admin buttons -> JOptionPane message only (placeholders)
+ *    "Start Two-Question Quiz" -> startQuiz() -> score shown in a popup
+ *
+ *  QUIZ ANSWERS (stored as INDEXES into each choices row)
+ *    Q1 FIFO structure          -> answers[0] = 1 -> "Queue"
+ *    Q2 binary search time      -> answers[1] = 2 -> "O(log n)"
+ *
+ *  DATA STRUCTURES : String[] questions, String[][] choices (2-D array:
+ *    one row per question), int[] answers (parallel to questions),
+ *    JRadioButton[][] options (same shape as choices).
+ *  BIG-O : scoring loops over 2 x 4 options -> O(questions * choices).
+ * ============================================================================
+ */
+import javax.swing.*;                                     // JFrame, JPanel, JComboBox, JRadioButton, ...
+import java.awt.*;                                        // BorderLayout, FlowLayout, Font, Component
+import java.awt.event.*;                                  // event classes (lambdas are used as listeners)
 
 // ==========================================
 // Context-Based GUI Demonstration
 // ==========================================
-public class ContextBasedGUI extends JFrame {
+public class ContextBasedGUI extends JFrame {             // this class IS the main window
 
-    private JComboBox<String> contextSelector;
-    private JPanel mainPanel;
-    private JLabel titleLabel;
+    private JComboBox<String> contextSelector;            // drop-down: Teacher / Student / Admin
+    private JPanel mainPanel;                             // center area that is rebuilt on every state change
+    private JLabel titleLabel;                            // "TEACHER DASHBOARD", etc.
 
     // Quiz questions
     private String[] questions = {
@@ -17,38 +57,39 @@ public class ContextBasedGUI extends JFrame {
             "2. What is the time complexity of binary search?"
     };
 
-    private String[][] choices = {
+    private String[][] choices = {                        // choices[question][option]
             {"Stack", "Queue", "Tree", "Graph"},
             {"O(n)", "O(n^2)", "O(log n)", "O(1)"}
     };
 
-    private int[] answers = {1, 2};
+    private int[] answers = {1, 2};                       // correct option index per question: Queue, O(log n)
 
+    // Constructor: builds the window and shows the initial "Teacher" state.
     public ContextBasedGUI() {
 
-        setTitle("Context-Based GUI Demonstration");
-        setSize(750, 550);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+        setTitle("Context-Based GUI Demonstration");     // window title
+        setSize(750, 550);                                // width x height in pixels
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);   // closing the window ends the program
+        setLocationRelativeTo(null);                      // center on screen
 
-        setLayout(new BorderLayout(10, 10));
+        setLayout(new BorderLayout(10, 10));              // NORTH / CENTER regions with 10 px gaps
 
         // ======================================
         // TOP PANEL - Context Selection
         // ======================================
 
-        JPanel topPanel = new JPanel(new FlowLayout());
+        JPanel topPanel = new JPanel(new FlowLayout());   // items left-to-right, centered
 
         JLabel selectLabel = new JLabel("Select Application Context:");
 
         contextSelector = new JComboBox<>(
-                new String[]{"Teacher", "Student", "Admin"}
+                new String[]{"Teacher", "Student", "Admin"} // the three states
         );
 
         topPanel.add(selectLabel);
         topPanel.add(contextSelector);
 
-        add(topPanel, BorderLayout.NORTH);
+        add(topPanel, BorderLayout.NORTH);                // top of the window
 
         // ======================================
         // MAIN PANEL - Dynamic GUI
@@ -56,41 +97,42 @@ public class ContextBasedGUI extends JFrame {
 
         mainPanel = new JPanel(new BorderLayout(10, 10));
 
-        add(mainPanel, BorderLayout.CENTER);
+        add(mainPanel, BorderLayout.CENTER);              // fills the rest of the window
 
         // Change GUI when context changes
-        contextSelector.addActionListener(e -> {
+        contextSelector.addActionListener(e -> {          // EVENT: user picked a new item
             String context =
-                    (String) contextSelector.getSelectedItem();
+                    (String) contextSelector.getSelectedItem(); // cast Object -> String
 
-            updateGUI(context);
+            updateGUI(context);                           // TRANSITION to the new state
         });
 
         // Initial state
-        updateGUI("Teacher");
+        updateGUI("Teacher");                             // start state of the FSM
 
-        setVisible(true);
+        setVisible(true);                                 // show the window
     }
 
     // ==========================================
     // UPDATE GUI BASED ON CURRENT CONTEXT
     // ==========================================
 
+    // Clears the center panel and builds the screen for 'context'.
     private void updateGUI(String context) {
 
-        mainPanel.removeAll();
+        mainPanel.removeAll();                            // throw away the previous state's components
 
         JPanel content = new JPanel();
-        content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
+        content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS)); // stack items vertically
 
         titleLabel = new JLabel(
-                context.toUpperCase() + " DASHBOARD"
+                context.toUpperCase() + " DASHBOARD"      // e.g. "STUDENT DASHBOARD"
         );
 
         titleLabel.setFont(new Font("Arial", Font.BOLD, 25));
-        titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT); // centered horizontally
 
-        content.add(Box.createVerticalStrut(25));
+        content.add(Box.createVerticalStrut(25));         // 25 px of empty space
         content.add(titleLabel);
         content.add(Box.createVerticalStrut(30));
 
@@ -98,7 +140,7 @@ public class ContextBasedGUI extends JFrame {
         // TEACHER CONTEXT
         // ======================================
 
-        if (context.equals("Teacher")) {
+        if (context.equals("Teacher")) {                  // use equals() for String content, not ==
 
             JLabel info = new JLabel(
                     "Welcome Teacher! Manage your course."
@@ -110,7 +152,7 @@ public class ContextBasedGUI extends JFrame {
             JButton viewResults = new JButton("View Student Results");
             JButton manageQuestions = new JButton("Manage Questions");
 
-            createQuiz.addActionListener(e ->
+            createQuiz.addActionListener(e ->             // CLICK -> simple message popup
                     JOptionPane.showMessageDialog(
                             this, "Teacher: Create a new quiz."
                     )
@@ -128,7 +170,7 @@ public class ContextBasedGUI extends JFrame {
                     )
             );
 
-            content.add(info);
+            content.add(info);                            // add everything top to bottom
             content.add(Box.createVerticalStrut(20));
             content.add(createQuiz);
             content.add(Box.createVerticalStrut(10));
@@ -151,7 +193,7 @@ public class ContextBasedGUI extends JFrame {
 
             JButton takeQuiz = new JButton("Start Two-Question Quiz");
 
-            takeQuiz.addActionListener(e -> startQuiz());
+            takeQuiz.addActionListener(e -> startQuiz()); // CLICK -> startQuiz()
 
             content.add(info);
             content.add(Box.createVerticalStrut(25));
@@ -203,26 +245,27 @@ public class ContextBasedGUI extends JFrame {
 
         content.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        mainPanel.add(content, BorderLayout.CENTER);
+        mainPanel.add(content, BorderLayout.CENTER);      // put the new screen in place
 
-        mainPanel.revalidate();
-        mainPanel.repaint();
+        mainPanel.revalidate();                           // recompute the layout after removeAll/add
+        mainPanel.repaint();                              // redraw so the change is visible
     }
 
     // ==========================================
     // STUDENT QUIZ
     // ==========================================
 
+    // Shows both questions with radio buttons in a dialog and scores the answers.
     private void startQuiz() {
 
         JPanel quizPanel = new JPanel();
-        quizPanel.setLayout(new BoxLayout(quizPanel, BoxLayout.Y_AXIS));
+        quizPanel.setLayout(new BoxLayout(quizPanel, BoxLayout.Y_AXIS)); // vertical list
 
-        ButtonGroup[] groups = new ButtonGroup[2];
+        ButtonGroup[] groups = new ButtonGroup[2];        // one group per question = only one choice selectable
 
-        JRadioButton[][] options = new JRadioButton[2][4];
+        JRadioButton[][] options = new JRadioButton[2][4]; // 2 questions x 4 options
 
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {                     // each question
 
             JLabel questionLabel = new JLabel(questions[i]);
 
@@ -232,21 +275,21 @@ public class ContextBasedGUI extends JFrame {
 
             quizPanel.add(questionLabel);
 
-            groups[i] = new ButtonGroup();
+            groups[i] = new ButtonGroup();                // new group for this question
 
-            for (int j = 0; j < 4; j++) {
+            for (int j = 0; j < 4; j++) {                 // each option
 
                 options[i][j] =
-                        new JRadioButton(choices[i][j]);
+                        new JRadioButton(choices[i][j]);  // radio button labeled with the choice text
 
-                groups[i].add(options[i][j]);
-                quizPanel.add(options[i][j]);
+                groups[i].add(options[i][j]);             // makes the buttons mutually exclusive
+                quizPanel.add(options[i][j]);             // show it
             }
 
-            quizPanel.add(Box.createVerticalStrut(15));
+            quizPanel.add(Box.createVerticalStrut(15));   // gap before the next question
         }
 
-        int result = JOptionPane.showConfirmDialog(
+        int result = JOptionPane.showConfirmDialog(       // MODAL dialog: code waits here until OK/Cancel
                 this,
                 new JScrollPane(quizPanel),
                 "Student Quiz",
@@ -254,23 +297,23 @@ public class ContextBasedGUI extends JFrame {
                 JOptionPane.PLAIN_MESSAGE
         );
 
-        if (result == JOptionPane.OK_OPTION) {
+        if (result == JOptionPane.OK_OPTION) {            // only score if the user pressed OK
 
             int score = 0;
 
-            for (int i = 0; i < 2; i++) {
+            for (int i = 0; i < 2; i++) {                 // each question
 
-                for (int j = 0; j < 4; j++) {
+                for (int j = 0; j < 4; j++) {             // each option
 
-                    if (options[i][j].isSelected()
-                            && j == answers[i]) {
+                    if (options[i][j].isSelected()        // this option was chosen...
+                            && j == answers[i]) {         // ...and it is the correct index
 
-                        score++;
+                        score++;                          // one point
                     }
                 }
             }
 
-            JOptionPane.showMessageDialog(
+            JOptionPane.showMessageDialog(                // show the score, e.g. "2 / 2"
                     this,
                     "Quiz Completed!\n\nYour Score: "
                             + score + " / 2"
@@ -282,11 +325,10 @@ public class ContextBasedGUI extends JFrame {
     // MAIN METHOD
     // ==========================================
 
-    public static void main(String[] args) {
+    public static void main(String[] args) {              // entry point
 
-        SwingUtilities.invokeLater(() ->
-                new ContextBasedGUI()
+        SwingUtilities.invokeLater(() ->                  // build the GUI on Swing's event thread
+                new ContextBasedGUI()                     // the constructor calls setVisible(true)
         );
     }
 }
-

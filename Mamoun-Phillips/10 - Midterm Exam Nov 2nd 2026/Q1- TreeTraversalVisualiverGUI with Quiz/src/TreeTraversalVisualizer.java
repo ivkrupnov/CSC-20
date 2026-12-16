@@ -1,24 +1,59 @@
-import javax.swing.*;
-import javax.swing.border.*;
-import java.awt.*;
-import java.awt.event.*;
-import java.util.*;
-import java.util.List;
+/*
+ * =====================================================================================
+ *  TreeTraversalVisualizer.java  -  Midterm Q1: Binary Search Tree + traversal animation + quiz
+ * =====================================================================================
+ *  WHAT THIS PROGRAM DOES
+ *    - Build a BINARY SEARCH TREE (BST) by typing integers, or load the sample 8,3,10,1,6.
+ *    - Click In-Order / Pre-Order / Post-Order to compute the visit order, then step
+ *      through it (Next Step) or animate it (Play). Orange = current, green = visited.
+ *    - Quiz: 7 random values; you see In-Order + Pre-Order and must work out Post-Order.
+ *
+ *  DATA STRUCTURE: BINARY SEARCH TREE
+ *    Each Node stores key + left child + right child. BST rule: everything in the LEFT
+ *    subtree is smaller than the node, everything in the RIGHT subtree is larger.
+ *    Sample tree (insert 8, 3, 10, 1, 6):
+ *                 8
+ *               /   \
+ *              3     10
+ *             / \
+ *            1   6
+ *    In-Order   (Left, Node, Right): 1 3 6 8 10   <- always SORTED for a BST
+ *    Pre-Order  (Node, Left, Right): 8 3 1 6 10
+ *    Post-Order (Left, Right, Node): 1 6 3 10 8
+ *    EMPTY CHILD: each traversal starts with "if (node == null) return;" - reaching an
+ *    empty child just returns to the caller (the BASE CASE of the recursion).
+ *
+ *  TIME COMPLEXITY (n nodes, h = height)
+ *    insert / contains: O(h)  -> O(log n) if balanced, O(n) worst case (a straight line)
+ *    each traversal:    O(n)  (every node visited once)
+ *
+ *  HOW TO RUN IN VS CODE
+ *    Open the "Q1- TreeTraversalVisualiverGUI with Quiz" folder, open
+ *    src/TreeTraversalVisualizer.java, click "Run" above main().
+ *  TERMINAL:  javac -encoding UTF-8 -d out src/*.java   then   java -cp out TreeTraversalVisualizer
+ * =====================================================================================
+ */
+import javax.swing.*;                                              // Swing widgets (JFrame, JButton, JLabel, Timer ...)
+import javax.swing.border.*;                                       // EmptyBorder, LineBorder, CompoundBorder
+import java.awt.*;                                                 // layouts, Color, Font, Graphics2D, Point
+import java.awt.event.*;                                           // event classes
+import java.util.*;                                                // ArrayList, HashSet, HashMap, Random, Collections
+import java.util.List;                                             // make "List" mean java.util.List (java.awt also has a List)
 
 // =====================================================
 // TREE TRAVERSAL VISUALIZER
 // =====================================================
-public class TreeTraversalVisualizer extends JFrame {
+public class TreeTraversalVisualizer extends JFrame {             // this object IS the main window
 
     // -------------------------------------------------
     // 1. BST NODE
     // -------------------------------------------------
-    static class Node {
-        int key;
-        Node left, right;
+    static class Node {                                            // one node of the tree
+        int key;                                                   // the value stored in the node
+        Node left, right;                                          // references to the children (null = no child)
 
-        Node(int key) {
-            this.key = key;
+        Node(int key) {                                            // constructor: new leaf node
+            this.key = key;                                        // left and right start as null automatically
         }
     }
 
@@ -26,102 +61,106 @@ public class TreeTraversalVisualizer extends JFrame {
     // 2. BINARY SEARCH TREE
     // -------------------------------------------------
     static class BinarySearchTree {
-        Node root;
+        Node root;                                                 // top node; null = empty tree
 
+        /** Adds key if it is not already there. Returns false for duplicates. O(h). */
         boolean insert(int key) {
-            if (contains(key)) return false;
-            root = insertRec(root, key);
+            if (contains(key)) return false;                       // BSTs here do not allow duplicates
+            root = insertRec(root, key);                           // recursive insert starting at the root
             return true;
         }
 
+        /** Recursive insert: go left if smaller, right if larger, until an empty spot (null). */
         private Node insertRec(Node node, int key) {
-            if (node == null)
-                return new Node(key);
+            if (node == null)                                      // BASE CASE: empty spot found
+                return new Node(key);                              // the new node goes here
 
-            if (key < node.key)
-                node.left = insertRec(node.left, key);
-            else if (key > node.key)
+            if (key < node.key)                                    // smaller -> belongs in the LEFT subtree
+                node.left = insertRec(node.left, key);             // re-link the (possibly new) left child
+            else if (key > node.key)                               // larger -> belongs in the RIGHT subtree
                 node.right = insertRec(node.right, key);
 
-            return node;
+            return node;                                           // return this node so the parent keeps its link
         }
 
+        /** Iterative BST search: returns true if key is in the tree. O(h). */
         boolean contains(int key) {
-            Node current = root;
+            Node current = root;                                   // start at the top
 
-            while (current != null) {
-                if (key == current.key) return true;
-                current = key < current.key
+            while (current != null) {                              // stop when we fall off the tree
+                if (key == current.key) return true;              // found it
+                current = key < current.key                        // smaller -> go left, larger -> go right
                         ? current.left : current.right;
             }
-            return false;
+            return false;                                          // reached null -> not in the tree
         }
 
         void clear() {
-            root = null;
+            root = null;                                           // drop the whole tree (garbage collector frees it)
         }
 
         // IN-ORDER: Left, Node, Right
+        // Fills "result" with keys in visit order. O(n).
         void inOrder(Node node, List<Integer> result) {
-            if (node == null) return;
+            if (node == null) return;                              // empty child -> nothing to visit, go back
 
-            inOrder(node.left, result);
-            result.add(node.key);
-            inOrder(node.right, result);
+            inOrder(node.left, result);                            // 1. whole left subtree
+            result.add(node.key);                                  // 2. this node
+            inOrder(node.right, result);                           // 3. whole right subtree
         }
 
         // PRE-ORDER: Node, Left, Right
         void preOrder(Node node, List<Integer> result) {
-            if (node == null) return;
+            if (node == null) return;                              // base case
 
-            result.add(node.key);
-            preOrder(node.left, result);
-            preOrder(node.right, result);
+            result.add(node.key);                                  // 1. this node FIRST
+            preOrder(node.left, result);                           // 2. left subtree
+            preOrder(node.right, result);                          // 3. right subtree
         }
 
         // POST-ORDER: Left, Right, Node
         void postOrder(Node node, List<Integer> result) {
-            if (node == null) return;
+            if (node == null) return;                              // base case
 
-            postOrder(node.left, result);
-            postOrder(node.right, result);
-            result.add(node.key);
+            postOrder(node.left, result);                          // 1. left subtree
+            postOrder(node.right, result);                         // 2. right subtree
+            result.add(node.key);                                  // 3. this node LAST
         }
     }
 
     // -------------------------------------------------
-    // 3. GUI COMPONENTS
+    // 3. GUI COMPONENTS  (fields = the state of the window object)
     // -------------------------------------------------
-    private final BinarySearchTree tree = new BinarySearchTree();
+    private final BinarySearchTree tree = new BinarySearchTree();  // the data structure being visualized
 
-    private final TreePanel treePanel = new TreePanel();
+    private final TreePanel treePanel = new TreePanel();           // custom panel that draws the tree
 
-    private final JTextField inputField = new JTextField(9);
+    private final JTextField inputField = new JTextField(9);       // where you type a value to insert
 
     private final JLabel statusLabel =
-            new JLabel("Build a tree or select a traversal.");
+            new JLabel("Build a tree or select a traversal.");     // messages to the user
 
     // Quiz mode: students reconstruct the BST from In-Order and Pre-Order.
     private final JLabel quizInfoLabel = new JLabel("Quiz: Select New Quiz to begin.");
     private final JLabel quizPostOrderLabel = new JLabel("Post-Order: Hidden");
 
-    private boolean quizMode = false;
-    private boolean quizAnswerVisible = false;
+    private boolean quizMode = false;                              // true while a quiz is active
+    private boolean quizAnswerVisible = false;                     // true after "Show Answer"
 
-    private final List<Integer> quizInOrder = new ArrayList<>();
+    private final List<Integer> quizInOrder = new ArrayList<>();   // the quiz's three traversal results
     private final List<Integer> quizPreOrder = new ArrayList<>();
     private final List<Integer> quizPostOrder = new ArrayList<>();
 
-    private JButton toggleAnswerButton;
+    private JButton toggleAnswerButton;                            // Show/Hide Answer button
 
     private final JLabel algorithmLabel =
-            new JLabel("Traversal: None");
+            new JLabel("Traversal: None");                         // which traversal + its rule
 
     private final JLabel resultLabel =
-            new JLabel("Result: ");
+            new JLabel("Result: ");                                // visit order so far, e.g. "1 → 3 → 6"
 
     private final JLabel stepLabel =
-            new JLabel("Step: 0 / 0");
+            new JLabel("Step: 0 / 0");                             // progress counter
 
     private final JButton nextButton =
             new JButton("Next Step");
@@ -133,14 +172,14 @@ public class TreeTraversalVisualizer extends JFrame {
             new JButton("Stop");
 
     private final List<Integer> traversalOrder =
-            new ArrayList<>();
+            new ArrayList<>();                                     // full visit order of the chosen traversal
 
-    private int currentStep = -1;
+    private int currentStep = -1;                                  // index into traversalOrder (-1 = not started)
 
-    private String currentAlgorithm = "";
+    private String currentAlgorithm = "";                          // "In-Order", "Pre-Order" or "Post-Order"
 
     //private Timer animationTimer;
-    private javax.swing.Timer animationTimer;
+    private javax.swing.Timer animationTimer;                      // Swing timer that calls nextStep() repeatedly
 
     // -------------------------------------------------
     // 4. CONSTRUCTOR
@@ -149,31 +188,31 @@ public class TreeTraversalVisualizer extends JFrame {
 
         setTitle("CSC 2- Dr. Mamoun Class- Binary Search Tree - Traversal Visualizer");
 
-        setSize(1050, 760);
+        setSize(1050, 760);                                        // starting window size
         setMinimumSize(new Dimension(800, 600));
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);            // closing ends the program
+        setLocationRelativeTo(null);                               // centre on screen
 
-        setLayout(new BorderLayout(10, 10));
+        setLayout(new BorderLayout(10, 10));                       // NORTH / CENTER / SOUTH regions
 
         getContentPane().setBackground(
-                new Color(240, 244, 248));
+                new Color(240, 244, 248));                         // light background
 
-        add(createHeader(), BorderLayout.NORTH);
-        add(createCenterPanel(), BorderLayout.CENTER);
-        add(createBottomPanel(), BorderLayout.SOUTH);
+        add(createHeader(), BorderLayout.NORTH);                   // title bar area
+        add(createCenterPanel(), BorderLayout.CENTER);             // tree drawing + controls
+        add(createBottomPanel(), BorderLayout.SOUTH);              // result / status labels
 
-        loadSampleTree();
+        loadSampleTree();                                          // start with 8, 3, 10, 1, 6
     }
 
     // -------------------------------------------------
-    // 5. HEADER
+    // 5. HEADER  (dark banner with title + subtitle)
     // -------------------------------------------------
     private JPanel createHeader() {
 
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(new Color(30, 45, 65));
-        panel.setBorder(new EmptyBorder(15, 20, 15, 20));
+        panel.setBackground(new Color(30, 45, 65));                // dark blue
+        panel.setBorder(new EmptyBorder(15, 20, 15, 20));          // padding
 
         JLabel title = new JLabel(
                 "Practice for Midterm BINARY SEARCH TREE VISUALIZER- for Dr. Mamoun's class today");
@@ -187,8 +226,8 @@ public class TreeTraversalVisualizer extends JFrame {
         subtitle.setForeground(new Color(200, 215, 230));
         subtitle.setFont(new Font("Arial", Font.PLAIN, 13));
 
-        JPanel textPanel = new JPanel(new GridLayout(2, 1));
-        textPanel.setOpaque(false);
+        JPanel textPanel = new JPanel(new GridLayout(2, 1));       // title above subtitle
+        textPanel.setOpaque(false);                                // let the dark background show
         textPanel.add(title);
         textPanel.add(subtitle);
 
@@ -198,7 +237,7 @@ public class TreeTraversalVisualizer extends JFrame {
     }
 
     // -------------------------------------------------
-    // 6. CENTER PANEL
+    // 6. CENTER PANEL  (tree drawing on the left, buttons on the right)
     // -------------------------------------------------
     private JPanel createCenterPanel() {
 
@@ -207,7 +246,7 @@ public class TreeTraversalVisualizer extends JFrame {
         panel.setBorder(new EmptyBorder(10, 15, 10, 15));
 
         // Tree drawing area
-        JScrollPane scrollPane = new JScrollPane(treePanel);
+        JScrollPane scrollPane = new JScrollPane(treePanel);       // scroll bars if the tree is wide
 
         scrollPane.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createLineBorder(
@@ -220,17 +259,17 @@ public class TreeTraversalVisualizer extends JFrame {
         JPanel controls = new JPanel();
         controls.setPreferredSize(new Dimension(245, 400));
         controls.setLayout(new BoxLayout(
-                controls, BoxLayout.Y_AXIS));
+                controls, BoxLayout.Y_AXIS));                      // one control under another
 
         controls.setBackground(Color.WHITE);
         controls.setBorder(new CompoundBorder(
-                new LineBorder(new Color(210, 215, 225)),
-                new EmptyBorder(12, 12, 12, 12)));
+                new LineBorder(new Color(210, 215, 225)),          // outer thin line
+                new EmptyBorder(12, 12, 12, 12)));                 // inner padding
 
         JLabel insertTitle = sectionTitle("BUILD YOUR TREE");
 
         controls.add(insertTitle);
-        controls.add(Box.createVerticalStrut(12));
+        controls.add(Box.createVerticalStrut(12));                 // 12 px gap
 
         controls.add(new JLabel("Enter an integer:"));
         controls.add(Box.createVerticalStrut(5));
@@ -258,13 +297,13 @@ public class TreeTraversalVisualizer extends JFrame {
         controls.add(Box.createVerticalStrut(10));
 
         JButton inOrderButton = makeButton(
-                "In-Order (LNR)", new Color(35, 145, 105));
+                "In-Order (LNR)", new Color(35, 145, 105));        // LNR = Left, Node, Right
 
         JButton preOrderButton = makeButton(
-                "Pre-Order (NLR)", new Color(105, 95, 180));
+                "Pre-Order (NLR)", new Color(105, 95, 180));       // NLR = Node, Left, Right
 
         JButton postOrderButton = makeButton(
-                "Post-Order (LRN)", new Color(200, 130, 45));
+                "Post-Order (LRN)", new Color(200, 130, 45));      // LRN = Left, Right, Node
 
         controls.add(inOrderButton);
         controls.add(Box.createVerticalStrut(8));
@@ -291,7 +330,7 @@ public class TreeTraversalVisualizer extends JFrame {
         controls.add(sectionTitle("ANIMATION"));
         controls.add(Box.createVerticalStrut(8));
 
-        nextButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+        nextButton.setAlignmentX(Component.LEFT_ALIGNMENT);        // line up with the other controls
         playButton.setAlignmentX(Component.LEFT_ALIGNMENT);
         stopButton.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -307,7 +346,7 @@ public class TreeTraversalVisualizer extends JFrame {
 
         controls.add(Box.createVerticalStrut(12));
 
-        JLabel legend = new JLabel(
+        JLabel legend = new JLabel(                                // Swing labels understand simple HTML
                 "<html><b>Node colors</b><br><br>" +
                         "Blue: Not visited<br>" +
                         "Green: Visited node<br>" +
@@ -318,9 +357,9 @@ public class TreeTraversalVisualizer extends JFrame {
 
         panel.add(controls, BorderLayout.EAST);
 
-        // Event handlers
+        // Event handlers  (lambda "e -> method()" runs that method when the button is clicked)
         insertButton.addActionListener(e -> insertNode());
-        inputField.addActionListener(e -> insertNode());
+        inputField.addActionListener(e -> insertNode());           // Enter key in the text box
 
         sampleButton.addActionListener(e -> loadSampleTree());
         resetButton.addActionListener(e -> resetTree());
@@ -336,7 +375,7 @@ public class TreeTraversalVisualizer extends JFrame {
 
         newQuizButton.addActionListener(e -> generateQuiz());
         toggleAnswerButton.addActionListener(e -> toggleQuizAnswer());
-        toggleAnswerButton.setEnabled(false);
+        toggleAnswerButton.setEnabled(false);                      // only usable during a quiz
 
         nextButton.addActionListener(e -> nextStep());
         playButton.addActionListener(e -> playAnimation());
@@ -346,11 +385,11 @@ public class TreeTraversalVisualizer extends JFrame {
     }
 
     // -------------------------------------------------
-    // 7. BOTTOM PANEL
+    // 7. BOTTOM PANEL  (six text lines: traversal, result, step, status, quiz x2)
     // -------------------------------------------------
     private JPanel createBottomPanel() {
 
-        JPanel panel = new JPanel(new GridLayout(6, 1, 4, 4));
+        JPanel panel = new JPanel(new GridLayout(6, 1, 4, 4));     // 6 rows, 1 column
 
         panel.setBackground(Color.WHITE);
         panel.setBorder(new CompoundBorder(
@@ -388,20 +427,21 @@ public class TreeTraversalVisualizer extends JFrame {
     // -------------------------------------------------
     // 8. TRAVERSAL QUIZ
     // -------------------------------------------------
+    /** Builds a random 7-node BST and shows its In-Order and Pre-Order; Post-Order is hidden. */
     private void generateQuiz() {
         stopAnimation();
-        tree.clear();
+        tree.clear();                                              // start a fresh tree
 
         // Generate seven distinct values, then insert them in random order.
         List<Integer> values = new ArrayList<>();
-        while (values.size() < 7) {
-            int value = 10 + new Random().nextInt(90);
-            if (!values.contains(value)) values.add(value);
+        while (values.size() < 7) {                                // keep going until we have 7 different numbers
+            int value = 10 + new Random().nextInt(90);             // random number 10..99
+            if (!values.contains(value)) values.add(value);        // skip duplicates
         }
-        Collections.shuffle(values);
+        Collections.shuffle(values);                               // random insertion order -> random tree shape
 
         for (int value : values) {
-            tree.insert(value);
+            tree.insert(value);                                    // build the BST
         }
 
         quizMode = true;
@@ -411,7 +451,7 @@ public class TreeTraversalVisualizer extends JFrame {
         quizPreOrder.clear();
         quizPostOrder.clear();
 
-        tree.inOrder(tree.root, quizInOrder);
+        tree.inOrder(tree.root, quizInOrder);                      // compute all three traversals now
         tree.preOrder(tree.root, quizPreOrder);
         tree.postOrder(tree.root, quizPostOrder);
 
@@ -423,7 +463,7 @@ public class TreeTraversalVisualizer extends JFrame {
         resultLabel.setText("Use the two traversal sequences below.");
         stepLabel.setText("Seven distinct values are used in this challenge.");
 
-        quizInfoLabel.setText(
+        quizInfoLabel.setText(                                     // show In-Order and Pre-Order
                 "<html><b>In-Order (Left, Node, Right):</b> "
                         + formatList(quizInOrder)
                         + "&nbsp;&nbsp;&nbsp; <b>Pre-Order (Node, Left, Right):</b> "
@@ -434,16 +474,17 @@ public class TreeTraversalVisualizer extends JFrame {
 
         statusLabel.setText(
                 "Draw the tree from the two sequences, then determine its Post-Order traversal.");
-        treePanel.repaint();
+        treePanel.repaint();                                       // redraw (the tree is hidden in quiz mode)
     }
 
+    /** Show/Hide Answer button: flips quizAnswerVisible and updates the labels. */
     private void toggleQuizAnswer() {
         if (!quizMode) {
             statusLabel.setText("Select New Quiz (7 Nodes) to start a quiz.");
             return;
         }
 
-        quizAnswerVisible = !quizAnswerVisible;
+        quizAnswerVisible = !quizAnswerVisible;                    // true -> false, false -> true
 
         if (quizAnswerVisible) {
             toggleAnswerButton.setText("Hide Answer");
@@ -456,55 +497,57 @@ public class TreeTraversalVisualizer extends JFrame {
             statusLabel.setText("Answer hidden. Try reconstructing the tree and Post-Order traversal.");
         }
 
-        treePanel.repaint();
+        treePanel.repaint();                                       // show or hide the tree drawing
     }
 
+    /** Turns [8, 3, 10] into "8  3  10". O(n). */
     private String formatList(List<Integer> values) {
         StringBuilder text = new StringBuilder();
         for (int i = 0; i < values.size(); i++) {
-            if (i > 0) text.append("  ");
+            if (i > 0) text.append("  ");                          // two spaces between numbers
             text.append(values.get(i));
         }
         return text.toString();
     }
 
+    /** Turns quiz mode off and resets the quiz labels/button. */
     private void exitQuizMode() {
         quizMode = false;
         quizAnswerVisible = false;
         quizInfoLabel.setText("Quiz: Select New Quiz to begin.");
         quizPostOrderLabel.setText("Post-Order: Hidden");
-        if (toggleAnswerButton != null) {
+        if (toggleAnswerButton != null) {                          // may still be null while the window is being built
             toggleAnswerButton.setText("Show Answer");
             toggleAnswerButton.setEnabled(false);
         }
     }
 
     // -------------------------------------------------
-    // 9. INSERT NODE
+    // 9. INSERT NODE  (Insert button / Enter key)
     // -------------------------------------------------
     private void insertNode() {
         exitQuizMode();
 
         try {
             int value = Integer.parseInt(
-                    inputField.getText().trim());
+                    inputField.getText().trim());                  // text -> int
 
-            if (!tree.insert(value)) {
+            if (!tree.insert(value)) {                             // insert returns false for duplicates
                 statusLabel.setText(
                         "Value " + value +
                                 " already exists. Duplicates are ignored.");
                 return;
             }
 
-            clearTraversal();
-            treePanel.repaint();
+            clearTraversal();                                      // old traversal is no longer valid
+            treePanel.repaint();                                   // draw the new node
 
             statusLabel.setText(
                     "Successfully inserted node: " + value);
 
-            inputField.setText("");
+            inputField.setText("");                                // empty the box for the next value
 
-        } catch (NumberFormatException ex) {
+        } catch (NumberFormatException ex) {                       // not an integer
 
             JOptionPane.showMessageDialog(
                     this,
@@ -522,10 +565,10 @@ public class TreeTraversalVisualizer extends JFrame {
         stopAnimation();
         tree.clear();
 
-        int[] values = {8, 3, 10, 1, 6};
+        int[] values = {8, 3, 10, 1, 6};                           // 8 becomes the root
 
         for (int value : values)
-            tree.insert(value);
+            tree.insert(value);                                    // 3 left of 8, 10 right, 1 left of 3, 6 right of 3
 
         clearTraversal();
         treePanel.repaint();
@@ -540,7 +583,7 @@ public class TreeTraversalVisualizer extends JFrame {
     private void resetTree() {
         exitQuizMode();
         stopAnimation();
-        tree.clear();
+        tree.clear();                                              // root = null
         clearTraversal();
 
         treePanel.repaint();
@@ -549,22 +592,22 @@ public class TreeTraversalVisualizer extends JFrame {
     }
 
     // -------------------------------------------------
-    // 11. START TRAVERSAL
+    // 11. START TRAVERSAL  (one of the three traversal buttons was clicked)
     // -------------------------------------------------
     private void startTraversal(String algorithm) {
         exitQuizMode();
         stopAnimation();
 
-        if (tree.root == null) {
+        if (tree.root == null) {                                   // edge case: empty tree
             statusLabel.setText("The tree is empty.");
             return;
         }
 
-        traversalOrder.clear();
+        traversalOrder.clear();                                    // forget the previous traversal
 
         currentAlgorithm = algorithm;
 
-        switch (algorithm) {
+        switch (algorithm) {                                       // fill traversalOrder with the full visit order
 
             case "In-Order":
                 tree.inOrder(tree.root, traversalOrder);
@@ -579,46 +622,46 @@ public class TreeTraversalVisualizer extends JFrame {
                 break;
         }
 
-        currentStep = -1;
+        currentStep = -1;                                          // nothing shown yet
 
         algorithmLabel.setText(
                 "Traversal: " + algorithm +
-                        " | " + getRule(algorithm));
+                        " | " + getRule(algorithm));               // e.g. "In-Order | Left → Node → Right"
 
         resultLabel.setText("Result: ");
         stepLabel.setText(
                 "Step: 0 / " + traversalOrder.size());
 
-        treePanel.setVisited(new HashSet<>());
+        treePanel.setVisited(new HashSet<>());                     // all nodes blue again
         treePanel.setCurrentNode(null);
 
-        nextStep();
+        nextStep();                                                // show the first visited node right away
     }
 
     // -------------------------------------------------
-    // 12. NEXT STEP
+    // 12. NEXT STEP  (show one more node of the traversal)
     // -------------------------------------------------
     private void nextStep() {
 
-        if (currentStep + 1 >= traversalOrder.size()) {
+        if (currentStep + 1 >= traversalOrder.size()) {            // no more nodes to show
             stopAnimation();
             statusLabel.setText(
                     "Traversal completed successfully.");
             return;
         }
 
-        currentStep++;
+        currentStep++;                                             // move forward one node
 
-        int value = traversalOrder.get(currentStep);
+        int value = traversalOrder.get(currentStep);               // key of the node being visited now
 
         Set<Integer> visited = new HashSet<>(
-                traversalOrder.subList(0, currentStep + 1));
+                traversalOrder.subList(0, currentStep + 1));       // every key visited so far
 
-        treePanel.setVisited(visited);
-        treePanel.setCurrentNode(value);
+        treePanel.setVisited(visited);                             // paint those green
+        treePanel.setCurrentNode(value);                           // paint the current one orange
 
         resultLabel.setText(
-                "Result: " + formatResults(currentStep + 1));
+                "Result: " + formatResults(currentStep + 1));      // e.g. "1 → 3 → 6"
 
         stepLabel.setText(
                 "Step: " + (currentStep + 1) +
@@ -634,21 +677,21 @@ public class TreeTraversalVisualizer extends JFrame {
     // -------------------------------------------------
     private void playAnimation() {
 
-        if (traversalOrder.isEmpty()) {
+        if (traversalOrder.isEmpty()) {                            // no traversal chosen yet
             statusLabel.setText(
                     "Select a traversal method first.");
             return;
         }
 
-        if (currentStep >= traversalOrder.size() - 1) {
+        if (currentStep >= traversalOrder.size() - 1) {            // already at the end -> restart
             startTraversal(currentAlgorithm);
         }
 
         if (animationTimer != null &&
-                animationTimer.isRunning()) return;
+                animationTimer.isRunning()) return;                // already playing
 
         //animationTimer = new Timer(850, e -> nextStep());
-        animationTimer = new javax.swing.Timer(850, e -> nextStep());
+        animationTimer = new javax.swing.Timer(850, e -> nextStep()); // call nextStep() every 850 ms
         animationTimer.start();
     }
 
@@ -658,7 +701,7 @@ public class TreeTraversalVisualizer extends JFrame {
     private void stopAnimation() {
 
         if (animationTimer != null) {
-            animationTimer.stop();
+            animationTimer.stop();                                 // no more ticks
             animationTimer = null;
         }
     }
@@ -677,13 +720,14 @@ public class TreeTraversalVisualizer extends JFrame {
         resultLabel.setText("Result: ");
         stepLabel.setText("Step: 0 / 0");
 
-        treePanel.setVisited(new HashSet<>());
+        treePanel.setVisited(new HashSet<>());                     // all nodes back to blue
         treePanel.setCurrentNode(null);
     }
 
     // -------------------------------------------------
     // 16. EXPLANATIONS
     // -------------------------------------------------
+    /** The visit rule shown next to the traversal name. */
     private String getRule(String algorithm) {
 
         switch (algorithm) {
@@ -698,6 +742,7 @@ public class TreeTraversalVisualizer extends JFrame {
         }
     }
 
+    /** One-sentence explanation shown with each step. */
     private String getStepExplanation() {
 
         switch (currentAlgorithm) {
@@ -713,6 +758,7 @@ public class TreeTraversalVisualizer extends JFrame {
         }
     }
 
+    /** Joins the first "count" visited keys with arrows: "1 → 3 → 6". */
     private String formatResults(int count) {
 
         StringBuilder result = new StringBuilder();
@@ -721,7 +767,7 @@ public class TreeTraversalVisualizer extends JFrame {
             result.append(traversalOrder.get(i));
 
             if (i < count - 1)
-                result.append(" → ");
+                result.append(" → ");                              // arrow between items, not after the last
         }
 
         return result.toString();
@@ -730,6 +776,7 @@ public class TreeTraversalVisualizer extends JFrame {
     // -------------------------------------------------
     // 17. GUI HELPERS
     // -------------------------------------------------
+    /** Small bold heading for a group of controls. */
     private JLabel sectionTitle(String text) {
 
         JLabel label = new JLabel(text);
@@ -740,6 +787,7 @@ public class TreeTraversalVisualizer extends JFrame {
         return label;
     }
 
+    /** Creates a button and styles it with the given colour. */
     private JButton makeButton(String text, Color color) {
 
         JButton button = new JButton(text);
@@ -748,31 +796,32 @@ public class TreeTraversalVisualizer extends JFrame {
         return button;
     }
 
+    /** Coloured background, white bold text, full width. */
     private void styleButton(JButton button, Color color) {
 
         button.setBackground(color);
         button.setForeground(Color.WHITE);
         button.setFont(new Font("Arial", Font.BOLD, 12));
-        button.setFocusPainted(false);
+        button.setFocusPainted(false);                             // no focus rectangle
         button.setBorder(new EmptyBorder(8, 10, 8, 10));
         button.setAlignmentX(Component.LEFT_ALIGNMENT);
         button.setMaximumSize(
-                new Dimension(Integer.MAX_VALUE, 38));
+                new Dimension(Integer.MAX_VALUE, 38));             // stretch to the panel width, 38 px tall
     }
 
     // =================================================
-    // 18. TREE DRAWING PANEL
+    // 18. TREE DRAWING PANEL  (inner class - can read "tree", "quizMode" from the outer window)
     // =================================================
     class TreePanel extends JPanel {
 
-        private Set<Integer> visited = new HashSet<>();
-        private Integer currentNode = null;
+        private Set<Integer> visited = new HashSet<>();            // keys to paint green
+        private Integer currentNode = null;                        // key to paint orange (null = none)
 
-        private final int NODE_RADIUS = 24;
-        private final int LEVEL_HEIGHT = 85;
-        private final int HORIZONTAL_GAP = 65;
+        private final int NODE_RADIUS = 24;                        // circle radius in pixels
+        private final int LEVEL_HEIGHT = 85;                       // vertical distance between tree levels
+        private final int HORIZONTAL_GAP = 65;                     // minimum horizontal spacing
 
-        private final Map<Node, Point> positions = new HashMap<>();
+        private final Map<Node, Point> positions = new HashMap<>(); // where each node is drawn (x, y)
 
         TreePanel() {
             setBackground(Color.WHITE);
@@ -780,8 +829,8 @@ public class TreeTraversalVisualizer extends JFrame {
         }
 
         void setVisited(Set<Integer> values) {
-            visited = new HashSet<>(values);
-            repaint();
+            visited = new HashSet<>(values);                       // keep our own copy
+            repaint();                                             // ask Swing to call paintComponent again
         }
 
         void setCurrentNode(Integer value) {
@@ -789,14 +838,15 @@ public class TreeTraversalVisualizer extends JFrame {
             repaint();
         }
 
+        /** Swing calls this whenever the panel needs to be drawn. */
         @Override
         protected void paintComponent(Graphics g) {
 
-            super.paintComponent(g);
+            super.paintComponent(g);                               // clear the background first
 
-            positions.clear();
+            positions.clear();                                     // recompute positions every time
 
-            if (tree.root == null) {
+            if (tree.root == null) {                               // empty tree -> show a hint
                 g.setFont(new Font("Arial", Font.BOLD, 18));
                 g.setColor(Color.GRAY);
 
@@ -807,17 +857,17 @@ public class TreeTraversalVisualizer extends JFrame {
                 return;
             }
 
-            Graphics2D g2 = (Graphics2D) g.create();
+            Graphics2D g2 = (Graphics2D) g.create();               // a copy with more drawing features
 
             g2.setRenderingHint(
                     RenderingHints.KEY_ANTIALIASING,
-                    RenderingHints.VALUE_ANTIALIAS_ON);
+                    RenderingHints.VALUE_ANTIALIAS_ON);            // smooth circles and lines
 
-            if (quizMode && !quizAnswerVisible) {
+            if (quizMode && !quizAnswerVisible) {                  // during a quiz, hide the tree
                 g2.setColor(new Color(45, 65, 90));
                 g2.setFont(new Font("Arial", Font.BOLD, 21));
                 String message = "QUIZ: Reconstruct the tree from the traversal sequences";
-                FontMetrics fm = g2.getFontMetrics();
+                FontMetrics fm = g2.getFontMetrics();              // used to measure text width for centring
                 g2.drawString(message,
                         Math.max(20, (getWidth() - fm.stringWidth(message)) / 2),
                         Math.max(100, getHeight() / 2 - 15));
@@ -832,55 +882,58 @@ public class TreeTraversalVisualizer extends JFrame {
                 return;
             }
 
-            int count = countNodes(tree.root);
-            int depth = height(tree.root);
+            int count = countNodes(tree.root);                     // number of nodes
+            int depth = height(tree.root);                         // tree height (computed but not used below)
 
-            int spacing = Math.max(
+            int spacing = Math.max(                                // horizontal space per node
                     HORIZONTAL_GAP,
                     Math.min(130,
                             getWidth() / Math.max(2, count)));
 
             int startX = Math.max(40,
-                    (getWidth() - (count - 1) * spacing) / 2);
+                    (getWidth() - (count - 1) * spacing) / 2);     // left edge so the tree is centred
 
-            int[] index = {0};
+            int[] index = {0};                                     // 1-element array = a counter that recursive calls can share and change
 
             assignPositions(
                     tree.root, 0, index,
                     startX, spacing);
 
             // Draw branches first
-            drawEdges(g2, tree.root);
+            drawEdges(g2, tree.root);                              // lines first so circles cover their ends
 
             // Draw nodes
             drawNodes(g2, tree.root);
 
-            g2.dispose();
+            g2.dispose();                                          // free the Graphics copy
         }
 
         // Assign horizontal positions using in-order order
+        // Because in-order visits nodes left-to-right in sorted order, the k-th visited node
+        // gets column k. y depends on the depth (level).
         private void assignPositions(
                 Node node, int level, int[] index,
                 int startX, int spacing) {
 
-            if (node == null) return;
+            if (node == null) return;                              // base case
 
             assignPositions(
                     node.left, level + 1,
-                    index, startX, spacing);
+                    index, startX, spacing);                       // left subtree first (Left)
 
-            int x = startX + index[0] * spacing;
-            int y = 65 + level * LEVEL_HEIGHT;
+            int x = startX + index[0] * spacing;                   // column = in-order position
+            int y = 65 + level * LEVEL_HEIGHT;                     // row = depth
 
-            positions.put(node, new Point(x, y));
+            positions.put(node, new Point(x, y));                  // remember where this node goes (Node)
 
-            index[0]++;
+            index[0]++;                                            // next column
 
             assignPositions(
                     node.right, level + 1,
-                    index, startX, spacing);
+                    index, startX, spacing);                       // then right subtree (Right)
         }
 
+        /** Draws a line from each node to each child (pre-order walk). */
         private void drawEdges(Graphics2D g, Node node) {
 
             if (node == null) return;
@@ -891,7 +944,7 @@ public class TreeTraversalVisualizer extends JFrame {
                 Point child = positions.get(node.left);
 
                 g.setColor(new Color(130, 145, 165));
-                g.setStroke(new BasicStroke(3));
+                g.setStroke(new BasicStroke(3));                   // 3 px thick line
 
                 g.drawLine(parent.x, parent.y,
                         child.x, child.y);
@@ -907,10 +960,11 @@ public class TreeTraversalVisualizer extends JFrame {
                         child.x, child.y);
             }
 
-            drawEdges(g, node.left);
+            drawEdges(g, node.left);                               // recurse into both subtrees
             drawEdges(g, node.right);
         }
 
+        /** Draws each node as a coloured circle with its key in the middle. */
         private void drawNodes(Graphics2D g, Node node) {
 
             if (node == null) return;
@@ -920,22 +974,22 @@ public class TreeTraversalVisualizer extends JFrame {
             Color nodeColor;
 
             if (currentNode != null &&
-                    currentNode == node.key) {
+                    currentNode == node.key) {                     // node being visited right now
 
-                nodeColor = new Color(245, 155, 40);
+                nodeColor = new Color(245, 155, 40);               // orange
 
-            } else if (visited.contains(node.key)) {
+            } else if (visited.contains(node.key)) {               // already visited
 
-                nodeColor = new Color(45, 165, 105);
+                nodeColor = new Color(45, 165, 105);               // green
 
             } else {
 
-                nodeColor = new Color(45, 115, 190);
+                nodeColor = new Color(45, 115, 190);               // blue = not visited yet
             }
 
             g.setColor(nodeColor);
 
-            g.fillOval(
+            g.fillOval(                                            // filled circle centred on (p.x, p.y)
                     p.x - NODE_RADIUS,
                     p.y - NODE_RADIUS,
                     NODE_RADIUS * 2,
@@ -944,7 +998,7 @@ public class TreeTraversalVisualizer extends JFrame {
             g.setColor(Color.WHITE);
             g.setStroke(new BasicStroke(2));
 
-            g.drawOval(
+            g.drawOval(                                            // white outline
                     p.x - NODE_RADIUS,
                     p.y - NODE_RADIUS,
                     NODE_RADIUS * 2,
@@ -957,7 +1011,7 @@ public class TreeTraversalVisualizer extends JFrame {
 
             g.setFont(new Font("Arial", Font.BOLD, 15));
 
-            g.drawString(
+            g.drawString(                                          // key text centred in the circle
                     value,
                     p.x - fm.stringWidth(value) / 2,
                     p.y + 5);
@@ -966,13 +1020,15 @@ public class TreeTraversalVisualizer extends JFrame {
             drawNodes(g, node.right);
         }
 
+        /** Recursively counts nodes: 1 (this) + left count + right count. O(n). */
         private int countNodes(Node node) {
-            if (node == null) return 0;
+            if (node == null) return 0;                            // empty subtree has 0 nodes
 
             return 1 + countNodes(node.left)
                     + countNodes(node.right);
         }
 
+        /** Height = number of levels: 1 + taller of the two subtrees. O(n). */
         private int height(Node node) {
             if (node == null) return 0;
 
@@ -987,12 +1043,12 @@ public class TreeTraversalVisualizer extends JFrame {
     // -------------------------------------------------
     public static void main(String[] args) {
 
-        SwingUtilities.invokeLater(() -> {
+        SwingUtilities.invokeLater(() -> {                         // create the GUI on the Swing thread
 
             TreeTraversalVisualizer app =
-                    new TreeTraversalVisualizer();
+                    new TreeTraversalVisualizer();                 // build the window (loads the sample tree)
 
-            app.setVisible(true);
+            app.setVisible(true);                                  // show it
         });
     }
 }

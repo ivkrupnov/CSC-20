@@ -1,0 +1,10 @@
+# Compiled Java output created by the javac commands in the project READMEs
+out/
+*.class
+
+# Python caches and virtual environments
+__pycache__/
+.venv/
+
+# macOS Finder files
+.DS_Store

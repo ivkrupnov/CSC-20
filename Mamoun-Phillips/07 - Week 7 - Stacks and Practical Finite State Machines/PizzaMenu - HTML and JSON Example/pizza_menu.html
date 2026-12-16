@@ -1,10 +1,37 @@
 <!doctype html>
+<!--
+  ============================================================================
+   pizza_menu.html  -  STATIC pizza menu (pure HTML + CSS, no JavaScript)
+  ============================================================================
+   The menu data from pizza_menu.json / pizza_menu.xml was typed (generated)
+   directly into this HTML. To change a price you must edit the HTML itself.
+   Compare with PizzaHTML2ReadsDATA.html, which loads pizza_menu.json at run
+   time, so only the JSON needs to change (data separated from presentation).
+
+   HOW TO OPEN IN VS CODE
+     Double-click the file in Finder/Explorer, or right-click it in VS Code >
+     "Open with Live Server" (Live Server extension), or "Reveal in Finder"
+     and open it in any browser. No server is needed because nothing is
+     fetched.
+
+   PAGE STRUCTURE
+     <head>  : <style> holds all the CSS (colors, cards, tables)
+     <body>  : .wrap container
+                 <header>  title, short description, nav links, badge
+                 3 x <section class="card" id="...">  one card per pizza:
+                     name, description, base price, id, image URL,
+                     a Sizes table and a Toppings table
+                 <footer>
+     The nav links use #id anchors (href="#pizza_veggie") to jump to a card.
+  ============================================================================
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pizza Menu</title>
   <style>
+    /* CSS: :root defines reusable variables (--bg1, --text, ...); the rules below style the header, cards, pills and tables. */
     :root {
       --bg1: #0b1020;
       --bg2: #0f1733;
@@ -260,6 +287,7 @@
 </head>
 <body>
   <div class="wrap">
+    <!-- HEADER: title, description, jump links to each pizza card, currency/item badge -->
     <header>
       <div class="hero">
         <h1>Pizza Menu</h1>
@@ -276,6 +304,7 @@
     </header>
 
     
+    <!-- CARD 1: Margherita (id matches the nav link href="#pizza_margherita") -->
     <section class="card" id="pizza_margherita">
       <div class="card-header">
         <div class="title-wrap">
@@ -327,6 +356,7 @@
       </div>
     </section>
     
+    <!-- CARD 2: Pepperoni -->
     <section class="card" id="pizza_pepperoni">
       <div class="card-header">
         <div class="title-wrap">
@@ -379,6 +409,7 @@
       </div>
     </section>
     
+    <!-- CARD 3: Veggie Supreme -->
     <section class="card" id="pizza_veggie">
       <div class="card-header">
         <div class="title-wrap">
@@ -432,6 +463,7 @@
     </section>
     
 
+    <!-- FOOTER -->
     <footer>
       Generated HTML Menu • Data source: Pizza sample dataset
       <div class="note">Tip: Replace example.com image URLs with real image links to show actual images.</div>

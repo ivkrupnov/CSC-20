@@ -1,48 +1,77 @@
-import javax.swing.*;
-import java.awt.*;
+/*
+ * ============================================================================
+ *  BinaryTreeGUI.java (Iteration Example 2)  -  window that draws the tree
+ *  and shows the visit order for each traversal
+ * ============================================================================
+ *  Start the program from Main.java (it creates this window).
+ *
+ *  LAYOUT : NORTH = heading, CENTER = tree drawing + output box,
+ *           SOUTH = 4 buttons + status line.
+ *
+ *  WHAT HAPPENS ON A BUTTON CLICK
+ *    Preorder  -> showTraversal("PREORDER", rule, tree.getPreOrder())
+ *    Inorder   -> showTraversal("INORDER", rule, tree.getInOrder())
+ *    Postorder -> showTraversal("POSTORDER", rule, tree.getPostOrder())
+ *    Reset     -> clears the output box and the status line
+ *
+ *  OUTPUT for {A..G}: Preorder A B D E C F G, Inorder D B E A F C G,
+ *                     Postorder D E B F G C A
+ *
+ *  LIMITATION : TreeDrawingPanel has fixed x/y positions for exactly
+ *               7 nodes (3 levels). More than 7 letters in TreeData would
+ *               throw ArrayIndexOutOfBoundsException while drawing.
+ *
+ *  GUI-2 NOTE : in the "Iteration Example 2- GUI-2" folder, TreeData has no
+ *               getTree() method, so the constructor line below does not
+ *               compile there. Use TreeData.tree in that folder instead.
+ * ============================================================================
+ */
+import javax.swing.*;                                     // JFrame, JPanel, JButton, JLabel, JTextArea
+import java.awt.*;                                        // layouts, Color, Font, Graphics2D
 
-public class BinaryTreeGUI extends JFrame {
+public class BinaryTreeGUI extends JFrame {               // this class IS the window
 
-    private BinaryTree tree;
-    private JTextArea outputArea;
-    private JLabel statusLabel;
+    private BinaryTree tree;                              // traversal logic + data
+    private JTextArea outputArea;                         // shows name, rule and visit order
+    private JLabel statusLabel;                           // one-line status at the bottom
 
+    // Constructor: loads the data and builds every component.
     public BinaryTreeGUI() {
 
         // Load tree data from the separate data source
-        tree = new BinaryTree(TreeData.getTree());
+        tree = new BinaryTree(TreeData.getTree());       // the BinaryTree object is created HERE
 
-        setTitle("Binary Tree Traversal Application");
-        setSize(700, 600);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+        setTitle("Binary Tree Traversal Application");   // window title
+        setSize(700, 600);                                // width x height
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);   // closing the window ends the program
+        setLocationRelativeTo(null);                      // center on screen
 
         // Main layout
-        setLayout(new BorderLayout(10, 10));
+        setLayout(new BorderLayout(10, 10));              // 10 px gaps between regions
 
         // Heading
         JLabel heading = new JLabel(
                 "Binary Tree Traversal",
-                SwingConstants.CENTER
+                SwingConstants.CENTER                     // center the text
         );
 
         heading.setFont(new Font("Arial", Font.BOLD, 24));
         heading.setBorder(
-                BorderFactory.createEmptyBorder(15, 10, 10, 10)
+                BorderFactory.createEmptyBorder(15, 10, 10, 10) // padding: top, left, bottom, right
         );
 
         add(heading, BorderLayout.NORTH);
 
         // Center panel displays the tree
-        JPanel treePanel = new TreeDrawingPanel();
+        JPanel treePanel = new TreeDrawingPanel();        // inner class below does the drawing
         treePanel.setPreferredSize(new Dimension(650, 220));
         treePanel.setBorder(
                 BorderFactory.createTitledBorder("Tree Structure")
         );
 
         // Output area
-        outputArea = new JTextArea(5, 40);
-        outputArea.setEditable(false);
+        outputArea = new JTextArea(5, 40);                // 5 rows x 40 columns
+        outputArea.setEditable(false);                    // read-only
         outputArea.setFont(new Font("Monospaced", Font.BOLD, 18));
         outputArea.setLineWrap(true);
         outputArea.setWrapStyleWord(true);
@@ -54,8 +83,8 @@ public class BinaryTreeGUI extends JFrame {
 
         // Combine tree drawing and output
         JPanel centerPanel = new JPanel(new BorderLayout(5, 5));
-        centerPanel.add(treePanel, BorderLayout.CENTER);
-        centerPanel.add(scrollPane, BorderLayout.SOUTH);
+        centerPanel.add(treePanel, BorderLayout.CENTER);  // drawing on top
+        centerPanel.add(scrollPane, BorderLayout.SOUTH);  // output below it
 
         add(centerPanel, BorderLayout.CENTER);
 
@@ -65,37 +94,37 @@ public class BinaryTreeGUI extends JFrame {
         JButton postOrderButton = new JButton("Postorder");
         JButton resetButton = new JButton("Reset");
 
-        preOrderButton.addActionListener(e ->
+        preOrderButton.addActionListener(e ->             // CLICK "Preorder"
                 showTraversal(
                         "PREORDER",
                         "Root -> Left -> Right",
-                        tree.getPreOrder()
+                        tree.getPreOrder()                // "A B D E C F G"
                 )
         );
 
-        inOrderButton.addActionListener(e ->
+        inOrderButton.addActionListener(e ->              // CLICK "Inorder"
                 showTraversal(
                         "INORDER",
                         "Left -> Root -> Right",
-                        tree.getInOrder()
+                        tree.getInOrder()                 // "D B E A F C G"
                 )
         );
 
-        postOrderButton.addActionListener(e ->
+        postOrderButton.addActionListener(e ->            // CLICK "Postorder"
                 showTraversal(
                         "POSTORDER",
                         "Left -> Right -> Root",
-                        tree.getPostOrder()
+                        tree.getPostOrder()               // "D E B F G C A"
                 )
         );
 
-        resetButton.addActionListener(e -> {
-            outputArea.setText("");
-            statusLabel.setText("Select a traversal algorithm.");
+        resetButton.addActionListener(e -> {              // CLICK "Reset"
+            outputArea.setText("");                       // clear output
+            statusLabel.setText("Select a traversal algorithm."); // restore status (label exists by click time)
         });
 
         JPanel buttonPanel = new JPanel(
-                new FlowLayout(FlowLayout.CENTER, 12, 12)
+                new FlowLayout(FlowLayout.CENTER, 12, 12) // buttons in a centered row
         );
 
         buttonPanel.add(preOrderButton);
@@ -116,11 +145,12 @@ public class BinaryTreeGUI extends JFrame {
                 BorderFactory.createEmptyBorder(5, 5, 10, 5)
         );
 
-        bottomPanel.add(statusLabel, BorderLayout.SOUTH);
+        bottomPanel.add(statusLabel, BorderLayout.SOUTH); // status under the buttons
         add(bottomPanel, BorderLayout.SOUTH);
     }
 
     // Display the selected traversal result
+    // Inputs: traversal name, its rule, and the visit order string.
     private void showTraversal(
             String name,
             String rule,
@@ -128,15 +158,16 @@ public class BinaryTreeGUI extends JFrame {
     ) {
 
         outputArea.setText(
-                name + "\n\n" +
-                        "Rule: " + rule + "\n\n" +
-                        "Visit order: " + result
+                name + "\n\n" +                           // e.g. "INORDER"
+                        "Rule: " + rule + "\n\n" +        // e.g. "Left -> Root -> Right"
+                        "Visit order: " + result          // e.g. "D B E A F C G"
         );
 
         statusLabel.setText(name + " traversal completed.");
     }
 
     // Inner class draws the binary tree
+    // (inner = non-static, so it can read the outer class's 'tree' field)
     private class TreeDrawingPanel extends JPanel {
 
         public TreeDrawingPanel() {
@@ -144,54 +175,54 @@ public class BinaryTreeGUI extends JFrame {
         }
 
         @Override
-        protected void paintComponent(Graphics g) {
-            super.paintComponent(g);
+        protected void paintComponent(Graphics g) {       // Swing calls this whenever the panel needs drawing
+            super.paintComponent(g);                      // clear the background
 
-            Graphics2D g2 = (Graphics2D) g.create();
+            Graphics2D g2 = (Graphics2D) g.create();      // private copy of the graphics context
 
             try {
                 g2.setRenderingHint(
-                        RenderingHints.KEY_ANTIALIASING,
+                        RenderingHints.KEY_ANTIALIASING,  // smooth lines and circles
                         RenderingHints.VALUE_ANTIALIAS_ON
                 );
 
-                char[] data = tree.getTree();
+                char[] data = tree.getTree();             // the letters to draw
 
-                int width = getWidth();
-                int rootX = width / 2;
+                int width = getWidth();                   // current panel width (changes on resize)
+                int rootX = width / 2;                    // root in the middle
                 int rootY = 40;
 
-                int[] x = {
-                        rootX,
-                        rootX - width / 4,
-                        rootX + width / 4,
-                        rootX - width * 3 / 8,
+                int[] x = {                               // fixed x positions for indexes 0..6
+                        rootX,                            // 0: root
+                        rootX - width / 4,                // 1: left child
+                        rootX + width / 4,                // 2: right child
+                        rootX - width * 3 / 8,            // 3..6: grandchildren
                         rootX - width / 8,
                         rootX + width / 8,
                         rootX + width * 3 / 8
                 };
 
-                int[] y = {
+                int[] y = {                               // y positions: level 0, 1, 1, 2, 2, 2, 2
                         rootY, 100, 100, 165, 165, 165, 165
                 };
 
                 // Draw parent-child connections first
                 g2.setColor(Color.GRAY);
-                g2.setStroke(new BasicStroke(2));
+                g2.setStroke(new BasicStroke(2));         // 2 px lines
 
-                for (int i = 0; i < data.length; i++) {
+                for (int i = 0; i < data.length; i++) {   // every node
 
-                    int left = 2 * i + 1;
-                    int right = 2 * i + 2;
+                    int left = 2 * i + 1;                 // left child index
+                    int right = 2 * i + 2;                // right child index
 
-                    if (left < data.length) {
+                    if (left < data.length) {             // left child exists
                         g2.drawLine(
                                 x[i], y[i],
                                 x[left], y[left]
                         );
                     }
 
-                    if (right < data.length) {
+                    if (right < data.length) {            // right child exists
                         g2.drawLine(
                                 x[i], y[i],
                                 x[right], y[right]
@@ -200,19 +231,19 @@ public class BinaryTreeGUI extends JFrame {
                 }
 
                 // Draw the nodes
-                for (int i = 0; i < data.length; i++) {
+                for (int i = 0; i < data.length; i++) {   // drawn AFTER the lines so circles sit on top
 
-                    int radius = 36;
+                    int radius = 36;                      // (actually the diameter in pixels)
 
-                    g2.setColor(new Color(219, 234, 254));
+                    g2.setColor(new Color(219, 234, 254)); // light blue fill
                     g2.fillOval(
-                            x[i] - radius / 2,
+                            x[i] - radius / 2,            // top-left corner so the circle is centered on (x, y)
                             y[i] - radius / 2,
                             radius,
                             radius
                     );
 
-                    g2.setColor(new Color(37, 99, 235));
+                    g2.setColor(new Color(37, 99, 235));  // blue outline
                     g2.setStroke(new BasicStroke(2));
 
                     g2.drawOval(
@@ -225,19 +256,19 @@ public class BinaryTreeGUI extends JFrame {
                     g2.setFont(new Font("Arial", Font.BOLD, 16));
                     g2.setColor(new Color(29, 78, 216));
 
-                    FontMetrics fm = g2.getFontMetrics();
+                    FontMetrics fm = g2.getFontMetrics(); // measures text so it can be centered
 
                     g2.drawString(
-                            String.valueOf(data[i]),
+                            String.valueOf(data[i]),      // char -> String, e.g. "A"
                             x[i] - fm.stringWidth(
                                     String.valueOf(data[i])
-                            ) / 2,
-                            y[i] + fm.getAscent() / 3
+                            ) / 2,                        // center horizontally
+                            y[i] + fm.getAscent() / 3     // roughly center vertically
                     );
                 }
 
             } finally {
-                g2.dispose();
+                g2.dispose();                             // always release the graphics copy
             }
         }
     }

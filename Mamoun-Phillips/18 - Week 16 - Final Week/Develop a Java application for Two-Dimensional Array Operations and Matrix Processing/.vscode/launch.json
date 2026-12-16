@@ -1,0 +1,36 @@
+{
+  // Run and Debug (Ctrl/Cmd+Shift+D): pick one of these in the drop-down and press the green arrow.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Main (5 examples)",
+      "request": "launch",
+      "mainClass": "Main",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "Main --menu",
+      "request": "launch",
+      "mainClass": "Main",
+      "args": "--menu",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "Main --gui",
+      "request": "launch",
+      "mainClass": "Main",
+      "args": "--gui",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "MatrixProcessingTest",
+      "request": "launch",
+      "mainClass": "MatrixProcessingTest",
+      "console": "integratedTerminal"
+    }
+  ]
+}

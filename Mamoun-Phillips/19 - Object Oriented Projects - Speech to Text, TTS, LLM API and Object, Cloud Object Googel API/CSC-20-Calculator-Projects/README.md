@@ -20,3 +20,21 @@ Run the service from the [Python folder](CSC-20%20Addition%20of%20Two%20Numbers%
 python3 -m pip install -r requirements.txt
 python3 app.py
 ```
+
+<!-- vscode-run:start -->
+## Run in VS Code
+
+**Java** (needs the Extension Pack for Java): **File > Open Folder...** and open `CSC-20 Addition of Two Numbers Java`. Open `addition.java` (console: type in the **TERMINAL** panel) or `additionGUI.java` (window), then click **Run** above `main`. See that folder's README for terminal commands.
+
+**Python** (needs the Python extension): **File > Open Folder...** and open `CSC-20 Addition of Two Numbers Python`, then:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Select the `.venv` interpreter (**Python: Select Interpreter**), open `addition.py` (console) or `additionGUI.py` (Tkinter window), and click **Run Python File**. For the web service, run `app.py` and open <http://127.0.0.1:5000/add?num1=2&num2=3>, or POST JSON `{"num1": 2, "num2": 3}` to `/add`.
+
+See also the [VS Code guide](../../VSCODE_GUIDE.md).
+<!-- vscode-run:end -->

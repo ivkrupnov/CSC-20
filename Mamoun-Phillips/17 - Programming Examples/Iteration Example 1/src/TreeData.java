@@ -1,6 +1,13 @@
+/*
+ * TreeData.java (Iteration Example 1) - the tree's data, kept apart from the code.
+ * Index:  0    1    2    3    4    5    6
+ * Value:  A    B    C    D    E    F    G
+ * A is the root; B, C are its children; D, E are B's; F, G are C's.
+ * Change the letters (or add more) and re-run Main to see new traversals.
+ */
 public class TreeData {
     // Data source: binary tree stored in an array
-    public static char[] tree = {
-            'A', 'B', 'C', 'D', 'E', 'F', 'G'
+    public static char[] tree = {                         // public static: Main reads it as TreeData.tree
+            'A', 'B', 'C', 'D', 'E', 'F', 'G'             // level order: root, then level 1, then level 2
     };
 }

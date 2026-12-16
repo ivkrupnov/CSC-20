@@ -14,7 +14,7 @@
 
 Compile each Java example separately. Several projects use the class name `Main`.
 
-**Iteration Example 2** — [GUI](Iteration%20Example%202-%20GUI/) runs as supplied. In [GUI-2](Iteration%20Example%202-%20GUI-2/), [TreeData.java](Iteration%20Example%202-%20GUI-2/src/TreeData.java) exposes a field, but [BinaryTreeGUI.java](Iteration%20Example%202-%20GUI-2/src/BinaryTreeGUI.java#L13) calls a missing getter. To run this version, replace `TreeData.getTree()` with `TreeData.tree` on line 13.
+**Iteration Example 2** — [GUI](Iteration%20Example%202-%20GUI/) runs as supplied. In [GUI-2](Iteration%20Example%202-%20GUI-2/), [TreeData.java](Iteration%20Example%202-%20GUI-2/src/TreeData.java) exposes a field, but [BinaryTreeGUI.java](Iteration%20Example%202-%20GUI-2/src/BinaryTreeGUI.java#L42) calls a missing getter. To run this version, replace `TreeData.getTree()` with `TreeData.tree` on line 42.
 
 ## Develop a Java application for Two-Dimensional Array Operations and Matrix Processing
 

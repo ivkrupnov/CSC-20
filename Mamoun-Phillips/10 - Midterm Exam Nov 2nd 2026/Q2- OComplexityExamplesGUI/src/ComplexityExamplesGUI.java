@@ -1,9 +1,27 @@
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.util.ArrayList;
-import java.util.List;
+/*
+ * =====================================================================================
+ *  (same file as Midterm Q2 - OComplexityExamplesGUI)
+ *  HOW TO RUN IN VS CODE
+ *    Open the OComplexityExamplesGUI folder, open src/ComplexityExamplesGUI.java, click "Run".
+ *    Pick an example in the drop-down, type n and m, click "Run Example".
+ *  TERMINAL:  javac -encoding UTF-8 -d out src/*.java   then   java -cp out ComplexityExamplesGUI
+ *
+ *  HOW IT WORKS (event flow)
+ *    - The "examples" array holds 8 Example OBJECTS; each stores a title, the loop code
+ *      as text, and an explanation of its Big-O.
+ *    - Choosing in the drop-down -> showSelectedExample() copies that object's text into
+ *      the two text areas.
+ *    - Clicking "Run Example" -> runSelectedExample() reads n and m, runs the REAL loop
+ *      for that example, counts the loop-body executions, and prints sample lines.
+ *    See ComplexityExamples.java (console version) for the same 8 patterns.
+ * =====================================================================================
+ */
+import javax.swing.*;                                              // JFrame, JPanel, JLabel, JButton, JTextArea ...
+import javax.swing.border.EmptyBorder;                             // blank padding around a panel
+import java.awt.*;                                                 // layouts, Font, Dimension
+import java.awt.event.ActionEvent;                                 // event passed to button listeners
+import java.util.ArrayList;                                        // (imported but not used)
+import java.util.List;                                             // (imported but not used)
 
 /**
  * ComplexityExamplesGUI.java
@@ -14,16 +32,19 @@ import java.util.List;
  *
  * Compatible with Java 8+.
  */
-public class ComplexityExamplesGUI extends JFrame {
-    private static final int MAX_OUTPUT_LINES = 100;
+public class ComplexityExamplesGUI extends JFrame {               // this object IS the window
+    private static final int MAX_OUTPUT_LINES = 100;               // cap on sample lines so huge n does not freeze the GUI
 
-    private final JComboBox<String> exampleChooser;
-    private final JTextField nField = new JTextField("5", 7);
-    private final JTextField mField = new JTextField("2", 7);
-    private final JTextArea codeArea = new JTextArea();
-    private final JTextArea explanationArea = new JTextArea();
-    private final JTextArea outputArea = new JTextArea();
+    private final JComboBox<String> exampleChooser;                // drop-down of example titles (created in the constructor)
+    private final JTextField nField = new JTextField("5", 7);      // input for n, default "5", 7 columns wide
+    private final JTextField mField = new JTextField("2", 7);      // input for m, default "2"
+    private final JTextArea codeArea = new JTextArea();            // shows the example's Java code
+    private final JTextArea explanationArea = new JTextArea();     // shows the Big-O explanation
+    private final JTextArea outputArea = new JTextArea();          // shows the sample run output
 
+    // ARRAY OF OBJECTS: 8 Example objects, each built with new Example(title, code, explanation).
+    // The strings below are just text shown in the window; "\n" makes a new line and
+    // "\"" is a double-quote inside a string.
     private final Example[] examples = new Example[] {
             new Example(
                     "1. Single loop — O(n)",
@@ -123,34 +144,36 @@ public class ComplexityExamplesGUI extends JFrame {
             )
     };
 
+    /** Constructor: builds the window layout and hooks up the events. */
     public ComplexityExamplesGUI() {
-        super("Mamoun's Examples for Time & Space Complexity Explorer");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setMinimumSize(new Dimension(900, 650));
-        setSize(1100, 780);
-        setLocationRelativeTo(null);
+        super("Mamoun's Examples for Time & Space Complexity Explorer"); // JFrame constructor sets the title
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);            // closing the window ends the program
+        setMinimumSize(new Dimension(900, 650));                   // smallest allowed size
+        setSize(1100, 780);                                        // starting size
+        setLocationRelativeTo(null);                               // centre on screen
 
-        JPanel root = new JPanel(new BorderLayout(10, 10));
-        root.setBorder(new EmptyBorder(12, 12, 12, 12));
-        setContentPane(root);
+        JPanel root = new JPanel(new BorderLayout(10, 10));        // main container
+        root.setBorder(new EmptyBorder(12, 12, 12, 12));           // padding
+        setContentPane(root);                                      // use it as the window's content
 
         JLabel title = new JLabel("Mamoun's Examples for Midterm CSC 20:Java Time & Space Complexity Explorer");
         title.setFont(new Font("SansSerif", Font.BOLD, 22));
-        root.add(title, BorderLayout.NORTH);
+        root.add(title, BorderLayout.NORTH);                       // title at the top
 
-        JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
-        exampleChooser = new JComboBox<String>(getExampleTitles());
+        // --- controls row: drop-down, n, m, Run button ---
+        JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4)); // left-to-right row
+        exampleChooser = new JComboBox<String>(getExampleTitles()); // fill the drop-down with the 8 titles
         controls.add(new JLabel("Complexity example:"));
         exampleChooser.setPreferredSize(new Dimension(300, 28));
         controls.add(exampleChooser);
         controls.add(new JLabel("n:"));
-        nField.setToolTipText("Enter n (1 to 10000)");
+        nField.setToolTipText("Enter n (1 to 10000)");             // hover help
         controls.add(nField);
         controls.add(new JLabel("m:"));
         mField.setToolTipText("Enter m (1 to 10000); used by examples 3 and 5");
         controls.add(mField);
         JButton runButton = new JButton("Run Example");
-        runButton.addActionListener(this::runSelectedExample);
+        runButton.addActionListener(this::runSelectedExample);     // method reference: click -> runSelectedExample(event)
         controls.add(runButton);
 
         JPanel top = new JPanel(new BorderLayout(4, 4));
@@ -159,98 +182,104 @@ public class ComplexityExamplesGUI extends JFrame {
         tip.setBorder(new EmptyBorder(2, 8, 5, 8));
         top.add(tip, BorderLayout.SOUTH);
 
-        JPanel content = new JPanel(new GridLayout(1, 2, 10, 10));
-        codeArea.setEditable(false);
-        codeArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 14));
+        // --- middle: code on the left, explanation on the right ---
+        JPanel content = new JPanel(new GridLayout(1, 2, 10, 10)); // two equal columns
+        codeArea.setEditable(false);                               // read-only
+        codeArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 14)); // code font
         codeArea.setTabSize(4);
         explanationArea.setEditable(false);
         explanationArea.setFont(new Font("SansSerif", Font.PLAIN, 14));
-        explanationArea.setLineWrap(true);
-        explanationArea.setWrapStyleWord(true);
+        explanationArea.setLineWrap(true);                         // wrap long lines
+        explanationArea.setWrapStyleWord(true);                    // wrap at word boundaries
 
         content.add(makePanel("Java code", codeArea));
         content.add(makePanel("Complexity explanation", explanationArea));
 
+        // --- bottom: sample output ---
         outputArea.setEditable(false);
         outputArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 13));
-        JScrollPane outputScroll = new JScrollPane(outputArea);
+        JScrollPane outputScroll = new JScrollPane(outputArea);    // scroll bars for long output
         outputScroll.setPreferredSize(new Dimension(900, 190));
         JPanel outputPanel = new JPanel(new BorderLayout());
         outputPanel.setBorder(BorderFactory.createTitledBorder("Sample execution output"));
         outputPanel.add(outputScroll, BorderLayout.CENTER);
 
-        JPanel center = new JPanel(new BorderLayout(8, 8));
+        JPanel center = new JPanel(new BorderLayout(8, 8));        // stack: controls / content / output
         center.add(top, BorderLayout.NORTH);
         center.add(content, BorderLayout.CENTER);
         center.add(outputPanel, BorderLayout.SOUTH);
         root.add(center, BorderLayout.CENTER);
 
-        exampleChooser.addActionListener(e -> showSelectedExample());
-        showSelectedExample();
+        exampleChooser.addActionListener(e -> showSelectedExample()); // new selection -> show its code/explanation
+        showSelectedExample();                                     // show example 1 at start
         outputArea.setText("Choose an example and click Run Example to see sample loop values.\n" +
                 "Output is limited to " + MAX_OUTPUT_LINES + " lines to keep the interface responsive.");
     }
 
+    /** Builds a String[] of the example titles for the drop-down. O(8). */
     private String[] getExampleTitles() {
-        String[] titles = new String[examples.length];
-        for (int i = 0; i < examples.length; i++) titles[i] = examples[i].title;
+        String[] titles = new String[examples.length];             // same length as the examples array
+        for (int i = 0; i < examples.length; i++) titles[i] = examples[i].title; // copy each title
         return titles;
     }
 
+    /** Wraps a text area in a titled, scrollable panel. */
     private JPanel makePanel(String title, JTextArea area) {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBorder(BorderFactory.createTitledBorder(title));
+        panel.setBorder(BorderFactory.createTitledBorder(title));  // border with a title
         panel.add(new JScrollPane(area), BorderLayout.CENTER);
         return panel;
     }
 
+    /** EVENT: drop-down changed -> show that Example object's code and explanation. */
     private void showSelectedExample() {
-        int index = exampleChooser.getSelectedIndex();
+        int index = exampleChooser.getSelectedIndex();             // 0..7 (or -1 if nothing selected)
         if (index < 0) return;
-        Example example = examples[index];
-        codeArea.setText(example.code);
-        codeArea.setCaretPosition(0);
+        Example example = examples[index];                         // look up the object in the array - O(1)
+        codeArea.setText(example.code);                            // read the object's stored data
+        codeArea.setCaretPosition(0);                              // scroll to the top
         explanationArea.setText(example.explanation);
         explanationArea.setCaretPosition(0);
     }
 
+    /** EVENT: Run Example clicked -> validate n/m, run the chosen loop, show sample output and counts. */
     private void runSelectedExample(ActionEvent event) {
         int n;
         int m;
         try {
-            n = Integer.parseInt(nField.getText().trim());
+            n = Integer.parseInt(nField.getText().trim());         // text -> int
             m = Integer.parseInt(mField.getText().trim());
-            if (n < 1 || n > 10000 || m < 1 || m > 10000) {
-                throw new NumberFormatException();
+            if (n < 1 || n > 10000 || m < 1 || m > 10000) {        // keep inputs in a safe range
+                throw new NumberFormatException();                 // treat out-of-range like bad input
             }
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this,
+            JOptionPane.showMessageDialog(this,                    // pop-up warning box
                     "Enter whole numbers between 1 and 10000 for n and m.",
                     "Invalid input", JOptionPane.WARNING_MESSAGE);
-            return;
+            return;                                                // stop - do not run anything
         }
 
-        int index = exampleChooser.getSelectedIndex();
-        StringBuilder out = new StringBuilder();
+        int index = exampleChooser.getSelectedIndex();             // which example?
+        StringBuilder out = new StringBuilder();                   // collects the output text
         out.append("Example: ").append(examples[index].title).append('\n');
         out.append("Input: n = ").append(n).append(", m = ").append(m).append('\n');
         out.append("Showing at most ").append(MAX_OUTPUT_LINES).append(" output lines.\n\n");
 
-        Counter counter = new Counter();
+        Counter counter = new Counter();                           // small object that counts printed lines
         switch (index) {
-            case 0:
+            case 0:                                                // O(n)
                 for (int i = 0; i < n; i++) addLine(out, counter, "i = " + i);
                 out.append("\nTotal loop iterations: ").append(n);
                 break;
-            case 1:
+            case 1:                                                // O(n^2) - loops stop early once 100 lines are shown
                 for (int i = 0; i < n && counter.count < MAX_OUTPUT_LINES; i++) {
                     for (int j = 0; j < n && counter.count < MAX_OUTPUT_LINES; j++) {
                         addLine(out, counter, "i = " + i + ", j = " + j);
                     }
                 }
-                out.append("\nTotal loop-body executions: ").append((long) n * n);
+                out.append("\nTotal loop-body executions: ").append((long) n * n); // the real total is computed by formula
                 break;
-            case 2:
+            case 2:                                                // O(n*m)
                 for (int i = 0; i < n && counter.count < MAX_OUTPUT_LINES; i++) {
                     for (int j = 0; j < m && counter.count < MAX_OUTPUT_LINES; j++) {
                         addLine(out, counter, "i = " + i + ", j = " + j);
@@ -258,7 +287,7 @@ public class ComplexityExamplesGUI extends JFrame {
                 }
                 out.append("\nTotal loop-body executions: ").append((long) n * m);
                 break;
-            case 3:
+            case 3:                                                // O(n^3)
                 for (int i = 0; i < n && counter.count < MAX_OUTPUT_LINES; i++) {
                     for (int j = 0; j < n && counter.count < MAX_OUTPUT_LINES; j++) {
                         for (int k = 0; k < n && counter.count < MAX_OUTPUT_LINES; k++) {
@@ -268,16 +297,16 @@ public class ComplexityExamplesGUI extends JFrame {
                 }
                 out.append("\nTotal loop-body executions: ").append((long) n * n * n);
                 break;
-            case 4:
+            case 4:                                                // O(n/m): i jumps by m
                 long stepCount = 0;
                 for (int i = 0; i < n; i += m) {
-                    stepCount++;
+                    stepCount++;                                   // count every iteration (even unprinted ones)
                     if (counter.count < MAX_OUTPUT_LINES) addLine(out, counter, "i = " + i);
                 }
                 out.append("\nTotal loop iterations: ").append(stepCount);
-                out.append("\nApproximation: ceil(n/m) = ").append(((long) n + m - 1) / m);
+                out.append("\nApproximation: ceil(n/m) = ").append(((long) n + m - 1) / m); // integer ceiling trick
                 break;
-            case 5:
+            case 5:                                                // O(n log n): j doubles
                 long nLogCount = 0;
                 for (int i = 0; i < n; i++) {
                     for (long j = 1; j < n; j *= 2) {
@@ -287,19 +316,19 @@ public class ComplexityExamplesGUI extends JFrame {
                 }
                 out.append("\nTotal loop-body executions: ").append(nLogCount);
                 break;
-            case 6:
+            case 6:                                                // O(n log log n): j squares
                 long squareCount = 0;
                 for (int i = 0; i < n; i++) {
                     for (long j = 2; j < n; ) {
                         squareCount++;
                         if (counter.count < MAX_OUTPUT_LINES) addLine(out, counter, "i = " + i + ", j = " + j);
-                        if (j > (long) n / j) break;
+                        if (j > (long) n / j) break;               // j*j would pass n -> stop (avoids overflow)
                         j *= j;
                     }
                 }
                 out.append("\nTotal loop-body executions: ").append(squareCount);
                 break;
-            case 7:
+            case 7:                                                // O(n): inner loop runs once (j: 1 -> n)
                 for (int i = 0; i < n; i++) {
                     if (n >= 2) addLine(out, counter, "i = " + i + ", j = 1");
                 }
@@ -310,27 +339,30 @@ public class ComplexityExamplesGUI extends JFrame {
                 out.append("No example selected.");
         }
 
-        if (counter.count >= MAX_OUTPUT_LINES) {
+        if (counter.count >= MAX_OUTPUT_LINES) {                   // we hit the 100-line cap
             out.append("\n... sample output truncated ...");
         }
-        out.append("\n\n").append(examples[index].explanation);
-        outputArea.setText(out.toString());
+        out.append("\n\n").append(examples[index].explanation);    // repeat the explanation under the output
+        outputArea.setText(out.toString());                        // show everything
         outputArea.setCaretPosition(0);
     }
 
+    /** Adds one line to the output if we are still under the 100-line cap. */
     private void addLine(StringBuilder out, Counter counter, String line) {
         if (counter.count < MAX_OUTPUT_LINES) {
             out.append(line).append('\n');
-            counter.count++;
+            counter.count++;                                       // changes the Counter object's state
         }
     }
 
+    /** Tiny mutable object so addLine can update the count (an int parameter alone would be a copy). */
     private static class Counter {
         int count = 0;
     }
 
+    /** Data object for one example: title, code text, explanation text. */
     private static class Example {
-        final String title;
+        final String title;                                        // final = set once in the constructor
         final String code;
         final String explanation;
 
@@ -342,14 +374,13 @@ public class ComplexityExamplesGUI extends JFrame {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
+        SwingUtilities.invokeLater(() -> {                         // GUI work on the Swing thread
             try {
-                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName()); // look like a native Mac/Windows app
             } catch (Exception ignored) {
                 // Use the default Swing look and feel if the system one is unavailable.
             }
-            new ComplexityExamplesGUI().setVisible(true);
+            new ComplexityExamplesGUI().setVisible(true);          // create and show the window
         });
     }
 }
-
