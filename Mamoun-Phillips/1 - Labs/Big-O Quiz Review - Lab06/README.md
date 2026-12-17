@@ -6,6 +6,10 @@ This Week 9 Canvas quiz replaces the regular lab. It covers worst-case analysis,
 | --- | --- | --- | --- | --- |
 | 10 | 25 | 100 minutes | Oct 26 at 12:00 am | Nov 4 at 11:59 pm |
 
+## Run
+
+Nothing to run: this lab was a Canvas quiz, not code. The ten questions are below for review.
+
 ## Instructions
 
 This quiz is in lieu of a regular lab. You will be given normal lab time to take it (100 minutes) but it should not take you anywhere near that long to complete.

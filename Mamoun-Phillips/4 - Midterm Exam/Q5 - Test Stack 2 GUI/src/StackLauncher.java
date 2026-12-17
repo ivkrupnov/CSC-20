@@ -67,16 +67,16 @@ public class StackLauncher {
      * Print application information to console
      */
     private static void printApplicationInfo() {
-        System.out.println("=====================================");
+        System.out.println("=====================================");  // banner printed to the console before the window opens
         System.out.println("  " + APP_NAME);
-        System.out.println("  Version: " + APP_VERSION);
+        System.out.println("  Version: " + APP_VERSION);       // APP_VERSION / APP_AUTHOR are the constants at the top
         System.out.println("  Author: " + APP_AUTHOR);
         System.out.println("=====================================");
-        System.out.println("Starting application...");
+        System.out.println("Starting application...");         // println() with no text = an empty line
         System.out.println();
 
         // Print feature list
-        System.out.println("Features included:");
+        System.out.println("Features included:");              // list of what the GUI can do
         System.out.println("• Dynamic stack size configuration");
         System.out.println("• Push, Pop, Peek, and Clear operations");
         System.out.println("• Visual stack representation");
@@ -92,11 +92,11 @@ public class StackLauncher {
     private static void setSystemLookAndFeel() {
         try {
             // Set system look and feel
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());  // use the Mac/Windows look instead of Java's default
             System.out.println("System look and feel applied successfully.");
 
-        } catch (ClassNotFoundException e) {
-            System.err.println("Look and feel class not found: " + e.getMessage());
+        } catch (ClassNotFoundException e) {                   // each catch handles one way setLookAndFeel can fail;
+            System.err.println("Look and feel class not found: " + e.getMessage());  // the program keeps going with the default look
         } catch (InstantiationException e) {
             System.err.println("Could not instantiate look and feel: " + e.getMessage());
         } catch (IllegalAccessException e) {
@@ -114,15 +114,15 @@ public class StackLauncher {
      */
     private static void setUIProperties() {
         // Enable anti-aliasing for better text rendering
-        System.setProperty("awt.useSystemAAFontSettings", "on");
+        System.setProperty("awt.useSystemAAFontSettings", "on");  // smoother text on some systems
         System.setProperty("swing.aatext", "true");
 
         // Set tooltip delay and duration
-        ToolTipManager.sharedInstance().setInitialDelay(500);
-        ToolTipManager.sharedInstance().setDismissDelay(10000);
+        ToolTipManager.sharedInstance().setInitialDelay(500);  // tooltip appears after 0.5 s
+        ToolTipManager.sharedInstance().setDismissDelay(10000);  // ...and stays for 10 s
 
         // Improve menu appearance on some systems
-        UIManager.put("Menu.useMenuBarBackgroundForTopLevel", Boolean.TRUE);
+        UIManager.put("Menu.useMenuBarBackgroundForTopLevel", Boolean.TRUE);  // cosmetic menu setting
 
         System.out.println("UI properties configured for optimal appearance.");
     }
@@ -132,24 +132,24 @@ public class StackLauncher {
      * @param e The exception that occurred during startup
      */
     private static void handleStartupError(Exception e) {
-        String errorMessage = "Failed to start the Stack GUI application.\n\n" +
+        String errorMessage = "Failed to start the Stack GUI application.\n\n" +  // message shown in the console and in a dialog
                 "Error: " + e.getMessage() + "\n\n" +
                 "Please ensure you have Java Swing support installed\n" +
                 "and try running the application again.";
 
-        System.err.println("STARTUP ERROR:");
+        System.err.println("STARTUP ERROR:");                  // System.err = the error stream (red in some consoles)
         System.err.println(errorMessage);
-        e.printStackTrace();
+        e.printStackTrace();                                   // full details of where the error happened
 
         // Show error dialog if possible
         try {
-            JOptionPane.showMessageDialog(
-                    null,
+            JOptionPane.showMessageDialog(                     // pop-up error box:
+                    null,                                      // no parent window
                     errorMessage,
                     "Startup Error - " + APP_NAME,
-                    JOptionPane.ERROR_MESSAGE
+                    JOptionPane.ERROR_MESSAGE                  // red error icon
             );
-        } catch (Exception dialogError) {
+        } catch (Exception dialogError) {                      // even the dialog failed (e.g. no screen)
             System.err.println("Could not display error dialog: " + dialogError.getMessage());
         }
 
@@ -194,28 +194,28 @@ public class StackLauncher {
 
         for (String arg : args) {                                  // look at each command-line word
             switch (arg.toLowerCase()) {                           // switch on a String (case-insensitive here)
-                case "-debug":
+                case "-debug":                                 // -debug or --debug turns on debug mode
                 case "--debug":
                     debugMode = true;
                     break;
-                case "-verbose":
+                case "-verbose":                               // -verbose or --verbose prints extra messages
                 case "--verbose":
                     verboseMode = true;
                     break;
-                case "-help":
+                case "-help":                                  // -help prints the usage text and stops
                 case "--help":
                     printHelpMessage();
                     return;
-                case "-version":
+                case "-version":                               // -version prints the name and version and stops
                 case "--version":
                     System.out.println(APP_NAME + " " + APP_VERSION);
                     return;
             }
         }
 
-        if (debugMode) {
+        if (debugMode) {                                       // act on the flags found above
             System.out.println("Debug mode enabled.");
-            System.setProperty("java.util.logging.config.file", "logging.properties");
+            System.setProperty("java.util.logging.config.file", "logging.properties");  // use a logging config file (debug mode only)
         }
 
         if (verboseMode) {
@@ -230,7 +230,7 @@ public class StackLauncher {
      * Print help message for command line usage
      */
     private static void printHelpMessage() {
-        System.out.println("Usage: java StackLauncher [options]");
+        System.out.println("Usage: java StackLauncher [options]");  // each println prints one line of the help text
         System.out.println();
         System.out.println("Options:");
         System.out.println("  -help, --help       Show this help message");

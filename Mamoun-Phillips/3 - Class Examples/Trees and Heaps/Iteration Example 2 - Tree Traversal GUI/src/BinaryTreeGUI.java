@@ -23,6 +23,11 @@
  *
  *  GUI-2 NOTE : the "Iteration Example 2 - Tree Traversal GUI-2" copy has no getTree();
  *               its TreeData2 has a public field, read as TreeData2.tree.
+ *
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/3 - Class Examples/Trees and Heaps/Iteration Example 2 - Tree Traversal GUI"
+ *    javac -d out src/*.java
+ *    java -cp out Main7
  * ============================================================================
  */
 import javax.swing.*;                                     // JFrame, JPanel, JButton, JLabel, JTextArea
@@ -243,9 +248,9 @@ public class BinaryTreeGUI extends JFrame {               // this class IS the w
                     );
 
                     g2.setColor(new Color(37, 99, 235));  // blue outline
-                    g2.setStroke(new BasicStroke(2));
+                    g2.setStroke(new BasicStroke(2));          // 2-pixel-thick line
 
-                    g2.drawOval(
+                    g2.drawOval(                               // draw the circle's outline (same box as the fill)
                             x[i] - radius / 2,
                             y[i] - radius / 2,
                             radius,

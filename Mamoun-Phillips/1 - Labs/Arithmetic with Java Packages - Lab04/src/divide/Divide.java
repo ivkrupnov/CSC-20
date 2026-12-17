@@ -19,6 +19,11 @@
  *  EDGE CASE: n2 == 0 throws ArithmeticException (/ by zero). A safe
  *             version would check if (n2 == 0) before dividing.
  *  BIG-O : every method is O(1).
+ *
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/1 - Labs/Arithmetic with Java Packages - Lab04"
+ *    javac -d out $(find src -name "*.java")
+ *    java -cp out Main.Lab04
  * ============================================================================
  */
 package divide;                                   // must match the folder name src/divide

@@ -45,17 +45,17 @@ public class ComplexityExamplesGUI extends JFrame {               // this object
     // The strings below are just text shown in the window; "\n" makes a new line and
     // "\"" is a double-quote inside a string.
     private final Example[] examples = new Example[] {
-            new Example(
-                    "1. Single loop — O(n)",
-                    "for (int i = 0; i < n; i++) {\n" +
+            new Example(                                       // example 1: (title in the drop-down, code shown, Big-O explanation)
+                    "1. Single loop — O(n)",                   // title
+                    "for (int i = 0; i < n; i++) {\n" +        // the loop code, one string joined with +
                             "    System.out.println(i);\n" +
                             "}",
-                    "Time: O(n)\n" +
+                    "Time: O(n)\n" +                           // the explanation text
                             "The loop executes n times.\n\n" +
                             "Auxiliary space: O(1)\n" +
                             "Only a fixed number of variables are used."
             ),
-            new Example(
+            new Example(                                       // example 2
                     "2. Two nested loops — O(n^2)",
                     "for (int i = 0; i < n; i++) {\n" +
                             "    for (int j = 0; j < n; j++) {\n" +
@@ -67,7 +67,7 @@ public class ComplexityExamplesGUI extends JFrame {               // this object
                             "Auxiliary space: O(1)\n" +
                             "The loop counters use constant space."
             ),
-            new Example(
+            new Example(                                       // example 3
                     "3. Nested loops n × m — O(nm)",
                     "for (int i = 0; i < n; i++) {\n" +
                             "    for (int j = 0; j < m; j++) {\n" +
@@ -79,7 +79,7 @@ public class ComplexityExamplesGUI extends JFrame {               // this object
                             "Auxiliary space: O(1)\n" +
                             "Only a fixed number of loop counters are used."
             ),
-            new Example(
+            new Example(                                       // example 4
                     "4. Three nested loops — O(n^3)",
                     "for (int i = 0; i < n; i++) {\n" +
                             "    for (int j = 0; j < n; j++) {\n" +
@@ -93,7 +93,7 @@ public class ComplexityExamplesGUI extends JFrame {               // this object
                             "Auxiliary space: O(1)\n" +
                             "Three counters do not grow with n."
             ),
-            new Example(
+            new Example(                                       // example 5
                     "5. Increment by m — O(n/m) iterations",
                     "for (int i = 0; i < n; i += m) {\n" +
                             "    System.out.println(i);\n" +
@@ -104,7 +104,7 @@ public class ComplexityExamplesGUI extends JFrame {               // this object
                             "Auxiliary space: O(1)\n" +
                             "Only the counter and a fixed number of variables are stored."
             ),
-            new Example(
+            new Example(                                       // example 6
                     "6. Double j — O(n log n)",
                     "for (int i = 0; i < n; i++) {\n" +
                             "    for (int j = 1; j < n; j *= 2) {\n" +
@@ -116,7 +116,7 @@ public class ComplexityExamplesGUI extends JFrame {               // this object
                             "Auxiliary space: O(1)\n" +
                             "Only loop counters are stored."
             ),
-            new Example(
+            new Example(                                       // example 7
                     "7. Square j — O(n log log n)",
                     "for (int i = 0; i < n; i++) {\n" +
                             "    for (long j = 2; j < n; j = j * j) {\n" +
@@ -129,7 +129,7 @@ public class ComplexityExamplesGUI extends JFrame {               // this object
                             "Only a fixed number of variables are stored.\n\n" +
                             "Note: this is the mathematical loop pattern. The sample runner avoids numeric overflow."
             ),
-            new Example(
+            new Example(                                       // example 8
                     "8. Multiply j by n — O(n)",
                     "for (int i = 0; i < n; i++) {\n" +
                             "    for (long j = 1; j < n; j *= n) {\n" +

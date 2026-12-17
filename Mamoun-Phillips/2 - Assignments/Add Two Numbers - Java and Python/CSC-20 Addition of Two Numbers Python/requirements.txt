@@ -1,1 +1,3 @@
+# Python package for app.py (the Flask version). addition.py and additionGUI.py need nothing extra.
+# It is already in the CSC-20 root requirements.txt, so the one-time setup there covers it.
 Flask>=3.1,<4

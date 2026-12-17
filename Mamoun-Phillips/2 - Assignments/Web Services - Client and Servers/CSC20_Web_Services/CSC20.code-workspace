@@ -1,3 +1,7 @@
+// CSC20.code-workspace - an optional VS Code workspace with just the Java client and the Flask server.
+// Open it with File > Open Workspace from File..., then Terminal > Run Task... and pick, in order:
+//   "1. Set up Flask" (once), "2. Start Flask", "3. Run Java client".
+// You do not need it when the whole CSC-20 folder is open; the README has the terminal commands.
 {
     "folders": [
         { "path": "Java_Client" },

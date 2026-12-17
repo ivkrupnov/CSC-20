@@ -367,12 +367,12 @@ public class StackGUI extends JFrame {                             // this objec
      * Time: O(1). The stack is NOT changed.
      */
     private void peekElement() {
-        if (!stackInitialized) {
+        if (!stackInitialized) {                               // must press Initialize first
             showError("Please initialize the stack first.");
             return;
         }
 
-        if (stack.isEmpty()) {
+        if (stack.isEmpty()) {                                 // nothing to look at
             showError("Stack is empty. Nothing to peek.");
             appendToLog("PEEK FAILED: Stack is empty");
             return;

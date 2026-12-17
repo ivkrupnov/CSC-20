@@ -18,6 +18,11 @@
  *  EXAMPLE (from Lab04)  : 3 % 5 = 3  ->  after changeVals(4, 4): 4 % 4 = 0
  *  EDGE CASE: n2 == 0 throws ArithmeticException (/ by zero).
  *  BIG-O : every method is O(1).
+ *
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/1 - Labs/Arithmetic with Java Packages - Lab04"
+ *    javac -d out $(find src -name "*.java")
+ *    java -cp out Main.Lab04
  * ============================================================================
  */
 package modulo;                                   // must match the folder name src/modulo

@@ -246,10 +246,10 @@ import java.util.Scanner;                                          // keyboard i
         public static void interactiveDemo() {
             System.out.println("\n=== INTERACTIVE STACK DEMO ===");
             CustomStack<String> stack = new CustomStack<>(10);     // stack of Strings
-            Scanner scanner = new Scanner(System.in);
+            Scanner scanner = new Scanner(System.in);          // reads what the user types
 
             while (true) {                                         // repeat until the user picks 9 (return)
-                System.out.println("\nChoose an operation:");
+                System.out.println("\nChoose an operation:");  // print the menu every time around the loop
                 System.out.println("1. Push");
                 System.out.println("2. Pop");
                 System.out.println("3. Peek");
@@ -265,42 +265,42 @@ import java.util.Scanner;                                          // keyboard i
                     int choice = scanner.nextInt();                // read the menu number
                     scanner.nextLine(); // Consume newline
 
-                    switch (choice) {
-                        case 1:
+                    switch (choice) {                          // run the operation for the chosen number
+                        case 1:                                // 1 = push the typed text
                             System.out.print("Enter item to push: ");
                             String item = scanner.nextLine();      // whole line, can contain spaces
-                            stack.push(item);
+                            stack.push(item);                  // add it on top (prints overflow if full)
                             break;
 
-                        case 2:
+                        case 2:                                // 2 = pop: remove the top item
                             stack.pop();
                             break;
 
-                        case 3:
+                        case 3:                                // 3 = peek: show the top item, keep it
                             stack.peek();
                             break;
 
-                        case 4:
+                        case 4:                                // 4 = print the whole stack
                             stack.display();
                             break;
 
-                        case 5:
+                        case 5:                                // 5 = empty?
                             System.out.println("Stack is empty: " + stack.isEmpty());
                             break;
 
-                        case 6:
+                        case 6:                                // 6 = full?
                             System.out.println("Stack is full: " + stack.isFull());
                             break;
 
-                        case 7:
+                        case 7:                                // 7 = how many items / capacity
                             System.out.println("Stack size: " + stack.size() + "/" + stack.getMaxSize());
                             break;
 
-                        case 8:
+                        case 8:                                // 8 = remove everything
                             stack.clear();
                             break;
 
-                        case 9:
+                        case 9:                                // 9 = quit the menu
                             System.out.println("Exiting interactive demo...");
                             return;                                // leave the method (and the loop)
 
@@ -404,11 +404,11 @@ import java.util.Scanner;                                          // keyboard i
             System.out.print("\nWould you like to try the interactive demo? (y/n): ");
             String response = scanner.nextLine().toLowerCase();    // "Y" -> "y"
 
-            if (response.equals("y") || response.equals("yes")) {
+            if (response.equals("y") || response.equals("yes")) {  // only run the menu if the user said yes
                 interactiveDemo();
             }
 
-            System.out.println("\nTutorial complete! 🎉");
+            System.out.println("\nTutorial complete! 🎉");      // summary printed at the very end
             System.out.println("You've learned all the essential stack operations:");
             System.out.println("- push(): Add elements to stack");
             System.out.println("- pop(): Remove elements from stack");
@@ -419,6 +419,6 @@ import java.util.Scanner;                                          // keyboard i
             System.out.println("- display(): Show stack contents");
             System.out.println("- clear(): Remove all elements");
 
-            scanner.close();
+            scanner.close();                                   // done reading input
         }
     }

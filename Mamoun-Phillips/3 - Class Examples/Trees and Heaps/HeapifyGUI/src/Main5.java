@@ -89,19 +89,19 @@ public class Main5 extends JFrame {                        // this class IS the 
         center.setBorder(BorderFactory.createEmptyBorder(5, 15, 5, 15));
         tree.setPreferredSize(new Dimension(850, 370));
         center.add(tree, BorderLayout.CENTER);
-        JPanel lower = new JPanel(new BorderLayout(6, 6));
-        stepLabel.setFont(new Font("SansSerif", Font.BOLD, 15));
-        lower.add(stepLabel, BorderLayout.NORTH);
+        JPanel lower = new JPanel(new BorderLayout(6, 6));     // lower area: step title + explanation
+        stepLabel.setFont(new Font("SansSerif", Font.BOLD, 15));  // bold step title
+        lower.add(stepLabel, BorderLayout.NORTH);              // title above the explanation
         explanation.setEditable(false);                   // read-only text
-        explanation.setLineWrap(true);
-        explanation.setWrapStyleWord(true);
-        explanation.setFont(new Font("Monospaced", Font.PLAIN, 14));
-        explanation.setBackground(new Color(237, 244, 255));
-        explanation.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        lower.add(new JScrollPane(explanation), BorderLayout.CENTER);
-        lower.setPreferredSize(new Dimension(850, 155));
-        center.add(lower, BorderLayout.SOUTH);
-        add(center, BorderLayout.CENTER);
+        explanation.setLineWrap(true);                         // wrap long lines...
+        explanation.setWrapStyleWord(true);                    // ...between words
+        explanation.setFont(new Font("Monospaced", Font.PLAIN, 14));  // fixed-width font for the array values
+        explanation.setBackground(new Color(237, 244, 255));   // light blue background
+        explanation.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));  // 10-pixel padding inside the box
+        lower.add(new JScrollPane(explanation), BorderLayout.CENTER);  // scrolls if the text is long
+        lower.setPreferredSize(new Dimension(850, 155));       // fixed height for this area
+        center.add(lower, BorderLayout.SOUTH);                 // under the drawing
+        add(center, BorderLayout.CENTER);                      // all of it in the middle of the window
 
         JPanel bottom = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 10)); // navigation buttons
         bottom.add(previous);

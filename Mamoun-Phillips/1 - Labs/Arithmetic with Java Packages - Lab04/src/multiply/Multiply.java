@@ -17,6 +17,11 @@
  *  getResult() = n1 * n2  : Product of the two numbers.
  *  EXAMPLE (from Lab04)  : 3 * 5 = 15  ->  after changeVals(4, 4): 4 * 4 = 16
  *  BIG-O : every method is O(1).
+ *
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/1 - Labs/Arithmetic with Java Packages - Lab04"
+ *    javac -d out $(find src -name "*.java")
+ *    java -cp out Main.Lab04
  * ============================================================================
  */
 package multiply;                                 // must match the folder name src/multiply

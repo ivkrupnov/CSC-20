@@ -21,6 +21,11 @@
  *
  *  NOTE: putting the same pair twice overwrites the old result (Map keys
  *        are unique).
+ *
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/2 - Assignments/Matrix Calculator - ArrayBasicOps"
+ *    javac -d out src/arrayops/*.java
+ *    java -cp out arrayops.MatrixGUI
  * ============================================================================
  */
 package arrayops;                                         // file is in src/arrayops

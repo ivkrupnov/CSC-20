@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  pizza_menu.xml - the same pizza menu as pizza_menu.json, written as XML so the two formats
+  can be compared (no page reads this file). Open it in VS Code or drag it into a browser.
+  <menu> holds the category, the currency and a list of <item>s; each item has an id, a name,
+  a description, a base price, an image link and its available sizes with prices.
+-->
 <menu>
   <category>Pizza</category>
   <currency>USD</currency>

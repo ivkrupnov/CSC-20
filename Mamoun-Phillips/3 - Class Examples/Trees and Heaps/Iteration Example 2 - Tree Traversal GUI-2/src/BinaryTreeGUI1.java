@@ -25,6 +25,11 @@
  *               the constructor reads TreeData2.tree directly. (The GUI copy
  *               calls TreeData1.getTree(). The original GUI-2 file still
  *               called getTree() and did not compile; that line is fixed.)
+ *
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/3 - Class Examples/Trees and Heaps/Iteration Example 2 - Tree Traversal GUI-2"
+ *    javac -d out src/*.java
+ *    java -cp out Main8
  * ============================================================================
  */
 import javax.swing.*;                                     // JFrame, JPanel, JButton, JLabel, JTextArea
@@ -245,9 +250,9 @@ public class BinaryTreeGUI1 extends JFrame {               // this class IS the 
                     );
 
                     g2.setColor(new Color(37, 99, 235));  // blue outline
-                    g2.setStroke(new BasicStroke(2));
+                    g2.setStroke(new BasicStroke(2));          // 2-pixel-thick line
 
-                    g2.drawOval(
+                    g2.drawOval(                               // draw the circle's outline (same box as the fill)
                             x[i] - radius / 2,
                             y[i] - radius / 2,
                             radius,

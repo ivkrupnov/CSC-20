@@ -4,6 +4,13 @@
  * Value:  A    B    C    D    E    F    G
  * A is the root; B, C are its children; D, E are B's; F, G are C's.
  * Change the letters (or add more) and re-run Main6 to see new traversals.
+ *
+ *  RUN: this file has no main(); start the program from Main6.java.
+ *
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/3 - Class Examples/Trees and Heaps/Iteration Example 1 - Tree Traversal in an Array"
+ *    javac -d out src/*.java
+ *    java -cp out Main6
  */
 public class TreeData {
     // Data source: binary tree stored in an array

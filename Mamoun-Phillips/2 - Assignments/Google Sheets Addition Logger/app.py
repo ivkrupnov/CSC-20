@@ -290,17 +290,17 @@ def home():
 
         except Exception as e:                                     # anything else (network, permissions, bad key file)
             app.logger.exception("Failed to save calculation")     # full details go to the terminal log
-            error = "Unable to save to Google Sheets. Check configuration."
+            error = "Unable to save to Google Sheets. Check configuration."  # shown on the page in red
 
     return render_template_string(                                 # fill the {{ }} placeholders and send the page
-        HTML_PAGE,
-        result=result,
+        HTML_PAGE,                                             # the page template defined above
+        result=result,                                         # each name=value fills the {{ name }} in the page
         first=first,
         second=second,
         words=words,
         ip=ip,
         message=message,
-        error=error
+        error=error                                            # None when nothing went wrong
     )
 
 

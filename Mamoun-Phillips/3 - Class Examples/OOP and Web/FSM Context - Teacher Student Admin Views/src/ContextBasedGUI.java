@@ -154,20 +154,20 @@ public class ContextBasedGUI extends JFrame {             // this class IS the m
                     )
             );
 
-            viewResults.addActionListener(e ->
+            viewResults.addActionListener(e ->                 // same idea: button -> popup
                     JOptionPane.showMessageDialog(
                             this, "Teacher: Display student results."
                     )
             );
 
-            manageQuestions.addActionListener(e ->
+            manageQuestions.addActionListener(e ->             // same idea: button -> popup
                     JOptionPane.showMessageDialog(
                             this, "Teacher: Manage quiz questions."
                     )
             );
 
             content.add(info);                            // add everything top to bottom
-            content.add(Box.createVerticalStrut(20));
+            content.add(Box.createVerticalStrut(20));          // invisible 20-pixel gap
             content.add(createQuiz);
             content.add(Box.createVerticalStrut(10));
             content.add(viewResults);
@@ -181,17 +181,17 @@ public class ContextBasedGUI extends JFrame {             // this class IS the m
 
         else if (context.equals("Student")) {
 
-            JLabel info = new JLabel(
+            JLabel info = new JLabel(                          // STATE = Student: show the quiz button
                     "Welcome Student! You can take your quiz."
             );
 
-            info.setAlignmentX(Component.CENTER_ALIGNMENT);
+            info.setAlignmentX(Component.CENTER_ALIGNMENT);    // center it in the column
 
             JButton takeQuiz = new JButton("Start Two-Question Quiz");
 
             takeQuiz.addActionListener(e -> startQuiz()); // CLICK -> startQuiz()
 
-            content.add(info);
+            content.add(info);                                 // add top to bottom
             content.add(Box.createVerticalStrut(25));
             content.add(takeQuiz);
         }
@@ -202,35 +202,35 @@ public class ContextBasedGUI extends JFrame {             // this class IS the m
 
         else if (context.equals("Admin")) {
 
-            JLabel info = new JLabel(
+            JLabel info = new JLabel(                          // STATE = Admin: three admin buttons
                     "Welcome Administrator! System Management."
             );
 
-            info.setAlignmentX(Component.CENTER_ALIGNMENT);
+            info.setAlignmentX(Component.CENTER_ALIGNMENT);    // center it in the column
 
             JButton manageUsers = new JButton("Manage Users");
             JButton systemReports = new JButton("System Reports");
             JButton settings = new JButton("System Settings");
 
-            manageUsers.addActionListener(e ->
+            manageUsers.addActionListener(e ->                 // each admin button opens a popup message
                     JOptionPane.showMessageDialog(
                             this, "Admin: Manage system users."
                     )
             );
 
-            systemReports.addActionListener(e ->
+            systemReports.addActionListener(e ->               // popup message
                     JOptionPane.showMessageDialog(
                             this, "Admin: View system reports."
                     )
             );
 
-            settings.addActionListener(e ->
+            settings.addActionListener(e ->                    // popup message
                     JOptionPane.showMessageDialog(
                             this, "Admin: Configure system settings."
                     )
             );
 
-            content.add(info);
+            content.add(info);                                 // add top to bottom, with gaps between
             content.add(Box.createVerticalStrut(20));
             content.add(manageUsers);
             content.add(Box.createVerticalStrut(10));
@@ -239,7 +239,7 @@ public class ContextBasedGUI extends JFrame {             // this class IS the m
             content.add(settings);
         }
 
-        content.setAlignmentX(Component.CENTER_ALIGNMENT);
+        content.setAlignmentX(Component.CENTER_ALIGNMENT);     // center the whole column
 
         mainPanel.add(content, BorderLayout.CENTER);      // put the new screen in place
 

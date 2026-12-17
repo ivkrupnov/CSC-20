@@ -83,12 +83,12 @@ public class Main9 {
                 {5, 6, 7},
                 {8, 9, 10}
         };
-        System.out.println("MATRIX C:");
+        System.out.println("MATRIX C:");                       // print both inputs, then the result
         printMatrix(C);
 
-        System.out.println("\nMATRIX D:");
+        System.out.println("\nMATRIX D:");                     // \n = start with an empty line
         printMatrix(D);
-        System.out.println("\n3. CELL-BY-CELL MULTIPLICATION:");
+        System.out.println("\n3. CELL-BY-CELL MULTIPLICATION:");  // header for this operation
         printMatrix(CellMultiplication.multiply(C, D));            // C[i][j] * D[i][j] for each cell
 
 
@@ -108,12 +108,12 @@ public class Main9 {
                 {3, 4, 5, 6, 7},
                 {4, 5, 6, 7, 8}
         };
-        System.out.println("MATRIX E:");
+        System.out.println("MATRIX E:");                       // print both inputs, then the result
         printMatrix(E);
 
         System.out.println("\nMATRIX F:");
         printMatrix(F);
-        System.out.println("\n4. TRADITIONAL MATRIX MULTIPLICATION:");
+        System.out.println("\n4. TRADITIONAL MATRIX MULTIPLICATION:");  // header for this operation
         printMatrix(MatrixMultiplication.multiply(E, F));          // (3x4)*(4x5) = 3x5; inner sizes (4) match
 
 
@@ -126,13 +126,13 @@ public class Main9 {
                 {1, 1, 1},
                 {0, 0, 0}
         };
-        System.out.println("Filter MATRIX :");
+        System.out.println("Filter MATRIX :");                 // print the filter and the matrix it slides over
         printMatrix(filter);
 
         System.out.println("\nMATRIX A:");
         printMatrix(A);
 
-        System.out.println("\n5. CONVOLUTION (5x5 MATRIX WITH 3x3 FILTER):");
+        System.out.println("\n5. CONVOLUTION (5x5 MATRIX WITH 3x3 FILTER):");  // header for this operation
         printMatrix(Convolution.apply(A, filter));                 // slide filter over A -> 3x3 result (first cell 6+7+8=21)
     }
 }

@@ -28,6 +28,11 @@
  *
  *  NOTE: the size checks use numbers[0].length, so an array with 0 rows
  *        would throw ArrayIndexOutOfBoundsException (edge case not handled).
+ *
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/2 - Assignments/Matrix Calculator - ArrayBasicOps"
+ *    javac -d out src/arrayops/*.java
+ *    java -cp out arrayops.MatrixGUI
  * ============================================================================
  */
 package arrayops;                                         // file is in src/arrayops

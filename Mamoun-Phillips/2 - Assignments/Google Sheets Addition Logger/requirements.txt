@@ -1,5 +1,7 @@
-Flask
-gspread
-google-auth
-num2words
-python-dotenv
+# Python packages for the Google Sheets Addition Logger. They are all in the CSC-20 root
+# requirements.txt, so the one-time setup there (python3 -m venv .venv / pip install -r requirements.txt) covers them.
+Flask          # web server: the page and the /add route
+gspread        # reads and writes Google Sheets
+google-auth    # logs in with the service-account key (a JSON Web Token)
+num2words      # turns 30 into "thirty"
+python-dotenv  # loads the settings from .env

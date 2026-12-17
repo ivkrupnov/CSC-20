@@ -17,6 +17,11 @@
  *  getResult() = n1 - n2  : Difference n1 minus n2 (order matters).
  *  EXAMPLE (from Lab04)  : 3 - 5 = -2  ->  after changeVals(4, 4): 4 - 4 = 0
  *  BIG-O : every method is O(1).
+ *
+ *  TERMINAL (from the CSC-20 folder):
+ *    cd "Mamoun-Phillips/1 - Labs/Arithmetic with Java Packages - Lab04"
+ *    javac -d out $(find src -name "*.java")
+ *    java -cp out Main.Lab04
  * ============================================================================
  */
 package subtract;                                 // must match the folder name src/subtract

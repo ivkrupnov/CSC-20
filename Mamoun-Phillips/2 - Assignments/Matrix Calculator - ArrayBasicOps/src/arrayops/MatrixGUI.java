@@ -174,54 +174,54 @@ public class MatrixGUI extends JFrame {                   // this class IS the m
             "Engine Heat Carbon\nWings Machine Water\nRain Fire Wheels" // default grid B (3x3 words)
         );
 
-        stringA.setFont(new Font("Monospaced", Font.PLAIN, 16));
+        stringA.setFont(new Font("Monospaced", Font.PLAIN, 16));  // monospaced font keeps the columns lined up
         stringB.setFont(new Font("Monospaced", Font.PLAIN, 16));
 
-        JScrollPane scrollA = new JScrollPane(stringA);
+        JScrollPane scrollA = new JScrollPane(stringA);        // scroll bars appear when the text is too big
         JScrollPane scrollB = new JScrollPane(stringB);
 
-        scrollA.setBorder(
+        scrollA.setBorder(                                     // titled frame around grid A
             BorderFactory.createTitledBorder("String Matrix A")
         );
 
-        scrollB.setBorder(
+        scrollB.setBorder(                                     // titled frame around grid B
             BorderFactory.createTitledBorder("String Matrix B")
         );
 
         JPanel inputPanel = new JPanel(new GridLayout(1, 2, 10, 10)); // side by side
 
-        inputPanel.add(scrollA);
-        inputPanel.add(scrollB);
+        inputPanel.add(scrollA);                               // left: grid A
+        inputPanel.add(scrollB);                               // right: grid B
 
-        panel.add(inputPanel, BorderLayout.CENTER);
+        panel.add(inputPanel, BorderLayout.CENTER);            // inputs in the middle of the tab
 
         // Combine button
-        JButton combineButton = new JButton("Combine Words");
+        JButton combineButton = new JButton("Combine Words");  // runs StringMatrix.add() when clicked
 
-        JPanel controlPanel = new JPanel();
+        JPanel controlPanel = new JPanel();                    // FlowLayout panel just for the button
         controlPanel.add(combineButton);
 
         // Result area
-        stringResultArea = new JTextArea();
+        stringResultArea = new JTextArea();                    // where the combined grid is shown
         stringResultArea.setEditable(false);              // output only
-        stringResultArea.setFont(
+        stringResultArea.setFont(                              // same monospaced font as the inputs
             new Font("Monospaced", Font.PLAIN, 16)
         );
 
-        JScrollPane resultScroll = new JScrollPane(stringResultArea);
+        JScrollPane resultScroll = new JScrollPane(stringResultArea);  // scrollable result box
 
-        resultScroll.setPreferredSize(new Dimension(600, 140));
+        resultScroll.setPreferredSize(new Dimension(600, 140));  // fixed height so the inputs keep their space
 
-        resultScroll.setBorder(
+        resultScroll.setBorder(                                // titled frame around the result
             BorderFactory.createTitledBorder("Combined String Matrix")
         );
 
-        JPanel bottomPanel = new JPanel(new BorderLayout(5, 5));
+        JPanel bottomPanel = new JPanel(new BorderLayout(5, 5));  // button on top, result below it
 
-        bottomPanel.add(controlPanel, BorderLayout.NORTH);
-        bottomPanel.add(resultScroll, BorderLayout.CENTER);
+        bottomPanel.add(controlPanel, BorderLayout.NORTH);     // NORTH = top
+        bottomPanel.add(resultScroll, BorderLayout.CENTER);    // CENTER = takes the rest
 
-        panel.add(bottomPanel, BorderLayout.SOUTH);
+        panel.add(bottomPanel, BorderLayout.SOUTH);            // put it at the bottom of the tab
 
         // Combine button action
         combineButton.addActionListener(e -> calculateStrings()); // CLICK -> calculateStrings()

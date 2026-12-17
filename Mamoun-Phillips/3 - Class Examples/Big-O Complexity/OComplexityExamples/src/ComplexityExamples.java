@@ -37,7 +37,7 @@ public class ComplexityExamples {
             printHeader();                                         // title banner
 
             System.out.println("\nChoose an example to run:");     // the menu
-            System.out.println(" 1. Single loop                 O(n)");
+            System.out.println(" 1. Single loop                 O(n)");  // each line: menu number, loop pattern, its Big-O
             System.out.println(" 2. Nested loops, same size     O(n^2)");
             System.out.println(" 3. Nested loops, n by m        O(n*m)");
             System.out.println(" 4. Three nested loops          O(n^3)");
@@ -51,15 +51,15 @@ public class ComplexityExamples {
             int choice = readPositiveInt(input, 1, 9);             // keep asking until the user types 1..9
 
             switch (choice) {                                      // arrow-style switch (Java 14+): no "break" needed
-                case 1 -> singleLoop(input);
-                case 2 -> quadratic(input);
-                case 3 -> rectangular(input);
-                case 4 -> cubic(input);
-                case 5 -> stepByM(input);
-                case 6 -> nLogN(input);
-                case 7 -> nLogLogN(input);
-                case 8 -> multiplyByN(input);
-                case 9 -> runAll(input);
+                case 1 -> singleLoop(input);                   // each case calls the method for that pattern
+                case 2 -> quadratic(input);                    // O(n^2)
+                case 3 -> rectangular(input);                  // O(n*m)
+                case 4 -> cubic(input);                        // O(n^3)
+                case 5 -> stepByM(input);                      // O(n/m)
+                case 6 -> nLogN(input);                        // O(n log n)
+                case 7 -> nLogLogN(input);                     // O(n log log n)
+                case 8 -> multiplyByN(input);                  // O(n)
+                case 9 -> runAll(input);                       // runs the main patterns one after another
                 default -> System.out.println("Invalid choice.");  // cannot happen (input was validated)
             }
         }
@@ -67,7 +67,7 @@ public class ComplexityExamples {
 
     /** Prints the title banner. */
     private static void printHeader() {
-        System.out.println("====================================================");
+        System.out.println("====================================================");  // banner lines
         System.out.println("       JAVA TIME & SPACE COMPLEXITY LAB");
         System.out.println("====================================================");
         System.out.println("Each example shows its loop pattern, sample work,");
@@ -91,12 +91,12 @@ public class ComplexityExamples {
 
     /** OVERLOADED version (same name, different parameters): prompt + minimum only. */
     private static int readPositiveInt(Scanner input, String prompt, int min) {
-        while (true) {
+        while (true) {                                         // loop until a valid value is returned
             System.out.print(prompt);                              // e.g. "Enter n (>= 1): "
-            if (input.hasNextInt()) {
-                int value = input.nextInt();
-                if (value >= min) {
-                    return value;
+            if (input.hasNextInt()) {                          // is the next token a number?
+                int value = input.nextInt();                   // read it
+                if (value >= min) {                            // big enough?
+                    return value;                              // yes -> done
                 }
             } else {
                 input.next();                                      // discard bad token
@@ -107,7 +107,7 @@ public class ComplexityExamples {
 
     /** Prints a section heading between two lines. */
     private static void section(String title) {
-        System.out.println("\n----------------------------------------------------");
+        System.out.println("\n----------------------------------------------------");  // line, title, line
         System.out.println(title);
         System.out.println("----------------------------------------------------");
     }
@@ -115,9 +115,9 @@ public class ComplexityExamples {
     /** Prints the loop pattern and its time/space complexity with reasons. */
     private static void report(String loopPattern, String time, String timeReason,
                                String space, String spaceReason) {
-        System.out.println("\nLoop pattern:");
+        System.out.println("\nLoop pattern:");                 // print the loop code first
         System.out.println(loopPattern);
-        System.out.println("\nCOMPLEXITY ANALYSIS");
+        System.out.println("\nCOMPLEXITY ANALYSIS");           // then the time and space analysis
         System.out.println("  Time:              " + time);
         System.out.println("  Why:               " + timeReason);
         System.out.println("  Auxiliary space:   " + space);
