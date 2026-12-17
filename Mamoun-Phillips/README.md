@@ -3,18 +3,18 @@
 > **Running a project:** open the whole **CSC-20** folder in VS Code, open any file with `main`, and click **Run**. Every source file starts with a `TERMINAL` block of commands, and each project's README has a **Run** section. See [VSCODE_GUIDE.md](VSCODE_GUIDE.md) for one-time setup, debugger tips, and the list of renamed classes (`Main`, `Main1`, `Main2`, ...).
 
 - [Week 2 - Review of Java Classes](02%20-%20Week%202%20-%20Review%20of%20Java%20Classes/)
-  - [Lab01 - Integer Array Operations](02%20-%20Week%202%20-%20Review%20of%20Java%20Classes/Lab01%20-%20Integer%20Array%20Operations/) — Get an array’s size and elements, then find the minimum, maximum, and sum.
+  - [Integer Array Operations - Lab01](02%20-%20Week%202%20-%20Review%20of%20Java%20Classes/Integer%20Array%20Operations%20-%20Lab01/) — Get an array’s size and elements, then find the minimum, maximum, and sum.
 - [Week 4 - Review of Parsing and Interpreting](04%20-%20Week%204%20-%20Review%20of%20Parsing%20and%20Interpreting/)
-  - [Lab02 - Movie Record Parsing](04%20-%20Week%204%20-%20Review%20of%20Parsing%20and%20Interpreting/Lab02%20-%20Movie%20Record%20Parsing/) — Use StringTokenizer to read movie titles, years, actors, and runtimes.
+  - [Movie Record Parsing - Lab02](04%20-%20Week%204%20-%20Review%20of%20Parsing%20and%20Interpreting/Movie%20Record%20Parsing%20-%20Lab02/) — Use StringTokenizer to read movie titles, years, actors, and runtimes.
 - [Week 5 - Abstraction](05%20-%20Week%205%20-%20Abstraction/)
-  - [Lab03 - Bank Account Interfaces](05%20-%20Week%205%20-%20Abstraction/Lab03%20-%20Bank%20Account%20Interfaces/) — Use Java interfaces to model deposits, withdrawals, and simple interest.
+  - [Bank Account Interfaces - Lab03](05%20-%20Week%205%20-%20Abstraction/Bank%20Account%20Interfaces%20-%20Lab03/) — Use Java interfaces to model deposits, withdrawals, and simple interest.
 - [Week 6 - Creating Packages and Importing Classes](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/)
-  - [Lab04 - Arithmetic with Java Packages](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/Lab04%20-%20Arithmetic%20with%20Java%20Packages/) — Put addition, subtraction, multiplication, division, and modulo in separate packages.
+  - [Arithmetic with Java Packages - Lab04](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/Arithmetic%20with%20Java%20Packages%20-%20Lab04/) — Put addition, subtraction, multiplication, division, and modulo in separate packages.
   - [ArrayBasicOps - Matrix Calculator](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/ArrayBasicOps%20-%20Matrix%20Calculator/) — Build a Swing calculator for numerical and string matrices.
   - [This Java - Constructor Fields and Parameters](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/This%20Java%20-%20Constructor%20Fields%20and%20Parameters.pdf) — Handout on using Java’s this keyword to distinguish fields from constructor parameters.
   - [TreeTraversalExample - Binary Search Tree and Java this](06%20-%20Week%206%20-%20Creating%20Packages%20and%20Importing%20Classes/TreeTraversalExample%20-%20Binary%20Search%20Tree%20and%20Java%20this/) — Demonstrate in-order, pre-order, and post-order traversal, plus a runnable node constructor example.
 - [Week 7 - Stacks and Practical Finite State Machines](07%20-%20Week%207%20-%20Stacks%20and%20Practical%20Finite%20State%20Machines/)
-  - [Lab05 - Array-Based Integer Stack](07%20-%20Week%207%20-%20Stacks%20and%20Practical%20Finite%20State%20Machines/Lab05%20-%20Array-Based%20Integer%20Stack/) — Implement StackInt and run the Lab05 test harness.
+  - [Array-Based Integer Stack - Lab05](07%20-%20Week%207%20-%20Stacks%20and%20Practical%20Finite%20State%20Machines/Array-Based%20Integer%20Stack%20-%20Lab05/) — Implement StackInt and run the Lab05 test harness.
   - [PizzaMenu - HTML, JSON, and XML](07%20-%20Week%207%20-%20Stacks%20and%20Practical%20Finite%20State%20Machines/PizzaMenu%20-%20HTML%20and%20JSON%20Example/) — View the standalone HTML menu, load it from JSON, or inspect the menu data in XML.
 - [Week 8 - Introduction to Recursion, Nodes , List and Trees](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/)
   - [Recursion Lecture Slides](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/CSC%2020%20%20Recursion%20slides08-%20Updated%282%29.pptx%20%282%29.pdf)
@@ -26,14 +26,14 @@
   - [Multitasking and Threading - Python Example](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/Multitasking%20and%20Threading-%20python%20Example.pdf)
   - [Tree in an Array Example](08%20-%20Week%208%20-%20Introduction%20to%20Recursion%2C%20Nodes%20%2C%20List%20and%20Trees/TreeInAn%20ArrayExample-2.pdf)
 - [Projects 8: Design a Linear regression ML-Object in Java](09%20-%20Projects%208%20-%20Design%20a%20Linear%20regression%20ML-Object%20in%20Java/)
-  - [ExcelData](09%20-%20Projects%208%20-%20Design%20a%20Linear%20regression%20ML-Object%20in%20Java/ExcelData/) — Add sample student records to an Excel workbook and read them back.
+  - [Excel Student Records - ExcelData](09%20-%20Projects%208%20-%20Design%20a%20Linear%20regression%20ML-Object%20in%20Java/Excel%20Student%20Records%20-%20ExcelData/) — Add sample student records to an Excel workbook and read them back.
   - [CSC 120 - JSON as Object and ML-1.pdf](09%20-%20Projects%208%20-%20Design%20a%20Linear%20regression%20ML-Object%20in%20Java/CSC%20120%20-%20JSON%20as%20Object%20and%20ML-1.pdf)
-  - [DocMamounP](09%20-%20Projects%208%20-%20Design%20a%20Linear%20regression%20ML-Object%20in%20Java/DocMamounP/) — Use linear regression to predict home prices from floor area.
+  - [Linear Regression Home Prices - DocMamounP](09%20-%20Projects%208%20-%20Design%20a%20Linear%20regression%20ML-Object%20in%20Java/Linear%20Regression%20Home%20Prices%20-%20DocMamounP/) — Use linear regression to predict home prices from floor area.
 - [Midterm Exam Nov 2nd 2026](10%20-%20Midterm%20Exam%20Nov%202nd%202026/)
-  - [Q1- TreeTraversalVisualiverGUI with Quiz](10%20-%20Midterm%20Exam%20Nov%202nd%202026/Q1-%20TreeTraversalVisualiverGUI%20with%20Quiz/)
+  - [Q1 - Tree Traversal Visualizer GUI with Quiz](10%20-%20Midterm%20Exam%20Nov%202nd%202026/Q1%20-%20Tree%20Traversal%20Visualizer%20GUI%20with%20Quiz/)
   - [Q2- OComplexityExamplesGUI](10%20-%20Midterm%20Exam%20Nov%202nd%202026/Q2-%20OComplexityExamplesGUI/)
   - [Q3- SimpleNestedLoopExample](10%20-%20Midterm%20Exam%20Nov%202nd%202026/Q3-%20SimpleNestedLoopExample/)
-  - [Q4-TOH](10%20-%20Midterm%20Exam%20Nov%202nd%202026/Q4-TOH/)
+  - [Q4 - Tower of Hanoi - TOH](10%20-%20Midterm%20Exam%20Nov%202nd%202026/Q4%20-%20Tower%20of%20Hanoi%20-%20TOH/)
   - [Q5-Test Stack 2 GUI](10%20-%20Midterm%20Exam%20Nov%202nd%202026/Q5-Test%20Stack%202%20GUI/)
   - [Q6-PolymorphicExample1](10%20-%20Midterm%20Exam%20Nov%202nd%202026/Q6-PolymorphicExample1/)
   - [Q7- LinkListExample 1](10%20-%20Midterm%20Exam%20Nov%202nd%202026/Q7-%20LinkListExample%201/)
@@ -42,7 +42,7 @@
   - [Notes from Midterm Exam Review session Zoom and AI Generated](10%20-%20Midterm%20Exam%20Nov%202nd%202026/Notes%20from%20Midterm%20Exam%20Review%20session%20Zoom%20and%20AI%20Generated.md)
 - [Week 9 - Asymptotic Time Complexity](11%20-%20Week%209%20-%20Asymptotic%20Time%20Complexity/)
   - [Time Complexity Comparison - O(n x m) and O(n log m)](11%20-%20Week%209%20-%20Asymptotic%20Time%20Complexity/Time%20Complexity%20Comparison%20-%20O%28n%20x%20m%29%20and%20O%28n%20log%20m%29.pdf)
-  - [Lab06 - Canvas Quiz](11%20-%20Week%209%20-%20Asymptotic%20Time%20Complexity/Lab06%20-%20Canvas%20Quiz/) — Review ten questions on Big-O notation, worst-case analysis, and array operations.
+  - [Big-O Quiz Review - Lab06](11%20-%20Week%209%20-%20Asymptotic%20Time%20Complexity/Big-O%20Quiz%20Review%20-%20Lab06/) — Review ten questions on Big-O notation, worst-case analysis, and array operations.
 - [Projects and Exam Datapoints](12%20-%20Projects%20and%20Exam%20Datapoints/)
   - [Find with Swing](12%20-%20Projects%20and%20Exam%20Datapoints/Find%20with%20Swing/) — Find the index of an integer in an array using a Swing search box.
   - [LinkedListSearchNodes](12%20-%20Projects%20and%20Exam%20Datapoints/LinkedListSearchNodes/) — Build a linked list from custom nodes and follow each link to find a character.
@@ -53,30 +53,30 @@
   - [SimpleNestedLoopExample](12%20-%20Projects%20and%20Exam%20Datapoints/SimpleNestedLoopExample/) — Trace two loop counters and count the inner loop’s executions.
   - [Test Stack 1](12%20-%20Projects%20and%20Exam%20Datapoints/Test%20Stack%201/) — Practice stack operations, test overflow and underflow, and check balanced parentheses.
   - [Test Stack 2 GUI](12%20-%20Projects%20and%20Exam%20Datapoints/Test%20Stack%202%20GUI/) — Push, pop, peek, and clear strings in a Swing stack with a chosen capacity.
-  - [TOH](12%20-%20Projects%20and%20Exam%20Datapoints/TOH/) — Trace the seven moves that solve the Tower of Hanoi for three disks.
+  - [Tower of Hanoi - TOH](12%20-%20Projects%20and%20Exam%20Datapoints/Tower%20of%20Hanoi%20-%20TOH/) — Trace the seven moves that solve the Tower of Hanoi for three disks.
 - [Week 10 - Search vs Sort](13%20-%20Week%2010%20-%20Search%20vs%20Sort/)
   - [Search and Sort - Lecture Slides](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Search%20and%20Sort%20-%20Lecture%20Slides.pdf)
   - [Sorting Extra for Chapter 9 (PowerPoint)](13%20-%20Week%2010%20-%20Search%20vs%20Sort/CSC%2020%20_Sorting_Extra%20for%20Chapter%209%20.pptx)
   - [Sorting Extra for Chapter 9 (PDF)](13%20-%20Week%2010%20-%20Search%20vs%20Sort/CSC%2020%20_Sorting_Extra%20for%20Chapter%209%20.pptx-1.pdf)
-  - [Lab07 - Linear Search, Selection Sort, and Binary Search](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Lab07%20-%20Linear%20Search%2C%20Selection%20Sort%2C%20and%20Binary%20Search/) — Implement all three algorithms on integer arrays.
+  - [Linear Search, Selection Sort, and Binary Search - Lab07](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Linear%20Search%2C%20Selection%20Sort%2C%20and%20Binary%20Search%20-%20Lab07/) — Implement all three algorithms on integer arrays.
   - [Binary Search and Quick Sort](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Binary%20Search%20and%20Quick%20Sort/) — Implement binary search and quicksort in separate Java classes. [Original repository](https://github.com/ivkrupnov/CSC20-Binary-Serach-And-Quick-Sort)
   - [BinarySearch](13%20-%20Week%2010%20-%20Search%20vs%20Sort/BinarySearch/) — Print each midpoint while searching for 30 in a sorted array.
   - [QuickSortExample](13%20-%20Week%2010%20-%20Search%20vs%20Sort/QuickSortExample/) — Print each pivot and the array after each partition.
-  - [Trace code Example](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Trace%20code%20Example/) — Trace two recursive calls and check the exact console output.
+  - [Trace code Example - Recursion Output](13%20-%20Week%2010%20-%20Search%20vs%20Sort/Trace%20code%20Example%20-%20Recursion%20Output/) — Trace two recursive calls and check the exact console output.
   - [Projects and Exam Datapoints](12%20-%20Projects%20and%20Exam%20Datapoints/) — Ten related Java examples for exam review.
 - [Week 11 - Arrays of Objects / Checkpoint](14%20-%20Week%2011%20-%20Arrays%20of%20Objects%20-%20Checkpoint/)
-  - [Lab08 - ArrayList-Backed String Stack](14%20-%20Week%2011%20-%20Arrays%20of%20Objects%20-%20Checkpoint/Lab08%20-%20ArrayList-Backed%20String%20Stack/) — Implement StackList and test its push, pop, peek, size, and clear operations.
+  - [ArrayList-Backed String Stack - Lab08](14%20-%20Week%2011%20-%20Arrays%20of%20Objects%20-%20Checkpoint/ArrayList-Backed%20String%20Stack%20-%20Lab08/) — Implement StackList and test its push, pop, peek, size, and clear operations.
 - [Week 12 - CSH / Recursion / Program Stack](15%20-%20Week%2012%20-%20CSH%20-%20Recursion%20-%20Program%20Stack/)
-  - [Lab09 - Recursive Array Sum and Maximum](15%20-%20Week%2012%20-%20CSH%20-%20Recursion%20-%20Program%20Stack/Lab09%20-%20Recursive%20Array%20Sum%20and%20Maximum/) — Use recursive helpers to compute the sum and maximum of an array.
+  - [Recursive Array Sum and Maximum - Lab09](15%20-%20Week%2012%20-%20CSH%20-%20Recursion%20-%20Program%20Stack/Recursive%20Array%20Sum%20and%20Maximum%20-%20Lab09/) — Use recursive helpers to compute the sum and maximum of an array.
 - [Week 14 - Iterators with Collections](16%20-%20Week%2014%20-%20Iterators%20with%20Collections/)
-  - [Lab10 - ArrayList and Stack Iterators](16%20-%20Week%2014%20-%20Iterators%20with%20Collections/Lab10%20-%20ArrayList%20and%20Stack%20Iterators/) — Iterate through an ArrayList and visit a stack from top to bottom.
+  - [ArrayList and Stack Iterators - Lab10](16%20-%20Week%2014%20-%20Iterators%20with%20Collections/ArrayList%20and%20Stack%20Iterators%20-%20Lab10/) — Iterate through an ArrayList and visit a stack from top to bottom.
 - [Programming Examples](17%20-%20Programming%20Examples/)
   - [CompareTwoTrees](17%20-%20Programming%20Examples/CompareTwoTrees/) — Compare two binary trees recursively to check that their shapes and node values match.
-  - [BinaryOptimizationDemo](17%20-%20Programming%20Examples/BinaryOptimizationDemo/) — Compare multiplication by 16 with a left shift and test odd or even numbers with a bit mask.
-  - [FSM Context](17%20-%20Programming%20Examples/FSM%20Context/) — Switch between teacher, student, and admin views and try the two-question student quiz.
-  - [Iteration Example 1](17%20-%20Programming%20Examples/Iteration%20Example%201/) — Print preorder, inorder, and postorder traversals of a binary tree stored in an array.
-  - [Iteration Example 2- GUI](17%20-%20Programming%20Examples/Iteration%20Example%202-%20GUI/) — Draw the tree and show the rule and visit order for each traversal.
-  - [Iteration Example 2- GUI-2](17%20-%20Programming%20Examples/Iteration%20Example%202-%20GUI-2/) — Same window, but `TreeData2` exposes the tree as a public field instead of a getter.
+  - [BinaryOptimizationDemo - Bit Shift and Mask](17%20-%20Programming%20Examples/BinaryOptimizationDemo%20-%20Bit%20Shift%20and%20Mask/) — Compare multiplication by 16 with a left shift and test odd or even numbers with a bit mask.
+  - [FSM Context - Teacher Student Admin Views](17%20-%20Programming%20Examples/FSM%20Context%20-%20Teacher%20Student%20Admin%20Views/) — Switch between teacher, student, and admin views and try the two-question student quiz.
+  - [Iteration Example 1 - Tree Traversal in an Array](17%20-%20Programming%20Examples/Iteration%20Example%201%20-%20Tree%20Traversal%20in%20an%20Array/) — Print preorder, inorder, and postorder traversals of a binary tree stored in an array.
+  - [Iteration Example 2 - Tree Traversal GUI](17%20-%20Programming%20Examples/Iteration%20Example%202%20-%20Tree%20Traversal%20GUI/) — Draw the tree and show the rule and visit order for each traversal.
+  - [Iteration Example 2 - Tree Traversal GUI-2](17%20-%20Programming%20Examples/Iteration%20Example%202%20-%20Tree%20Traversal%20GUI-2/) — Same window, but `TreeData2` exposes the tree as a public field instead of a getter.
   - [HeapifyGUI](17%20-%20Programming%20Examples/HeapifyGUI/) — Step through the comparisons and swaps that turn an array into a min-heap.
   - [Speech2TextPython OOP Example Mamoun](17%20-%20Programming%20Examples/Speech2TextPython%20OOP%20Example%20Mamoun/) — List microphones, record a five-second audio clip, and transcribe speech.
   - [Web Service add two numbers with Text](17%20-%20Programming%20Examples/Web%20Service%20add%20two%20numbers%20with%20Text/) — Send two numbers and a message to a Flask endpoint and get their sum and a timestamped reply.

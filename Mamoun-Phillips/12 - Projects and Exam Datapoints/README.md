@@ -9,4 +9,4 @@
 - [SimpleNestedLoopExample](SimpleNestedLoopExample/) — Trace two loop counters and count the inner loop’s executions.
 - [Test Stack 1](Test%20Stack%201/) — Practice stack operations, test overflow and underflow, and check balanced parentheses.
 - [Test Stack 2 GUI](Test%20Stack%202%20GUI/) — Push, pop, peek, and clear strings in a Swing stack with a chosen capacity.
-- [TOH](TOH/) — Trace the seven moves that solve the Tower of Hanoi for three disks.
+- [Tower of Hanoi - TOH](Tower%20of%20Hanoi%20-%20TOH/) — Trace the seven moves that solve the Tower of Hanoi for three disks.

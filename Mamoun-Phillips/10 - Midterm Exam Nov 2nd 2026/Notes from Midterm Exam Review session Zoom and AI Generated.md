@@ -35,7 +35,7 @@ The instructor said the exam would cover only time complexity.
 
 ## Binary search trees
 
-In a binary search tree, smaller keys go in the left subtree and larger keys go in the right subtree. The implementation determines whether duplicates go left, go right, or are ignored. The [traversal visualizer](Q1-%20TreeTraversalVisualiverGUI%20with%20Quiz/) ignores them.
+In a binary search tree, smaller keys go in the left subtree and larger keys go in the right subtree. The implementation determines whether duplicates go left, go right, or are ignored. The [traversal visualizer](Q1%20-%20Tree%20Traversal%20Visualizer%20GUI%20with%20Quiz/) ignores them.
 
 | Traversal | Visit order | What to look for |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ For the array `[10, 20, 30, 40, 50, 60, 70]`, the first three nodes have these c
 
 A recursive function calls itself and needs a base case to stop. During tree traversal, a null node is the base case. At each non-null node, the traversal calls itself once for the left subtree and once for the right subtree.
 
-The [Tower of Hanoi](Q4-TOH/) solution takes exactly `2ⁿ − 1` moves for n disks. Its running time is exponential, O(2ⁿ). The review mentioned two exam questions on this topic.
+The [Tower of Hanoi](Q4%20-%20Tower%20of%20Hanoi%20-%20TOH/) solution takes exactly `2ⁿ − 1` moves for n disks. Its running time is exponential, O(2ⁿ). The review mentioned two exam questions on this topic.
 
 ## Object-oriented programming
 

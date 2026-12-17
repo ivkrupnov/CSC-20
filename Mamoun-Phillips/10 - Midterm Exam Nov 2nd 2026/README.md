@@ -2,10 +2,10 @@
 
 | Project | Run | What it does |
 | --- | --- | --- |
-| [Q1- TreeTraversalVisualiverGUI with Quiz](Q1-%20TreeTraversalVisualiverGUI%20with%20Quiz/) | [`TreeTraversalVisualizer`](Q1-%20TreeTraversalVisualiverGUI%20with%20Quiz/src/TreeTraversalVisualizer.java) | Build a binary search tree, step through three traversals, and try a seven-node quiz. |
+| [Q1 - Tree Traversal Visualizer GUI with Quiz](Q1%20-%20Tree%20Traversal%20Visualizer%20GUI%20with%20Quiz/) | [`TreeTraversalVisualizer`](Q1%20-%20Tree%20Traversal%20Visualizer%20GUI%20with%20Quiz/src/TreeTraversalVisualizer.java) | Build a binary search tree, step through three traversals, and try a seven-node quiz. |
 | [Q2- OComplexityExamplesGUI](Q2-%20OComplexityExamplesGUI/) | [`ComplexityExamplesGUI`](Q2-%20OComplexityExamplesGUI/src/ComplexityExamplesGUI.java) | Compare eight loop patterns, their iteration counts, and their time and space complexity. |
 | [Q3- SimpleNestedLoopExample](Q3-%20SimpleNestedLoopExample/) | [`Main`](Q3-%20SimpleNestedLoopExample/src/Main.java) | Trace the values of `i` and `j` and count how often the inner loop runs. |
-| [Q4-TOH](Q4-TOH/) | [`TOHPS`](Q4-TOH/src/TOHPS.java) | Print the seven moves that solve the Tower of Hanoi for three disks. |
+| [Q4 - Tower of Hanoi - TOH](Q4%20-%20Tower%20of%20Hanoi%20-%20TOH/) | [`TOHPS`](Q4%20-%20Tower%20of%20Hanoi%20-%20TOH/src/TOHPS.java) | Print the seven moves that solve the Tower of Hanoi for three disks. |
 | [Q5-Test Stack 2 GUI](Q5-Test%20Stack%202%20GUI/) | [`StackLauncher`](Q5-Test%20Stack%202%20GUI/src/StackLauncher.java) | Set a stack capacity, then push, pop, peek, and clear strings in Swing. |
 | [Q6-PolymorphicExample1](Q6-PolymorphicExample1/) | [`Main1`](Q6-PolymorphicExample1/src/Main1.java) | Call `sound()` through one `Animal` reference to print `Bark` or `Meow`. |
 | [Q7- LinkListExample 1](Q7-%20LinkListExample%201/) | [`LinkedListCharSearch`](Q7-%20LinkListExample%201/src/LinkedListCharSearch.java) | Search a linked list of characters from A through E for a typed character. |
