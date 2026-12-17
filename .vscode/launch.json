@@ -5,27 +5,27 @@
   "configurations": [
     {
       "type": "java",
-      "name": "Week 16 Main10 (5 examples)",
+      "name": "2D Array Main10 (5 examples)",
       "request": "launch",
       "mainClass": "Main10"
     },
     {
       "type": "java",
-      "name": "Week 16 Main10 --menu",
+      "name": "2D Array Main10 --menu",
       "request": "launch",
       "mainClass": "Main10",
       "args": "--menu"
     },
     {
       "type": "java",
-      "name": "Week 16 Main10 --gui",
+      "name": "2D Array Main10 --gui",
       "request": "launch",
       "mainClass": "Main10",
       "args": "--gui"
     },
     {
       "type": "java",
-      "name": "Week 16 MatrixProcessingTest",
+      "name": "2D Array MatrixProcessingTest",
       "request": "launch",
       "mainClass": "MatrixProcessingTest"
     }

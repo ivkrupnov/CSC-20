@@ -1,0 +1,371 @@
+<!doctype html>
+<!--
+  ============================================================================
+   PizzaHTML2ReadsDATA.html  -  HTML page that READS pizza_menu.json and
+   builds the menu with JavaScript (data and presentation are SEPARATED)
+  ============================================================================
+   FILES IN THIS FOLDER
+     pizza_menu.json          the DATA (category, currency, items with sizes,
+                              toppings, prices, image URLs)
+     pizza_menu.xml           the same data in XML format (for comparison)
+     pizza_menu.html          a STATIC page: the same menu typed directly into
+                              HTML (no JavaScript, no JSON loading)
+     PizzaHTML2ReadsDATA.html THIS page: loads the JSON with fetch() and
+                              generates the HTML at run time
+
+   TERMINAL (from the CSC-20 folder):
+     cd "Mamoun-Phillips/3 - Class Examples/OOP and Web/PizzaMenu - HTML and JSON Example"
+     python3 -m http.server 8000
+   then open http://localhost:8000/PizzaHTML2ReadsDATA.html
+
+   HOW IT WORKS (script at the bottom of the page)
+     1. On page load, loadJson("./pizza_menu.json") runs.
+     2. fetch() downloads the file; res.json() parses it into a JS object.
+     3. renderMenu(data) fills the title, currency, item count and nav links,
+        then creates one <section class="card"> per pizza with two tables
+        (sizes, toppings).
+     4. Any error (missing file, file:// block, bad JSON) is caught and shown
+        in a red box.
+     The "Load JSON" button re-runs loadJson() with the path typed in the box.
+
+   DATA STRUCTURE (JSON)
+     { "menu": { "category", "currency", "items": [ { "id", "name",
+       "description", "basePrice", "imageUrl", "availableSizes": [ {size,
+       price} ], "toppings": [ {name, price} ] } ] } }
+     -> an object containing an ARRAY of objects, each with two ARRAYS.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pizza Menu (HTML reads JSON)</title>
+  <style>
+    /* CSS only controls the LOOK (colors, spacing, cards, tables); the --names below are reusable CSS variables. */
+    :root{
+      --bg1:#0b1020; --bg2:#0f1733;
+      --card:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.12);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.68);
+      --muted2:rgba(255,255,255,.52);
+      --shadow:0 20px 50px rgba(0,0,0,.35);
+      --radius:18px; --radius2:14px;
+      --mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--sans); color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(251,113,133,.25), transparent 60%),
+        radial-gradient(1000px 700px at 80% 30%, rgba(255,183,3,.25), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:32px 18px 60px;}
+    header{display:flex; gap:18px; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; margin-bottom:18px;}
+    h1{margin:0; font-size:34px; line-height:1.1;}
+    .sub{margin:8px 0 0; color:var(--muted); font-size:14px; line-height:1.4; max-width:66ch;}
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px; border:1px solid var(--stroke);
+      background:rgba(255,255,255,.05); border-radius:999px;
+      box-shadow:0 10px 25px rgba(0,0,0,.22);
+      color:var(--muted); font-size:13px;
+    }
+    .badge strong{color:var(--text)}
+    .toolbar{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin-top:14px;
+    }
+    .btn{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:13px;
+      cursor:pointer;
+      transition:transform 120ms ease, background 120ms ease;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.07)}
+    input[type="text"]{
+      width:min(520px, 100%);
+      border:1px solid var(--stroke);
+      background:rgba(0,0,0,.12);
+      color:var(--text);
+      padding:9px 12px;
+      border-radius:999px;
+      outline:none;
+      font-size:13px;
+    }
+    .hint{color:var(--muted2); font-size:12px; margin-top:6px;}
+    .nav{display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 0;}
+    .nav a{
+      text-decoration:none; color:var(--text);
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.04);
+      padding:8px 10px; border-radius:999px;
+      font-size:13px;
+      transition:transform 120ms ease, background 120ms ease;
+    }
+    .nav a:hover{transform:translateY(-1px); background:rgba(255,255,255,.07)}
+    .card{
+      border:1px solid var(--stroke);
+      background:linear-gradient(180deg, var(--card), rgba(255,255,255,.03));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+      margin-top:16px;
+      overflow:hidden;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:0;
+      background:radial-gradient(700px 240px at 20% 0%, rgba(255,183,3,.12), transparent 55%);
+      pointer-events:none;
+    }
+    .card-header{display:grid; grid-template-columns:1.35fr 0.65fr; gap:16px; position:relative; z-index:1;}
+    @media (max-width:860px){.card-header{grid-template-columns:1fr}}
+    h2{margin:0; font-size:22px; letter-spacing:.2px}
+    .desc{margin:8px 0 10px; color:var(--muted); line-height:1.45; font-size:14px;}
+    .meta{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .pill{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.05);
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .pill strong{color:var(--text)}
+    .pill code{font-family:var(--mono); color:rgba(255,255,255,.75); font-size:12px;}
+    .image-wrap{
+      border:1px dashed rgba(255,255,255,.18);
+      background:rgba(255,255,255,.03);
+      border-radius:var(--radius2);
+      padding:12px;
+      position:relative;
+      min-height:116px;
+      display:grid;
+      align-content:center;
+      gap:8px;
+    }
+    .image-badge{
+      position:absolute; top:10px; right:10px;
+      font-size:12px; color:rgba(255,255,255,.70);
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.18);
+      padding:6px 9px; border-radius:999px;
+      backdrop-filter:blur(6px);
+    }
+    .img-url{font-family:var(--mono); font-size:12px; color:rgba(255,255,255,.72); word-break:break-word; line-height:1.35;}
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; position:relative; z-index:1;}
+    @media (max-width:860px){.grid{grid-template-columns:1fr}}
+    .panel{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.04);
+      border-radius:var(--radius2);
+      overflow:hidden;
+    }
+    .panel-title{
+      padding:10px 12px;
+      font-weight:600;
+      letter-spacing:.2px;
+      font-size:13px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background:linear-gradient(90deg, rgba(255,183,3,.12), rgba(251,113,133,.10));
+    }
+    table.tbl{width:100%; border-collapse:collapse; font-size:13px;}
+    .tbl th, .tbl td{padding:10px 12px; border-bottom:1px solid rgba(255,255,255,.08);}
+    .tbl thead th{text-align:left; color:rgba(255,255,255,.78); font-weight:600; background:rgba(255,255,255,.03);}
+    .tbl tbody tr:hover td{background:rgba(255,255,255,.04);}
+    .num{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums;}
+    .muted{color:var(--muted2); text-align:center; padding:16px 12px;}
+    .error{
+      border:1px solid rgba(251,113,133,.35);
+      background:rgba(251,113,133,.08);
+      color:rgba(255,255,255,.88);
+      padding:12px 14px;
+      border-radius:14px;
+      margin-top:14px;
+      line-height:1.35;
+    }
+    footer{margin-top:22px; color:rgba(255,255,255,.55); font-size:12px; text-align:center;}
+  </style>
+</head>
+<body>
+  <!-- Page layout: header (title + load box + nav), main (cards are inserted here by JS), footer -->
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="title">Pizza Menu</h1>
+        <p class="sub">
+          This HTML file reads <code style="font-family:var(--mono)">pizza_menu.json</code> (data file) and renders it as a styled menu.
+        </p>
+        <div class="toolbar">
+          <!-- Path of the JSON file to load; change it and click the button to load another file -->
+          <input id="jsonPath" type="text" value="./pizza_menu.json" />
+          <button class="btn" id="loadBtn">Load JSON</button>
+        </div>
+        <div class="hint">
+          If you open this as <code style="font-family:var(--mono)">file://</code>, some browsers block <code>fetch()</code>.
+          Use a local server (example: <code style="font-family:var(--mono)">python -m http.server</code>) and open <code>http://localhost:8000</code>.
+        </div>
+        <!-- Nav links (one per pizza) are created by renderMenu() -->
+        <div class="nav" id="nav"></div>
+      </div>
+
+      <!-- Currency and item count are filled in by renderMenu(); the dash means "not loaded yet" -->
+      <div class="badge" id="badge" aria-live="polite">
+        <span>Currency:</span> <strong id="currency">—</strong>
+        <span style="opacity:.55;">•</span>
+        <span>Items:</span> <strong id="count">—</strong>
+      </div>
+    </header>
+
+    <!-- renderMenu() puts one <section class="card"> per pizza inside this element -->
+    <main id="content"></main>
+
+    <footer>
+      PizzaHTML2ReadsDATA • Data/Format separated (JSON + HTML)
+    </footer>
+  </div>
+
+<script>
+  // Format a number as money. 2 decimals; "$" prefix for USD, code suffix otherwise.
+  // money(8.99, "USD") -> "$8.99"     money(8.5, "EUR") -> "8.50 EUR"
+  function money(value, currency) {
+    if (currency === "USD") return "$" + Number(value).toFixed(2); // === is strict equality (no type conversion)
+    return Number(value).toFixed(2) + " " + currency;
+  }
+
+  // Make text safe to put inside HTML: replaces the 5 special characters with
+  // HTML entities so data like "<b>" is SHOWN, not run as markup (prevents XSS).
+  function escapeHtml(str) {
+    return String(str)                  // make sure we have a string
+      .replaceAll("&", "&amp;")         // & first, or we would double-escape the others
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  // Build the whole menu from the parsed JSON object.
+  function renderMenu(data) {
+    const menu = data.menu;                             // the top-level "menu" object
+    const currency = menu.currency || "USD";            // || gives a default if currency is missing
+
+    document.getElementById("title").textContent = menu.category + " Menu";    // "Pizza Menu"
+    document.getElementById("currency").textContent = currency;                // badge: currency
+    document.getElementById("count").textContent = (menu.items || []).length;  // badge: number of pizzas
+
+    // Nav chips
+    const nav = document.getElementById("nav");
+    nav.innerHTML = "";                                 // remove links from a previous load
+    for (const item of (menu.items || [])) {            // for...of loops over the array values
+      const a = document.createElement("a");            // new <a> element
+      a.href = "#" + item.id;                           // jumps to the card with that id
+      a.textContent = item.name;                        // link text (textContent is safe, no HTML parsing)
+      nav.appendChild(a);                               // add it to the page
+    }
+
+    const content = document.getElementById("content"); // the <main> element
+    content.innerHTML = "";                             // clear old cards
+
+    for (const item of (menu.items || [])) {            // one card per pizza
+      // map() turns each size object into a table row string; join("") glues them together.
+      // If the list is empty, join gives "" (falsy) and the || fallback row is used instead.
+      const sizesRows = (item.availableSizes || []).map(s =>
+        `<tr><td>${escapeHtml(s.size)}</td><td class="num">${money(s.price, currency)}</td></tr>`
+      ).join("") || `<tr><td colspan="2" class="muted">No sizes listed</td></tr>`;
+
+      // Same idea for the toppings table.
+      const toppingsRows = (item.toppings || []).map(t =>
+        `<tr><td>${escapeHtml(t.name)}</td><td class="num">${money(t.price, currency)}</td></tr>`
+      ).join("") || `<tr><td colspan="2" class="muted">No toppings listed</td></tr>`;
+
+      const section = document.createElement("section"); // the card element
+      section.className = "card";                       // styled by the .card CSS rule
+      section.id = item.id;                             // target for the nav links (#pizza_margherita)
+
+      // Template literal (backticks): ${...} inserts values. Text data is escaped first.
+      section.innerHTML = `
+        <div class="card-header">
+          <div>
+            <h2>${escapeHtml(item.name)}</h2>
+            <p class="desc">${escapeHtml(item.description || "")}</p>
+            <div class="meta">
+              <span class="pill">Base: <strong>${money(item.basePrice, currency)}</strong></span>
+              <span class="pill"><span style="opacity:.8">ID:</span> <code>${escapeHtml(item.id)}</code></span>
+            </div>
+          </div>
+
+          <div class="image-wrap">
+            <div class="image-badge">Image URL</div>
+            <div style="font-size:28px; filter:drop-shadow(0 10px 15px rgba(0,0,0,.25))">🍕</div>
+            <div class="img-url">${escapeHtml(item.imageUrl || "")}</div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="panel">
+            <div class="panel-title">Available Sizes</div>
+            <table class="tbl">
+              <thead><tr><th>Size</th><th class="num">Price</th></tr></thead>
+              <tbody>${sizesRows}</tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Toppings</div>
+            <table class="tbl">
+              <thead><tr><th>Topping</th><th class="num">Price</th></tr></thead>
+              <tbody>${toppingsRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      content.appendChild(section);                     // put the finished card on the page
+    }
+  }
+
+  // Download and parse the JSON file, then render it. 'async' lets us use 'await'.
+  async function loadJson(path) {
+    const content = document.getElementById("content");
+    content.innerHTML = "";                             // clear the page while loading
+    try {
+      const res = await fetch(path, { cache: "no-store" });  // HTTP GET; no-store = always get a fresh copy
+      if (!res.ok) throw new Error("HTTP " + res.status + " while fetching: " + path); // e.g. 404 Not Found
+      const data = await res.json();                    // parse the JSON text into a JS object
+      renderMenu(data);                                 // build the page
+    } catch (err) {                                     // network error, file:// block, 404, or invalid JSON
+      content.innerHTML = `
+        <div class="error">
+          <strong>Could not load JSON.</strong><br/>
+          ${escapeHtml(String(err))}<br/><br/>
+          <span style="color:rgba(255,255,255,.72)">
+            Make sure <code>PizzaHTML2ReadsDATA.html</code> and <code>pizza_menu.json</code> are in the same folder,
+            and open using a local server (not <code>file://</code>).
+          </span>
+        </div>`;
+      document.getElementById("currency").textContent = "—"; // reset the badge and header
+      document.getElementById("count").textContent = "—";
+      document.getElementById("nav").innerHTML = "";
+      document.getElementById("title").textContent = "Pizza Menu";
+    }
+  }
+
+  // CLICK "Load JSON" -> load whatever path is typed in the text box.
+  document.getElementById("loadBtn").addEventListener("click", () => {
+    loadJson(document.getElementById("jsonPath").value.trim());
+  });
+
+  // Auto-load on page open
+  loadJson(document.getElementById("jsonPath").value.trim());
+</script>
+</body>
+</html>
