@@ -1,40 +1,20 @@
 /*
- * =====================================================================================
- *  Lab07.java  -  Linear Search, Selection Sort, Binary Search on an int array
- * =====================================================================================
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/1 - Labs/Linear Search, Selection Sort, and Binary Search - Lab07"
- *    javac -d out src/Main/*.java
- *    java -cp out Main.Lab07
- *  EXPECTED OUTPUT:  false  true  -1  2
+ * Lab07 - Linear Search, Selection Sort and Binary Search on an int array
+ * linearSearch checks every element (O(n)). selectionSort repeatedly swaps the smallest remaining
+ * value into place (O(n^2)). binarySearch needs a sorted array and halves the range each step (O(log n)).
  *
- *  DATA STRUCTURE: int[] - fixed-size array with O(1) access by index.
- *
- *  ALGORITHMS + BIG-O
- *    linearSearch   check each element left to right ........ O(n) worst, O(1) best
- *                   works on UNSORTED data
- *    selectionSort  each pass finds the smallest remaining value and swaps it into
- *                   position i ....................................... O(n^2) always
- *    binarySearch   look at the middle, throw away half each time .. O(log n)
- *                   REQUIRES SORTED data (that is why selectionSort runs first)
- *
- *  TRACES (exam style)
- *    linearSearch([8, 3, 5], 5): i=0 8!=5, i=1 3!=5, i=2 5==5 -> true
- *    linearSearch on an EMPTY array: loop runs 0 times -> false (the "not found" result)
- *    selectionSort {9,1,8,2,7,3,6,4,5}:
- *      pass i=0: smallest is 1 (index 1) -> swap with index 0 -> {1,9,8,2,7,3,6,4,5}
- *      pass i=1: smallest of the rest is 2 (index 3) -> swap -> {1,2,8,9,7,3,6,4,5}
- *      ... after 9 passes -> {1,2,3,4,5,6,7,8,9}
- *    binarySearch({1..9}, 3): min=0,max=8 mid=4 (5>3) max=3 | mid=1 (2<3) min=2 | mid=2 (3) -> 2
- *    binarySearch([2,4,7,9,12], 9): min=0,max=4 mid=2 (7<9) min=3 | mid=3 (9==9) -> 3
- * =====================================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/1 - Labs/Linear Search, Selection Sort, and Binary Search - Lab07"
+ *   javac -d out src/Main/*.java
+ *   java -cp out Main.Lab07
  */
-package Main;                                                      // this class lives in package "Main" (folder src/Main)
+
+package Main;
 
 public class Lab07{
 	public static void main(String[] args){
 		// Do NOT modify this method! This portion is provided just so you can see how I will grade the assignment.
-		int[] a = {9,1,8,2,7,3,6,4,5};                             // unsorted test data
+		int[] a = {9,1,8,2,7,3,6,4,5};                               // unsorted test data
 		System.out.println(linearSearch(a, 0));		// This should return false
 		System.out.println(linearSearch(a, 3));		// This should return true
 		selectionSort(a);							// This should sort the array
@@ -46,8 +26,7 @@ public class Lab07{
 
 	////////////// DO ALL OF YOUR CODING BELOW THIS LINE! //////////////////////////////////
 
-	// LINEAR SEARCH. Inputs: array a, value to find.  Returns: true if found, false if not.
-	// Time: O(n) worst case (value is last or missing).
+	// Linear search: true if value is in the array. O(n).
 	public static boolean linearSearch(int[] a, int value){
 
 
@@ -55,41 +34,39 @@ public class Lab07{
 			return false;
 		}
 
-		for (int i = 0; i < a.length; i++) {                       // visit every index 0 .. length-1
-			if (a[i] == value) {                                   // is this the value?
-				return true;                                       // found -> stop immediately
+		for (int i = 0; i < a.length; i++) {
+			if (a[i] == value) {
+				return true;                                               // found: stop early
 			}
 		}
 
-		return false;                                              // looked at everything, not found
+		return false;
 	}
 
-	// SELECTION SORT (ascending, in place - changes the array passed in).
-	// Time: O(n^2) - the inner loop runs (n-1) + (n-2) + ... + 1 times.
+	// Selection sort, ascending, in place. O(n^2).
 	public static void selectionSort(int[] a){
 
 
-		int min;                                                   // index of the smallest value found so far
+		int min;                                                     // index of the smallest value so far
 
 		for(int i = 0; i < a.length; i++) {                        // i = position we are filling next
-			min = i;                                               // assume a[i] is the smallest for now
+			min = i;                                                    // assume a[i] is the smallest
 
-			for(int s = i + 1; s < a.length; s++) {                // scan the unsorted part to the right of i
-				if(a[s] < a[min]) {                                // found something smaller?
-					min = s;                                       // remember its index
+			for(int s = i + 1; s < a.length; s++) {                     // look through the unsorted part
+				if(a[s] < a[min]) {
+					min = s;
 				}
 			}
 
-			int temp = a[min];                                     // SWAP a[min] and a[i] using a temporary variable
+			int temp = a[min];                                          // swap a[min] and a[i]
 			a[min] = a[i];
-			a[i] = temp;                                           // now a[0..i] is sorted
+			a[i] = temp;                                                // now a[0..i] is sorted
 		}
 
 
 	}
 
-	// BINARY SEARCH on a SORTED array. Returns the index of value, or -1 if not found.
-	// Time: O(log n) - the search range is cut in half every loop.
+	// Binary search on a SORTED array: index of value, or -1. O(log n).
 	public static int binarySearch(int[] a, int value){
 
 
@@ -98,27 +75,30 @@ public class Lab07{
 		}
 
 
-		int min = 0;                                               // lowest index still possible
-		int max = a.length -1;                                     // highest index still possible
+		int min = 0;                                                 // lowest possible index
+		int max = a.length -1;                                       // highest possible index
 
 		while(min <= max) {                                        // while the range is not empty
-			int midpoint = min + (max - min) / 2;                  // middle index (written this way to avoid int overflow)
+			int midpoint = min + (max - min) / 2;                       // middle index (avoids int overflow)
 
-			if (a[midpoint] == value) {                            // hit
+			if (a[midpoint] == value) {
 				return midpoint;
 			}
 
-			else if (a[midpoint] > value) {                        // middle is too big -> value must be on the LEFT
+			else if (a[midpoint] > value) {                             // too big: search the left half
 				max = midpoint - 1;
 			}
 
-			else {                                                 // middle is too small -> value must be on the RIGHT
+			else {                                                      // too small: search the right half
 				min = midpoint + 1;
 			}
 		}
 
 
 
-		return -1;                                                 // range became empty -> not found
+		return -1;                                                   // range is empty: not found
 	}
 }
+
+//Bubble Sort o(n^2) worst case time complexity
+//Merge Sort o(n log n) worst case time complexity

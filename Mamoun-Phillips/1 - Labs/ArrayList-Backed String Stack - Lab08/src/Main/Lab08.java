@@ -1,30 +1,18 @@
-// Main tester file for your use (DO NOT MODIFY THIS!)
-
 /*
- * ============================================================================
- *  Lab08.java  (package Main)  -  Tester for the ArrayList-backed StackList
- * ============================================================================
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/1 - Labs/ArrayList-Backed String Stack - Lab08"
- *    javac -d out src/Main/*.java
- *    java -cp out Main.Lab08
+ * Main tester file for your use (DO NOT MODIFY THIS!)
  *
- *  EXPECTED OUTPUT (one per line)
- *    Empty                <- pop on an empty stack
- *    Empty                <- peek on an empty stack
- *    Test string one      <- peek after one push
- *    1                    <- size
- *    false                <- isEmpty
- *    Test string three    <- pop returns the LAST pushed (LIFO)
- *    2                    <- size after the pop ("one" and "two" are left)
- *    false
- *    true                 <- after clear()
- * ============================================================================
+ * Lab08 - tester for StackList. Each line's comment shows what it prints or what the stack holds.
+ *
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/1 - Labs/ArrayList-Backed String Stack - Lab08"
+ *   javac -d out src/Main/*.java
+ *   java -cp out Main.Lab08
  */
-package Main;                                             // same package as StackList, so no import needed
+
+package Main;                                                  // same package as StackList, so no import
 
 public class Lab08{
-	public static void main(String[] args){               // entry point
+	public static void main(String[] args){
 		// TESTS ONLY! DO NOT MODIFY!
 		StackList sl = new StackList();                   // new empty stack object
 		p(sl.pop());                                      // "Empty"

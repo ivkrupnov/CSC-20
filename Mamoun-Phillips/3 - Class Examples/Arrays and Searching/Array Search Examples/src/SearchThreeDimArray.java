@@ -1,115 +1,97 @@
 /*
- * ============================================================================
- *  SearchThreeDimArray.java  -  Linear search in a 3-D int array
- * ============================================================================
- *  WHAT IT DOES
- *    Prints a 3-D array as 2 "layers" (each layer is a 2x3 grid), asks for a
- *    number, then searches layer -> row -> column and prints its position.
+ * SearchThreeDimArray - linear search in a 3-D array: 2 layers, each a 2x3 grid.
+ * Searches layer -> row -> column and prints the position, or "not found".
  *
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/3 - Class Examples/Arrays and Searching/Array Search Examples"
- *    javac -d out src/*.java
- *    java -cp out SearchThreeDimArray
- *
- *  DATA STRUCTURE : 3-D array numbers[layer][row][col]
- *                   numbers.length              = 2 layers
- *                   numbers[layer].length       = 2 rows per layer
- *                   numbers[layer][row].length  = 3 columns per row
- *  TIME           : O(layers * rows * cols) = O(n), n = 12 cells here.
- *  SPACE          : O(1) extra.
- *
- *  TRACE (input 100)
- *    layer 0: 10 20 30 / 40 50 60  -> no match
- *    layer 1: row 0: 70 80 90 no; row 1: col 0 = 100 YES
- *    -> foundLayer=1, foundRow=1, foundCol=0, then three breaks
- *    Output: "100 found at layer 1, row 1, column 0"
- * ============================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/3 - Class Examples/Arrays and Searching/Array Search Examples"
+ *   javac -d out src/*.java
+ *   java -cp out SearchThreeDimArray
  */
 
-import java.util.Scanner;                                 // keyboard input
-public class SearchThreeDimArray {                        // class name = file name
+import java.util.Scanner;
+public class SearchThreeDimArray {
 
 
-        public static void main(String[] args) {          // entry point
-            Scanner input = new Scanner(System.in);       // Scanner object for System.in
+        public static void main(String[] args) {
+            Scanner input = new Scanner(System.in);
 
             // Create a three-dimensional integer array
-            int[][][] numbers = {                         // [layer][row][col]
-                    {                                     // layer 0
-                            {10, 20, 30},                 //   row 0
-                            {40, 50, 60}                  //   row 1
+            int[][][] numbers = {                              // [layer][row][col]
+                    {
+                            {10, 20, 30},
+                            {40, 50, 60}
                     },
-                    {                                     // layer 1
-                            {70, 80, 90},                 //   row 0
-                            {100, 110, 120}               //   row 1
+                    {
+                            {70, 80, 90},
+                            {100, 110, 120}
                     }
             };
 
             // Display the array
-            for (int layer = 0; layer < numbers.length; layer++) {      // each layer
-                System.out.println("Layer " + layer + ":");             // layer heading
+            for (int layer = 0; layer < numbers.length; layer++) {
+                System.out.println("Layer " + layer + ":");
 
-                for (int row = 0; row < numbers[layer].length; row++) { // each row in this layer
+                for (int row = 0; row < numbers[layer].length; row++) {
                     for (int col = 0;
-                         col < numbers[layer][row].length; col++) {     // each column in this row
+                         col < numbers[layer][row].length; col++) {
 
                         System.out.print(
-                                numbers[layer][row][col] + "\t"         // value + TAB
+                                numbers[layer][row][col] + "\t"
                         );
                     }
-                    System.out.println();                               // new line after each row
+                    System.out.println();
                 }
             }
 
             // Get the number to search for
-            System.out.print("Enter a number to search: ");             // prompt
-            int target = input.nextInt();                               // read the int
+            System.out.print("Enter a number to search: ");
+            int target = input.nextInt();
 
             // Initialize the positions to -1
-            int foundLayer = -1;                          // -1 = not found yet
-            int foundRow = -1;                            // -1 = not found yet
-            int foundCol = -1;                            // -1 = not found yet
+            int foundLayer = -1;                               // -1 = not found yet
+            int foundRow = -1;
+            int foundCol = -1;
 
             // Search all layers, rows, and columns
             for (int layer = 0;
-                 layer < numbers.length; layer++) {                     // loop 1: layers
+                 layer < numbers.length; layer++) {
 
                 for (int row = 0;
-                     row < numbers[layer].length; row++) {              // loop 2: rows
+                     row < numbers[layer].length; row++) {
 
                     for (int col = 0;
-                         col < numbers[layer][row].length; col++) {     // loop 3: columns
+                         col < numbers[layer][row].length; col++) {
 
-                        if (numbers[layer][row][col] == target) {       // match?
-                            foundLayer = layer;                         // save layer
-                            foundRow = row;                             // save row
-                            foundCol = col;                             // save column
-                            break;                                      // exit loop 3 (columns)
+                        if (numbers[layer][row][col] == target) {
+                            foundLayer = layer;
+                            foundRow = row;
+                            foundCol = col;
+                            break;                             // leave the column loop
                         }
                     }
 
-                    if (foundLayer != -1) {               // found in this row?
-                        break;                            // exit loop 2 (rows)
+                    if (foundLayer != -1) {
+                        break;                                 // leave the row loop
                     }
                 }
 
-                if (foundLayer != -1) {                   // found in this layer?
-                    break;                                // exit loop 1 (layers)
+                if (foundLayer != -1) {
+                    break;                                     // leave the layer loop
                 }
             }
 
             // Display the result
-            if (foundLayer != -1) {                       // found
+            if (foundLayer != -1) {
                 System.out.println(
                         target + " found at layer " + foundLayer
                                 + ", row " + foundRow
                                 + ", column " + foundCol
                 );
-            } else {                                      // never matched
+            } else {
                 System.out.println(target + " was not found.");
             }
 
-            input.close();                                // close the Scanner
+            input.close();
         }
 
 

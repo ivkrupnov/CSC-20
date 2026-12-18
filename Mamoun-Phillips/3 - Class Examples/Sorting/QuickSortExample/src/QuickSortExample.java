@@ -1,22 +1,12 @@
 /*
- * =====================================================================================
- *  QuickSortExample.java  -  quicksort with the LAST element as pivot (Lomuto partition)
- * =====================================================================================
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/3 - Class Examples/Sorting/QuickSortExample"
- *    javac -d out src/*.java
- *    java -cp out QuickSortExample
+ * QuickSortExample - quicksort with the LAST element as the pivot (Lomuto partition).
+ * partition() moves smaller values to the left of the pivot and prints the array after each pass.
+ * Average O(n log n), worst case O(n^2) (an already sorted array).
  *
- *  TRACE of the FIRST partition on {8, 3, 1, 7, 0, 10, 2}, pivot = 2 (last), i = -1:
- *    j=0: 8 > 2 skip      j=1: 3 > 2 skip
- *    j=2: 1 <= 2 -> i=0, swap arr[0],arr[2] -> {1, 3, 8, 7, 0, 10, 2}
- *    j=3: 7 > 2 skip
- *    j=4: 0 <= 2 -> i=1, swap arr[1],arr[4] -> {1, 0, 8, 7, 3, 10, 2}
- *    j=5: 10 > 2 skip
- *    put pivot at i+1 = 2: swap arr[2],arr[6] -> {1, 0, 2, 7, 3, 10, 8}; return 2
- *    Everything left of index 2 is <= 2, everything right is > 2.
- *  TIME: O(n log n) average, O(n^2) worst case (e.g. already-sorted input with last pivot).
- * =====================================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/3 - Class Examples/Sorting/QuickSortExample"
+ *   javac -d out src/*.java
+ *   java -cp out QuickSortExample
  */
 
 public class QuickSortExample {
@@ -24,11 +14,10 @@ public class QuickSortExample {
     // ------------------------------------
     // QUICK SORT METHOD
     // ------------------------------------
-    // Sorts arr[low..high] in place.
     public static void quickSort(int[] arr, int low, int high) {
 
         // Continue only if there are at least two elements
-        if (low < high) {                                          // base case: 0 or 1 element -> already sorted
+        if (low < high) {
 
             // Step 1: Partition the array
             // The pivot will be placed in its correct position
@@ -45,7 +34,6 @@ public class QuickSortExample {
     // ------------------------------------
     // PARTITION METHOD
     // ------------------------------------
-    // Returns the final index of the pivot. O(high - low).
     public static int partition(int[] arr, int low, int high) {
 
         // Step 1: Select the last element as the Pivot
@@ -54,10 +42,10 @@ public class QuickSortExample {
         System.out.println("\nPivot selected: " + pivot);
 
         // i keeps track of the last element smaller than pivot
-        int i = low - 1;                                           // starts BEFORE the range (no small elements yet)
+        int i = low - 1;                                       // before the range: no smaller values yet
 
         // Step 2: Compare every element with the pivot
-        for (int j = low; j < high; j++) {                         // j scans every element except the pivot
+        for (int j = low; j < high; j++) {
 
             // If current element is smaller than or equal to pivot
             if (arr[j] <= pivot) {
@@ -90,11 +78,11 @@ public class QuickSortExample {
     // ------------------------------------
     public static void printArray(int[] arr) {
 
-        for (int value : arr) {                                    // each element
+        for (int value : arr) {
             System.out.print(value + " ");
         }
 
-        System.out.println();                                      // newline at the end
+        System.out.println();
     }
 
     // ------------------------------------
@@ -111,6 +99,6 @@ public class QuickSortExample {
         quickSort(numbers, 0, numbers.length - 1);
 
         System.out.println("\nFinal Sorted Array:");
-        printArray(numbers);                                       // 0 1 2 3 7 8 10
+        printArray(numbers);                                   // 0 1 2 3 7 8 10
     }
 }

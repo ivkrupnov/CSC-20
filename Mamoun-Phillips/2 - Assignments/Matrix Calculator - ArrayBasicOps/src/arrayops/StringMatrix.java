@@ -1,32 +1,20 @@
 /*
- * ============================================================================
- *  StringMatrix.java  (package arrayops)  -  2-D array of words, "added"
- * ============================================================================
- *  WHAT IT DOES
- *    Wraps a String[][] (a grid of words). add(other) combines matching cells
- *    with WordLibrary.combine(), e.g. "Water" + "Fire" -> "Steam". Unknown
- *    pairs are simply joined: "Cat" + "Dog" -> "CatDog".
- *    Used by MatrixGUI.java (run that file; this class has no main()).
+ * StringMatrix - a grid of words. add() combines matching cells with WordLibrary,
+ * e.g. "Water" + "Fire" -> "Steam"; unknown pairs are just joined ("Cat" + "Dog" -> "CatDog").
+ * Used by MatrixGUI; no main() here.
  *
- *  EXAMPLE
- *    A = | Water  Sand |    B = | Fire  Heat |   ->  A.add(B) = | Steam  Glass |
- *
- *  BIG-O : add O(rows * cols) lookups; each HashMap lookup is O(1) on average.
- *          toString O(rows * cols).
- *
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/2 - Assignments/Matrix Calculator - ArrayBasicOps"
- *    javac -d out src/arrayops/*.java
- *    java -cp out arrayops.MatrixGUI
- * ============================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/2 - Assignments/Matrix Calculator - ArrayBasicOps"
+ *   javac -d out src/arrayops/*.java
+ *   java -cp out arrayops.MatrixGUI
  */
-package arrayops;                                         // file is in src/arrayops
+
+package arrayops;
 
 public class StringMatrix {
 
-	private String[][] words;                             // the grid of words, words[row][col]
+	private String[][] words;                                     // words[row][col]
 
-	// Constructor: keeps a reference to the given 2-D array.
 	public StringMatrix(String[][] words) {
 		this.words = words;
 	}
@@ -34,32 +22,32 @@ public class StringMatrix {
 	// Combine matching cells. Returns null if sizes differ or input is missing.
 	public StringMatrix add(StringMatrix other) {
 
-		if(other == null) {                               // no second matrix
+		if(other == null) {
 			return null;
 		}
 
-		if(words == null || other.words == null) {        // missing array
+		if(words == null || other.words == null) {
 			return null;
 		}
 
-		if(words.length != other.words.length || words[0].length != other.words[0].length) { // sizes differ
+		if(words.length != other.words.length || words[0].length != other.words[0].length) {  // sizes differ
 			return null;
 		}
 
-		String[][] wordsArray = new String[words.length][words[0].length]; // result grid (starts as nulls)
+		String[][] wordsArray = new String[words.length][words[0].length];
 
-		for (int i = 0; i < words.length; i++) {          // each row
-		    for (int k = 0; k < words[i].length; k++) {   // each column
+		for (int i = 0; i < words.length; i++) {
+		    for (int k = 0; k < words[i].length; k++) {
 
-		    	wordsArray[i][k] = WordLibrary.combine(   // static call: look up the pair in the library
-		    		    words[i][k],                      // word from this matrix
-		    		    other.words[i][k]                 // matching word from the other matrix
+		    	wordsArray[i][k] = WordLibrary.combine(                 // look the pair up in the library
+		    		    words[i][k],
+		    		    other.words[i][k]
 		    		);
 
 		    }
 		}
 
-		return new StringMatrix(wordsArray);              // new object holding the results
+		return new StringMatrix(wordsArray);
 
 	}
 
@@ -70,13 +58,13 @@ public class StringMatrix {
 
 	    String result = "";
 
-	    for (int i = 0; i < words.length; i++) {          // each row
-	        for (int k = 0; k < words[i].length; k++) {   // each word
+	    for (int i = 0; i < words.length; i++) {
+	        for (int k = 0; k < words[i].length; k++) {
 
 	            result += words[i][k] + "    ";
 	        }
 
-	        result += "\n";                               // end of row
+	        result += "\n";
 	    }
 
 	    return result;

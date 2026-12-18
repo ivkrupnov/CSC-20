@@ -1,88 +1,72 @@
 /*
- * =====================================================================================
- *  addition.java  -  console calculator: two integers + an operation word
- * =====================================================================================
- *  WHAT THIS PROGRAM DOES
- *    Asks for two whole numbers and one word (add, subtract, multiply, divide), calls the
- *    matching static method, and prints the answer. additionGUI.java reuses the four
- *    methods below (addition.add, addition.substract, ...).
- *    NOTE: the class name is lowercase "addition", so the file must be addition.java.
- *    The method name "substract" is spelled that way in the code - keep it the same or
- *    additionGUI.java will not compile.
+ * addition - console calculator: type two whole numbers and a word (add, subtract, multiply, divide).
+ * additionGUI.java reuses these methods, so keep the spelling "substract" or it will not compile.
  *
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/2 - Assignments/Add Two Numbers - Java and Python/CSC-20 Addition of Two Numbers Java"
- *    javac -d out *.java
- *    java -cp out addition
- *  Example: 7 <Enter> 3 <Enter> multiply <Enter>   ->  The product is: 21
- *
- *  Edge cases: typing a non-number throws InputMismatchException; "divide" with 0 as the
- *  second number throws ArithmeticException (/ by zero). An unknown word prints nothing.
- *  Time: every operation is O(1).
- * =====================================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/2 - Assignments/Add Two Numbers - Java and Python/CSC-20 Addition of Two Numbers Java"
+ *   javac -d out *.java
+ *   java -cp out addition
  */
-import java.util.Scanner;                                          // Scanner reads what the user types
 
-public class addition {                                            // class name must match the file name
-    public static void main(String[] args) {                       // program starts here
+import java.util.Scanner;
+
+public class addition {
+    public static void main(String[] args) {
 
         // Scanner reads text and numbers entered by the user in the console.
-        Scanner scanner = new Scanner(System.in);                  // System.in = the keyboard
+        Scanner scanner = new Scanner(System.in);
 
         // Ask for the first number and store it in num1.
-        System.out.println("Please input the first digit: ");      // prompt
-        int num1 = scanner.nextInt();                              // read an int (e.g. 7)
+        System.out.println("Please input the first digit: ");
+        int num1 = scanner.nextInt();
 
         // Ask for the second number and store it in num2.
         System.out.println("Please input the second digit: ");
-        int num2 = scanner.nextInt();                              // read an int (e.g. 3)
+        int num2 = scanner.nextInt();
 
         // Ask the user to choose an operation using an lowercase word.
         System.out.println("Please input the operation you want to perform (add, subtract, multiply, divide): ");
-        String chosenOperation = scanner.next();                   // read one word (e.g. "multiply")
+        String chosenOperation = scanner.next();
 
         // Check which operation the user entered and call the matching method.
-        if (chosenOperation.equals("add")) {                       // .equals compares string CONTENT (never use == for strings)
-            int sum = add(num1, num2);                             // call add()
+        if (chosenOperation.equals("add")) {                   // .equals compares the text (never == for Strings)
+            int sum = add(num1, num2);
             System.out.println("The sum is: " + sum);
         } else if (chosenOperation.equals("subtract")) {
-            int difference = substract(num1, num2);                // call substract()
+            int difference = substract(num1, num2);
             System.out.println("The difference is: " + difference);
         } else if (chosenOperation.equals("multiply")) {
-            int product = multiply(num1, num2);                    // call multiply()
+            int product = multiply(num1, num2);
             System.out.println("The product is: " + product);
         } else if (chosenOperation.equals("divide")) {
-            int quotient = divide(num1, num2);                     // call divide() - integer division
+            int quotient = divide(num1, num2);                 // integer division: 7 / 2 = 3
             System.out.println("The quotient is: " + quotient);
-        }                                                          // any other word: nothing is printed
+        }                                                      // any other word: nothing is printed
 
         // Close the Scanner after all input has been read.
-        scanner.close();                                           // free the input resource
+        scanner.close();
     }
 
     // Add two integers and return their sum.
-    // Inputs: num1, num2.  Returns: num1 + num2.  O(1).
     public static int add(int num1, int num2) {
 
-        int sum = num1 + num2;                                     // compute the sum
+        int sum = num1 + num2;
 
-        return sum;                                                // send it back to the caller
+        return sum;
     }
 
     // Subtract num2 from num1 and return the difference.
-    // Returns: num1 - num2.  O(1).
     public static int substract(int num1, int num2) {
 
-        int sum = num1 - num2;                                     // (variable is named "sum" but holds the difference)
+        int sum = num1 - num2;                                 // named sum, but holds the difference
 
         return sum;
     }
 
     // Multiply two integers and return their product.
-    // Returns: num1 * num2.  O(1).
     public static int multiply(int num1, int num2) {
 
-        int sum = num1 * num2;                                     // holds the product
+        int sum = num1 * num2;
 
         return sum;
     }
@@ -91,7 +75,7 @@ public class addition {                                            // class name
     // Integer division drops the remainder: 7 / 2 = 3.  num2 == 0 throws ArithmeticException.  O(1).
     public static int divide(int num1, int num2) {
 
-        int sum = num1 / num2;                                     // holds the whole-number quotient
+        int sum = num1 / num2;
 
         return sum;
     }

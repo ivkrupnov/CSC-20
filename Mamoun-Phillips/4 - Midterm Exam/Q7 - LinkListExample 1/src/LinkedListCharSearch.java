@@ -1,58 +1,47 @@
 /*
- * =====================================================================================
- *  LinkedListCharSearch.java  -  search Java's built-in LinkedList<Character>
- * =====================================================================================
- *  WHAT THIS PROGRAM DOES
- *    Puts A, B, C, D, E into java.util.LinkedList, prints it, asks for a character,
- *    and walks through the list to see if it is there.
- *    Compare with LinkedListSearchNodes, which builds the same list with our OWN Node class.
+ * Midterm Q7 - search Java's built-in LinkedList<Character> for a character.
+ * Adds A..E, prints the list, reads a character and checks each element in order (linear search, O(n)).
+ * LinkedListSearchNodes (Class Examples) builds the same list with its own Node class.
  *
- *  DATA STRUCTURE: LinkedList<Character> - a doubly linked list from the Java library.
- *    add() to the end is O(1). Searching is O(n) because there is no index jump.
- *    <Character> is needed because generics hold objects, not primitive char
- *    (Java "autoboxes" 'A' into a Character object).
- *  TRACE: target 'D' -> A no, B no, C no, D yes -> found = true, break.
- *
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/4 - Midterm Exam/Q7 - LinkListExample 1"
- *    javac -d out src/*.java
- *    java -cp out LinkedListCharSearch
- * =====================================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/4 - Midterm Exam/Q7 - LinkListExample 1"
+ *   javac -d out src/*.java
+ *   java -cp out LinkedListCharSearch
  */
 
-import java.util.LinkedList;                                       // the library linked list
-import java.util.Scanner;                                          // keyboard input
+import java.util.LinkedList;                                   // Java's linked list
+import java.util.Scanner;
 
 public class LinkedListCharSearch {
 
     public static void main(String[] args) {
 
         // Create a linked list of characters
-        LinkedList<Character> list = new LinkedList<>();           // empty list
+        LinkedList<Character> list = new LinkedList<>();
 
         // Insert 5 characters into the linked list
-        list.add('A');                                             // [A]
-        list.add('B');                                             // [A, B]
-        list.add('C');                                             // [A, B, C]
-        list.add('D');                                             // [A, B, C, D]
-        list.add('E');                                             // [A, B, C, D, E]
+        list.add('A');
+        list.add('B');
+        list.add('C');
+        list.add('D');
+        list.add('E');
 
         // Display the linked list
-        System.out.println("Linked List: " + list);                // LinkedList.toString() prints "[A, B, C, D, E]"
+        System.out.println("Linked List: " + list);            // prints [A, B, C, D, E]
 
         // Ask the user for a character to search for
         Scanner input = new Scanner(System.in);
 
         System.out.print("Enter a character to search for: ");
-        char target = input.next().charAt(0);                      // first character of the typed word
+        char target = input.next().charAt(0);                  // first character typed
 
         // Search for the character
-        boolean found = false;                                     // assume not found until we see it
+        boolean found = false;
 
-        for (char item : list) {                                   // visit each element in order (auto-unboxed to char)
-            if (item == target) {                                  // compare characters
-                found = true;                                      // remember we found it
-                break;                                             // stop the loop early - no need to look further
+        for (char item : list) {                               // each element in order (Character -> char)
+            if (item == target) {
+                found = true;
+                break;                                         // found: stop early
             }
         }
 
@@ -67,6 +56,6 @@ public class LinkedListCharSearch {
             );
         }
 
-        input.close();                                             // release the Scanner
+        input.close();
     }
 }

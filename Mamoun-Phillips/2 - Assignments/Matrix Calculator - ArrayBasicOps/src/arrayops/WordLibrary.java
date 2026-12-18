@@ -1,43 +1,24 @@
 /*
- * ============================================================================
- *  WordLibrary.java  (package arrayops)  -  lookup table of word combinations
- * ============================================================================
- *  WHAT IT DOES
- *    Stores pairs like ("Water", "Fire") -> "Steam" in a Map. combine(a, b)
- *    returns the stored result, or just a + b when the pair is unknown.
- *    The order of the two words does not matter and case is ignored:
- *    combine("fire", "WATER") also gives "Steam".
- *    Used by StringMatrix.add() and MatrixGUI (no main() here).
+ * WordLibrary - a lookup table of word pairs, e.g. ("Water", "Fire") -> "Steam", stored in a Map.
+ * combine(a, b) ignores order and capital letters and falls back to a + b for unknown pairs.
+ * Used by StringMatrix and MatrixGUI; no main() here.
  *
- *  DATA STRUCTURE : LinkedHashMap<String, String>
- *    key   = "word1|word2" (both lowercase, sorted alphabetically)
- *    value = the result word
- *    A HashMap gives O(1) average lookup; LINKED keeps insertion order so
- *    getAllCombinations() lists them in the order they were added.
- *
- *  TRACE combine("Water", "Fire")
- *    key("Water","Fire") -> a="water", b="fire"; "water" > "fire" -> "fire|water"
- *    library.get("fire|water") -> "Steam"
- *
- *  NOTE: putting the same pair twice overwrites the old result (Map keys
- *        are unique).
- *
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/2 - Assignments/Matrix Calculator - ArrayBasicOps"
- *    javac -d out src/arrayops/*.java
- *    java -cp out arrayops.MatrixGUI
- * ============================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/2 - Assignments/Matrix Calculator - ArrayBasicOps"
+ *   javac -d out src/arrayops/*.java
+ *   java -cp out arrayops.MatrixGUI
  */
-package arrayops;                                         // file is in src/arrayops
 
-import java.util.LinkedHashMap;                           // hash map that remembers insertion order
-import java.util.Map;                                     // Map interface
+package arrayops;
+
+import java.util.LinkedHashMap;                                // a HashMap that keeps the insertion order
+import java.util.Map;
 
 public class WordLibrary {
 
-    private static final Map<String, String> library = new LinkedHashMap<>(); // ONE shared map for the whole program
+    private static final Map<String, String> library = new LinkedHashMap<>();  // one shared map for the whole program
 
-    static {                                              // STATIC INITIALIZER: runs once when the class is first used
+    static {                                                   // static block: runs once, when the class is first used
         // Vehicles
         addCombination("Bicycle", "Engine", "Motorcycle");
         addCombination("House", "Wheels", "Camper");
@@ -77,69 +58,69 @@ public class WordLibrary {
     }
 
     // Create a unique key for two words
-    // Same key for (a, b) and (b, a): lowercase both, put the smaller first.
+    // Same key for (a, b) and (b, a): lowercase both and put the smaller first.
     private static String key(String first, String second) {
 
-        String a = first.trim().toLowerCase();            // remove spaces, ignore case
+        String a = first.trim().toLowerCase();
         String b = second.trim().toLowerCase();
 
         // Allow combinations in either order
-        if (a.compareTo(b) <= 0) {                        // compareTo < 0 means a comes first alphabetically
+        if (a.compareTo(b) <= 0) {                             // is a alphabetically first?
             return a + "|" + b;
         }
 
-        return b + "|" + a;                               // swap so the smaller word is first
+        return b + "|" + a;                                    // put the smaller word first
     }
 
     // Add a new combination
-    // Throws IllegalArgumentException if any word is null or blank.
+    // Throws IllegalArgumentException for a null or blank word.
     public static void addCombination(
             String first, String second, String result) {
 
-        if (first == null || second == null || result == null ||  // missing value?
-            first.trim().isEmpty() ||                              // or only spaces?
+        if (first == null || second == null || result == null ||
+            first.trim().isEmpty() ||
             second.trim().isEmpty() ||
             result.trim().isEmpty()) {
 
-            throw new IllegalArgumentException(           // stop with an error message
+            throw new IllegalArgumentException(
                 "All three fields must contain text."
             );
         }
 
-        library.put(key(first, second), result.trim());   // store (or overwrite) the pair
+        library.put(key(first, second), result.trim());
     }
 
     // Find a matching combination
-    // Returns the stored result, or the two words joined if the pair is unknown.
+    // Returns the stored result, or the two words joined.
     public static String combine(String first, String second) {
 
-        String result = library.get(key(first, second));  // O(1) average lookup; null if missing
+        String result = library.get(key(first, second));       // O(1) average; null if missing
 
-        if (result != null) {                             // pair is in the library
+        if (result != null) {
             return result;
         }
 
-        return first + second;                            // fallback: simple concatenation
+        return first + second;                                 // unknown pair: just join them
     }
 
     // Return all combinations for display
     // One line per pair: "fire + water = Steam".
     public static String getAllCombinations() {
 
-        StringBuilder output = new StringBuilder();       // efficient way to build a long String
+        StringBuilder output = new StringBuilder();
 
-        for (Map.Entry<String, String> entry : library.entrySet()) { // each key/value pair, in insertion order
+        for (Map.Entry<String, String> entry : library.entrySet()) {
 
-            String[] words = entry.getKey().split("\\|");  // split "fire|water" at '|' (escaped: | is special in regex)
+            String[] words = entry.getKey().split("\\|");      // "fire|water" -> two words (| must be escaped in a regex)
 
-            output.append(words[0])                       // first word
+            output.append(words[0])
                   .append(" + ")
-                  .append(words[1])                       // second word
+                  .append(words[1])
                   .append(" = ")
-                  .append(entry.getValue())               // result
+                  .append(entry.getValue())
                   .append("\n");
         }
 
-        return output.toString();                         // convert the builder to a String
+        return output.toString();
     }
 }

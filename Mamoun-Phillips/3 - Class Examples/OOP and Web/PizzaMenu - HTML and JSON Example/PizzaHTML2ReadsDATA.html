@@ -1,39 +1,13 @@
 <!doctype html>
 <!--
-  ============================================================================
-   PizzaHTML2ReadsDATA.html  -  HTML page that READS pizza_menu.json and
-   builds the menu with JavaScript (data and presentation are SEPARATED)
-  ============================================================================
-   FILES IN THIS FOLDER
-     pizza_menu.json          the DATA (category, currency, items with sizes,
-                              toppings, prices, image URLs)
-     pizza_menu.xml           the same data in XML format (for comparison)
-     pizza_menu.html          a STATIC page: the same menu typed directly into
-                              HTML (no JavaScript, no JSON loading)
-     PizzaHTML2ReadsDATA.html THIS page: loads the JSON with fetch() and
-                              generates the HTML at run time
+  PizzaHTML2ReadsDATA.html - loads pizza_menu.json with fetch() and builds the menu with JavaScript,
+  so the data (JSON) is separate from the page. Browsers block fetch() on file:// pages,
+  so serve the folder with a small local server first:
 
-   TERMINAL (from the CSC-20 folder):
-     cd "Mamoun-Phillips/3 - Class Examples/OOP and Web/PizzaMenu - HTML and JSON Example"
-     python3 -m http.server 8000
-   then open http://localhost:8000/PizzaHTML2ReadsDATA.html
-
-   HOW IT WORKS (script at the bottom of the page)
-     1. On page load, loadJson("./pizza_menu.json") runs.
-     2. fetch() downloads the file; res.json() parses it into a JS object.
-     3. renderMenu(data) fills the title, currency, item count and nav links,
-        then creates one <section class="card"> per pizza with two tables
-        (sizes, toppings).
-     4. Any error (missing file, file:// block, bad JSON) is caught and shown
-        in a red box.
-     The "Load JSON" button re-runs loadJson() with the path typed in the box.
-
-   DATA STRUCTURE (JSON)
-     { "menu": { "category", "currency", "items": [ { "id", "name",
-       "description", "basePrice", "imageUrl", "availableSizes": [ {size,
-       price} ], "toppings": [ {name, price} ] } ] } }
-     -> an object containing an ARRAY of objects, each with two ARRAYS.
-  ============================================================================
+  Run (from the CSC-20 folder):
+    cd "Mamoun-Phillips/3 - Class Examples/OOP and Web/PizzaMenu - HTML and JSON Example"
+    python3 -m http.server 8000
+  Then open http://localhost:8000/PizzaHTML2ReadsDATA.html
 -->
 <html lang="en">
 <head>
@@ -245,7 +219,7 @@
   // Make text safe to put inside HTML: replaces the 5 special characters with
   // HTML entities so data like "<b>" is SHOWN, not run as markup (prevents XSS).
   function escapeHtml(str) {
-    return String(str)                  // make sure we have a string
+    return String(str)
       .replaceAll("&", "&amp;")         // & first, or we would double-escape the others
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;")
@@ -255,27 +229,27 @@
 
   // Build the whole menu from the parsed JSON object.
   function renderMenu(data) {
-    const menu = data.menu;                             // the top-level "menu" object
+    const menu = data.menu;
     const currency = menu.currency || "USD";            // || gives a default if currency is missing
 
-    document.getElementById("title").textContent = menu.category + " Menu";    // "Pizza Menu"
-    document.getElementById("currency").textContent = currency;                // badge: currency
-    document.getElementById("count").textContent = (menu.items || []).length;  // badge: number of pizzas
+    document.getElementById("title").textContent = menu.category + " Menu";
+    document.getElementById("currency").textContent = currency;
+    document.getElementById("count").textContent = (menu.items || []).length;
 
     // Nav chips
     const nav = document.getElementById("nav");
-    nav.innerHTML = "";                                 // remove links from a previous load
+    nav.innerHTML = "";
     for (const item of (menu.items || [])) {            // for...of loops over the array values
-      const a = document.createElement("a");            // new <a> element
-      a.href = "#" + item.id;                           // jumps to the card with that id
+      const a = document.createElement("a");
+      a.href = "#" + item.id;
       a.textContent = item.name;                        // link text (textContent is safe, no HTML parsing)
-      nav.appendChild(a);                               // add it to the page
+      nav.appendChild(a);
     }
 
-    const content = document.getElementById("content"); // the <main> element
-    content.innerHTML = "";                             // clear old cards
+    const content = document.getElementById("content");
+    content.innerHTML = "";
 
-    for (const item of (menu.items || [])) {            // one card per pizza
+    for (const item of (menu.items || [])) {
       // map() turns each size object into a table row string; join("") glues them together.
       // If the list is empty, join gives "" (falsy) and the || fallback row is used instead.
       const sizesRows = (item.availableSizes || []).map(s =>
@@ -287,9 +261,9 @@
         `<tr><td>${escapeHtml(t.name)}</td><td class="num">${money(t.price, currency)}</td></tr>`
       ).join("") || `<tr><td colspan="2" class="muted">No toppings listed</td></tr>`;
 
-      const section = document.createElement("section"); // the card element
-      section.className = "card";                       // styled by the .card CSS rule
-      section.id = item.id;                             // target for the nav links (#pizza_margherita)
+      const section = document.createElement("section");
+      section.className = "card";
+      section.id = item.id;
 
       // Template literal (backticks): ${...} inserts values. Text data is escaped first.
       section.innerHTML = `
@@ -329,19 +303,19 @@
         </div>
       `;
 
-      content.appendChild(section);                     // put the finished card on the page
+      content.appendChild(section);
     }
   }
 
   // Download and parse the JSON file, then render it. 'async' lets us use 'await'.
   async function loadJson(path) {
     const content = document.getElementById("content");
-    content.innerHTML = "";                             // clear the page while loading
+    content.innerHTML = "";
     try {
       const res = await fetch(path, { cache: "no-store" });  // HTTP GET; no-store = always get a fresh copy
-      if (!res.ok) throw new Error("HTTP " + res.status + " while fetching: " + path); // e.g. 404 Not Found
-      const data = await res.json();                    // parse the JSON text into a JS object
-      renderMenu(data);                                 // build the page
+      if (!res.ok) throw new Error("HTTP " + res.status + " while fetching: " + path);
+      const data = await res.json();
+      renderMenu(data);
     } catch (err) {                                     // network error, file:// block, 404, or invalid JSON
       content.innerHTML = `
         <div class="error">
@@ -352,7 +326,7 @@
             and open using a local server (not <code>file://</code>).
           </span>
         </div>`;
-      document.getElementById("currency").textContent = "—"; // reset the badge and header
+      document.getElementById("currency").textContent = "—";
       document.getElementById("count").textContent = "—";
       document.getElementById("nav").innerHTML = "";
       document.getElementById("title").textContent = "Pizza Menu";

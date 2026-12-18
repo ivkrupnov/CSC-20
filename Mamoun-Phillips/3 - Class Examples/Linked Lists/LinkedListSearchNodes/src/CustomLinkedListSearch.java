@@ -1,140 +1,112 @@
 /*
- * =====================================================================================
- *  CustomLinkedListSearch.java  -  a hand-built singly linked list + linear search
- * =====================================================================================
- *  WHAT THIS PROGRAM DOES
- *    Builds the list  A -> B -> C -> D -> E -> null  out of our own Node objects,
- *    prints it, asks the user for a character, and walks the list to see if it is there.
+ * CustomLinkedListSearch - a hand-built singly linked list A -> B -> C -> D -> E -> null.
+ * Each Node holds a char and a link (next) to the following node. The program prints the list,
+ * reads a character, and walks the links to find it (linear search, O(n)).
  *
- *  DATA STRUCTURE: SINGLY LINKED LIST
- *    Each Node stores one value (data) and a reference (next) to the following node.
- *    The list object only remembers the FIRST node (head). The last node's next is null.
- *        head
- *         |
- *        [A|*]-->[B|*]-->[C|*]-->[D|*]-->[E|null]
- *    Why a linked list? It grows one node at a time with no fixed size, and it shows how
- *    objects can point to other objects. Downside: no index, so finding something means
- *    walking from the head (linear search).
- *
- *  TIME COMPLEXITY (n = number of nodes)
- *    insert at end ... O(n)  (must walk to the last node; no tail pointer is kept)
- *    find ............ O(n) worst case (target is last or missing), O(1) best (target is head)
- *    display ......... O(n)
- *
- *  TRACE: find('C')
- *    current=A ('A'!='C') -> current=B ('B'!='C') -> current=C ('C'=='C') -> return true
- *  TRACE: find('Z')  -> A, B, C, D, E all fail -> current becomes null -> loop ends -> false
- *  EMPTY LIST: head == null, so the while loop never runs and find returns false.
- *
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/3 - Class Examples/Linked Lists/LinkedListSearchNodes"
- *    javac -d out src/*.java
- *    java -cp out CustomLinkedListSearch
- * =====================================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/3 - Class Examples/Linked Lists/LinkedListSearchNodes"
+ *   javac -d out src/*.java
+ *   java -cp out CustomLinkedListSearch
  */
 
-import java.util.Scanner;                                          // to read the user's character from the keyboard
+import java.util.Scanner;
 
-public class CustomLinkedListSearch {                              // outer class that holds Node, MyLinkedList and main
+public class CustomLinkedListSearch {
 
     // Node represents one element in the linked list
-    static class Node {                                            // static nested class: does not need an outer object
-        char data;                                                 // the value stored in this node (one character)
-        Node next;                                                 // reference to the next node (null if this is the last)
+    static class Node {                                        // static nested class: no outer object needed
+        char data;
+        Node next;                                             // next node, or null at the end
 
         // Constructor
-        Node(char data) {                                          // called by "new Node('A')"
-            this.data = data;                                      // store the character in this node's field
-            this.next = null;                                      // a brand-new node is not linked to anything yet
+        Node(char data) {
+            this.data = data;
+            this.next = null;
         }
     }
 
     // Custom linked list
     static class MyLinkedList {
-        private Node head;                                         // first node of the list; null means the list is empty
+        private Node head;                                     // first node; null = empty list
 
         // Insert a new character at the end of the list
-        // Input: the character.  Result: list is one node longer.  Time: O(n).
         public void insert(char value) {
-            Node newNode = new Node(value);                        // create the node that will be added
+            Node newNode = new Node(value);
 
             // If the list is empty, new node becomes the head
-            if (head == null) {                                    // no nodes yet?
-                head = newNode;                                    // the new node is now the first (and only) node
-                return;                                            // done - nothing to link
+            if (head == null) {                                // empty list: the new node becomes the head
+                head = newNode;
+                return;
             }
 
             // Traverse to the last node
-            Node current = head;                                   // start at the first node
+            Node current = head;
 
-            while (current.next != null) {                         // while there is a node after this one ...
-                current = current.next;                            // ... step forward to it
+            while (current.next != null) {                     // walk to the last node
+                current = current.next;
             }
-                                                                   // now current is the LAST node (its next is null)
             // Link the last node to the new node
-            current.next = newNode;                                // attach the new node at the end
+            current.next = newNode;                            // attach the new node at the end
         }
 
         // Find a character in the linked list
-        // Input: target char.  Returns: true if found, false if not.  Time: O(n) worst case.
         public boolean find(char target) {
-            Node current = head;                                   // start at the first node
+            Node current = head;
 
-            while (current != null) {                              // stop when we fall off the end (null)
-                if (current.data == target) {                      // does this node hold the target?
-                    return true;                                   // yes -> found, stop searching
+            while (current != null) {                          // until we fall off the end
+                if (current.data == target) {
+                    return true;
                 }
 
-                current = current.next;                            // no -> move to the next node
+                current = current.next;                        // follow the link to the next node
             }
 
-            return false;                                          // checked every node, target not there
+            return false;
         }
 
         // Display all characters in the linked list
-        // Prints e.g. "Linked List: A -> B -> C -> D -> E -> null".  Time: O(n).
         public void display() {
-            Node current = head;                                   // start at the first node
+            Node current = head;
 
-            System.out.print("Linked List: ");                     // label (print = no newline)
+            System.out.print("Linked List: ");
 
-            while (current != null) {                              // visit every node
-                System.out.print(current.data + " -> ");           // print its value and an arrow
-                current = current.next;                            // move forward
+            while (current != null) {
+                System.out.print(current.data + " -> ");
+                current = current.next;
             }
 
-            System.out.println("null");                            // the list ends with null
+            System.out.println("null");
         }
     }
 
     public static void main(String[] args) {
 
-        Scanner input = new Scanner(System.in);                    // reads from the keyboard
+        Scanner input = new Scanner(System.in);
 
         // Create our custom linked list
-        MyLinkedList list = new MyLinkedList();                    // empty list: head == null
+        MyLinkedList list = new MyLinkedList();
 
         // Insert five characters
-        list.insert('A');                                          // A
-        list.insert('B');                                          // A -> B
-        list.insert('C');                                          // A -> B -> C
-        list.insert('D');                                          // A -> B -> C -> D
-        list.insert('E');                                          // A -> B -> C -> D -> E
+        list.insert('A');
+        list.insert('B');
+        list.insert('C');
+        list.insert('D');
+        list.insert('E');
 
         // Display the list
-        list.display();                                            // prints the chain
+        list.display();
 
         // Ask the user what character to find
         System.out.print("Enter a character to search for: ");
-        char target = input.next().charAt(0);                      // read a word, keep only its first character
+        char target = input.next().charAt(0);                  // keep only the first character typed
 
         // Search and display the result
-        if (list.find(target)) {                                   // linear search through the nodes
+        if (list.find(target)) {
             System.out.println(target + " was found!");
         } else {
             System.out.println(target + " was not found.");
         }
 
-        input.close();                                             // release the Scanner
+        input.close();
     }
 }

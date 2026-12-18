@@ -1,87 +1,67 @@
 /*
- * ============================================================================
- *  SearchTwoDimArray.java  -  Linear search in a 2-D int array (a matrix)
- * ============================================================================
- *  WHAT IT DOES
- *    Prints a 3x3 matrix, asks for a number, then checks every cell row by
- *    row (row-major order) and prints "found at row R, column C" or
- *    "was not found".
+ * SearchTwoDimArray - linear search in a 3x3 int matrix, row by row.
+ * Prints the matrix, reads a number, and prints "found at row R, column C" or "not found". O(rows x cols).
  *
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/3 - Class Examples/Arrays and Searching/Array Search Examples"
- *    javac -d out src/*.java
- *    java -cp out SearchTwoDimArray
- *
- *  DATA STRUCTURE : 2-D array = an array of rows; numbers[row][col].
- *                   numbers.length = number of rows (3),
- *                   numbers[row].length = number of columns in that row (3).
- *  TIME           : O(rows * cols) = O(n) where n = total cells (9 here).
- *  SPACE          : O(1) extra.
- *
- *  TRACE (input 50)
- *    row 0: 10, 20, 30 no match
- *    row 1: 40 no, 50 YES -> foundRow=1, foundCol=1, inner break
- *    outer loop sees foundRow != -1 -> outer break
- *    Output: "50 found at row 1, column 1"
- *  WHY TWO BREAKS? 'break' only leaves the innermost loop, so the outer loop
- *    needs its own check to stop too.
- * ============================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/3 - Class Examples/Arrays and Searching/Array Search Examples"
+ *   javac -d out src/*.java
+ *   java -cp out SearchTwoDimArray
  */
 
-import java.util.Scanner;                                 // for reading keyboard input
-public class SearchTwoDimArray {                          // class name = file name
-    public static void main(String[] args) {              // entry point
-        Scanner input = new Scanner(System.in);           // Scanner object reading System.in
+import java.util.Scanner;
+public class SearchTwoDimArray {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
 
         // Create a two-dimensional integer array
-        int[][] numbers = {                               // 3 rows x 3 columns
-                {10, 20, 30},                             // row 0
-                {40, 50, 60},                             // row 1
-                {70, 80, 90}                              // row 2
+        int[][] numbers = {
+                {10, 20, 30},
+                {40, 50, 60},
+                {70, 80, 90}
         };
 
         // Display the array
-        System.out.println("Array:");                    // heading line
+        System.out.println("Array:");
 
-        for (int row = 0; row < numbers.length; row++) {           // outer loop: each row
-            for (int col = 0; col < numbers[row].length; col++) {  // inner loop: each column in that row
-                System.out.print(numbers[row][col] + "\t");        // value + TAB keeps columns lined up
+        for (int row = 0; row < numbers.length; row++) {
+            for (int col = 0; col < numbers[row].length; col++) {
+                System.out.print(numbers[row][col] + "\t");    // tab keeps the columns lined up
             }
-            System.out.println();                                  // end of row -> new line
+            System.out.println();
         }
 
         // Get the number to search for
-        System.out.print("Enter a number to search: ");  // prompt
-        int target = input.nextInt();                     // read an int from the keyboard
+        System.out.print("Enter a number to search: ");
+        int target = input.nextInt();
 
         // Search the array
-        int foundRow = -1;                                // -1 = "not found yet"
-        int foundCol = -1;                                // -1 = "not found yet"
+        int foundRow = -1;                                     // -1 = not found yet
+        int foundCol = -1;
 
-        for (int row = 0; row < numbers.length; row++) {           // go through rows top to bottom
-            for (int col = 0; col < numbers[row].length; col++) {  // go through columns left to right
-                if (numbers[row][col] == target) {                 // match?
-                    foundRow = row;                                // save the row
-                    foundCol = col;                                // save the column
-                    break;                                         // leave the INNER loop only
+        for (int row = 0; row < numbers.length; row++) {
+            for (int col = 0; col < numbers[row].length; col++) {
+                if (numbers[row][col] == target) {
+                    foundRow = row;
+                    foundCol = col;
+                    break;                                     // break leaves only the inner loop
                 }
             }
 
-            if (foundRow != -1) {                         // was it found in that row?
-                break;                                    // then leave the OUTER loop too
+            if (foundRow != -1) {
+                break;                                         // ...so leave the outer loop too
             }
         }
 
         // Display the result
-        if (foundRow != -1) {                             // found
+        if (foundRow != -1) {
             System.out.println(
                     target + " found at row " + foundRow
-                            + ", column " + foundCol      // e.g. "50 found at row 1, column 1"
+                            + ", column " + foundCol
             );
-        } else {                                          // not found anywhere
+        } else {
             System.out.println(target + " was not found.");
         }
 
-        input.close();                                    // close the Scanner
+        input.close();
     }
 }

@@ -1,35 +1,33 @@
 /*
- *  CourseSection1.java  -  one class section: a course ID/name, ONE teacher, MANY students.
+ * CourseSection1 - one class section: a course ID and name, ONE teacher and MANY students.
+ * Composition (has-a): it keeps a reference to a Teacher1 and an ArrayList of Student1 objects. No main() here: run Main13.
  *
- *  OOP: COMPOSITION ("has-a") - the section stores a reference to a Teacher1 object and
- *  an ArrayList of Student1 objects. Fields are private (encapsulation).
- *  DATA STRUCTURE: ArrayList<Student1> - resizable array; add() O(1) amortized,
- *  looping over all n students O(n). Good fit because the class size can change.
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/3 - Class Examples/OOP and Web/Java_OOP_Student_Teacher_CourseSection"
- *    javac -d out *.java
- *    java -cp out Main13
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/3 - Class Examples/OOP and Web/Java_OOP_Student_Teacher_CourseSection"
+ *   javac -d out *.java
+ *   java -cp out Main13
  */
-import java.util.ArrayList;                                        // ArrayList lives in the java.util package
+
+import java.util.ArrayList;
 
 public class CourseSection1 {
 
-    private String courseID;                                       // FIELD: e.g. "CSC130"
-    private String courseName;                                     // FIELD: e.g. "Data Structures"
-    private Teacher1 teacher;                                       // FIELD: the Teacher1 object for this section
-    private ArrayList<Student1> students;                           // FIELD: all Student1 objects enrolled
+    private String courseID;
+    private String courseName;
+    private Teacher1 teacher;                                  // has-a: the section's teacher
+    private ArrayList<Student1> students;                      // has-many: the enrolled students
 
     /** Constructor: stores the course info and teacher, and starts an empty student list. */
     public CourseSection1(String courseID, String courseName, Teacher1 teacher) {
-        this.courseID = courseID;                                  // field = parameter
-        this.courseName = courseName;                              // field = parameter
-        this.teacher = teacher;                                    // keep a reference to the same Teacher1 object
-        students = new ArrayList<>();                              // new empty list (size 0)
+        this.courseID = courseID;
+        this.courseName = courseName;
+        this.teacher = teacher;
+        students = new ArrayList<>();                          // start with an empty list
     }
 
     /** Adds one student to the end of the list. Changes object state. Time: O(1) amortized. */
     public void addStudent(Student1 student) {
-        students.add(student);                                     // append to the ArrayList
+        students.add(student);
     }
 
     /** Prints the course header, the teacher, every student, and the total. Time: O(n). */
@@ -39,13 +37,13 @@ public class CourseSection1 {
         System.out.println("Course Name: " + courseName);
         System.out.println("================================");
 
-        teacher.displayTeacher();                                  // delegate: the Teacher1 prints itself
+        teacher.displayTeacher();                              // the Teacher1 object prints itself
 
         System.out.println("\nStudents in this section:");
-        for (Student1 s : students) {                               // visit each Student1 in insertion order
-            s.displayStudent();                                    // delegate: each Student1 prints itself
+        for (Student1 s : students) {                          // each student, in the order added
+            s.displayStudent();
         }
 
-        System.out.println("\nTotal Students: " + students.size()); // number of elements in the list
+        System.out.println("\nTotal Students: " + students.size());
     }
 }

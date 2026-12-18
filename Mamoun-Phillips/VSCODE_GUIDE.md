@@ -22,7 +22,7 @@ The Explorer shows five folders: **1 - Labs**, **2 - Assignments**, **3 - Class 
 ## Run a program
 
 - **Run button:** open the file and click **Run** above `main`. Keyboard input goes in the **TERMINAL** panel; Swing programs open a window (on macOS it may open behind VS Code).
-- **Terminal:** every source file starts with a `TERMINAL` block, and every project README has a **Run** section. Both give the commands from the CSC-20 folder, for example:
+- **Terminal:** the comment at the top of every source file ends with a **Run** block, and every project README has a **Run** section. Both give the commands from the CSC-20 folder, for example:
 
   ```sh
   cd "Mamoun-Phillips/4 - Midterm Exam/Q4 - Tower of Hanoi - TOH"

@@ -1,33 +1,25 @@
 /*
- * =====================================================================================
- *  BinarySearch.java  -  iterative binary search on a sorted int array
- * =====================================================================================
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/2 - Assignments/Binary Search and Quick Sort"
- *    javac -d out src/Main/*.java
- *    java -cp out Main.BinarySearch
- *  OUTPUT:  0  3  -1
+ * BinarySearch - binary search on a sorted int array (loop version).
+ * Each step checks the middle and throws away the half that can't hold the value: O(log n).
+ * Returns the index of the value, or -1 if it is not there.
  *
- *  WHY SORTED? Binary search decides "go left or go right" by comparing with the middle.
- *  That only works if everything left of the middle is smaller and everything right is larger.
- *  Time: O(log n) - each loop halves the range (10 items -> at most 4 checks).
- *
- *  TRACE search 3 in {0..9}:  min=0 max=9 mid=4 (4>3) max=3 | mid=1 (1<3) min=2
- *                             | mid=2 (2<3) min=3 | mid=3 (3==3) -> return 3
- *  TRACE search 10: mid=4 -> min=5, mid=7 -> min=8, mid=8 -> min=9, mid=9 -> min=10 > max -> -1
- * =====================================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/2 - Assignments/Binary Search and Quick Sort"
+ *   javac -d out src/Main/*.java
+ *   java -cp out Main.BinarySearch
  */
-package Main;                                                      // package = folder src/Main
+
+package Main;
 
 //Binary Search only works on sorted arrays
 
 public class BinarySearch {
 	public static void main(String[] args) {
 
-		int[] a = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};                  // already sorted
-		System.out.println(binarySearch(a, 0));                    // 0 (first element)
-		System.out.println(binarySearch(a, 3));                    // 3
-		System.out.println(binarySearch(a, 10));                   // -1 (not in the array)
+		int[] a = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+		System.out.println(binarySearch(a, 0));                      // 0
+		System.out.println(binarySearch(a, 3));                      // 3
+		System.out.println(binarySearch(a, 10));                     // -1: not in the array
 
 	}
 
@@ -35,26 +27,26 @@ public class BinarySearch {
 	public static int binarySearch(int[] a, int value){
 
 
-		if(a == null || a.length == 0) {                           // edge case: empty or missing array
+		if(a == null || a.length == 0) {                             // empty or missing array
 			return -1;
 		}
 
 
-		int min = 0;                                               // low end of the search range
-		int max = a.length -1;                                     // high end of the search range
+		int min = 0;                                                 // low end of the range
+		int max = a.length -1;                                       // high end of the range
 
-		while(min <= max) {                                        // range still has at least one element
-			int midpoint = min + (max - min) / 2;                  // middle index (avoids overflow of min+max)
+		while(min <= max) {
+			int midpoint = min + (max - min) / 2;                       // middle index (avoids int overflow)
 
-			if (a[midpoint] == value) {                            // found it
+			if (a[midpoint] == value) {
 				return midpoint;
 			}
 
-			else if (a[midpoint] > value) {                        // middle too big -> search the left half
+			else if (a[midpoint] > value) {                             // too big: search the left half
 				max = midpoint - 1;
 			}
 
-			else {                                                 // middle too small -> search the right half
+			else {                                                      // too small: search the right half
 				min = midpoint + 1;
 			}
 		}

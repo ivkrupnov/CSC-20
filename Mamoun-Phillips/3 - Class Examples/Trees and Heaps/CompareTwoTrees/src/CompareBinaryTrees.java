@@ -1,48 +1,21 @@
 /*
- * ============================================================================
- *  CompareBinaryTrees.java  -  Are two binary trees identical? (recursion)
- * ============================================================================
- *  WHAT IT DOES
- *    Builds two trees by hand with the same shape and values, then calls
- *    compareTrees() which checks, node by node, that both the STRUCTURE and
- *    the VALUES match. Prints:
- *        Are the two trees identical?
- *        true
+ * CompareBinaryTrees - checks with recursion whether two binary trees are identical
+ * (same shape and same values). Builds two equal trees by hand and prints true.
+ * O(n): each pair of nodes is compared once.
  *
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/3 - Class Examples/Trees and Heaps/CompareTwoTrees"
- *    javac -d out src/*.java
- *    java -cp out CompareBinaryTrees
- *
- *  BOTH TREES
- *            10
- *          /    \
- *         5      20
- *        / \    /  \
- *       3   7  15   25
- *
- *  ALGORITHM (pre-order style: check node, then left, then right)
- *    both null          -> true   (empty matches empty)
- *    exactly one null   -> false  (different shape)
- *    values differ      -> false
- *    otherwise          -> compare left subtrees AND right subtrees
- *
- *  BIG-O : O(n) time - each pair of nodes is compared once (stops early on
- *          the first difference). O(h) stack space, h = tree height.
- *
- *  TRY IT (live modification): change tree2.right.right = new Node(26);
- *    -> compare 10=10, 5=5, 3=3, 7=7, 20=20, 15=15, 25 vs 26 -> false.
- *    Or delete the tree2.left.left line -> one side null -> false.
- * ============================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/3 - Class Examples/Trees and Heaps/CompareTwoTrees"
+ *   javac -d out src/*.java
+ *   java -cp out CompareBinaryTrees
  */
 
-public class CompareBinaryTrees {                         // class name = file name
+public class CompareBinaryTrees {
 
     // ==========================================
     // STEP 1: Define the Binary Tree Node
     // ==========================================
 
-    static class Node {                                   // static nested class: no outer object needed
+    static class Node {                                        // static nested class: no outer object needed
 
         int data;       // Value stored in the node
 
@@ -51,11 +24,11 @@ public class CompareBinaryTrees {                         // class name = file n
         Node right;     // Reference to right child
 
         // Constructor
-        Node(int data) {                                  // runs on "new Node(value)"
+        Node(int data) {
 
-            this.data = data;                             // field = parameter
+            this.data = data;
 
-            left = null;                                  // no children yet
+            left = null;
 
             right = null;
         }
@@ -65,7 +38,6 @@ public class CompareBinaryTrees {                         // class name = file n
     // STEP 2: Recursive Tree Comparison
     // ==========================================
 
-    // Input: the roots of two (sub)trees. Returns true if they are identical.
     static boolean compareTrees(Node tree1, Node tree2) {
 
         // STEP 2.1:
@@ -85,7 +57,7 @@ public class CompareBinaryTrees {                         // class name = file n
         // The trees have different structures.
         // Therefore, they do not match.
 
-        if (tree1 == null || tree2 == null) {             // (both-null was already handled above)
+        if (tree1 == null || tree2 == null) {                  // (both null was handled above)
 
             return false;
         }
@@ -105,7 +77,7 @@ public class CompareBinaryTrees {                         // class name = file n
         // the left child of Tree 2.
 
         boolean leftMatch =
-                compareTrees(tree1.left, tree2.left);     // recursive call on the left children
+                compareTrees(tree1.left, tree2.left);
 
         // STEP 2.5:
         // If the left subtrees do not match,
@@ -113,7 +85,7 @@ public class CompareBinaryTrees {                         // class name = file n
 
         if (!leftMatch) {
 
-            return false;                                 // short-circuit: stop early
+            return false;                                      // left differs: stop early
         }
 
         // STEP 2.6:
@@ -122,45 +94,45 @@ public class CompareBinaryTrees {                         // class name = file n
         // the right child of Tree 2.
 
         boolean rightMatch =
-                compareTrees(tree1.right, tree2.right);   // recursive call on the right children
+                compareTrees(tree1.right, tree2.right);
 
         // STEP 2.7:
         // Both left and right subtrees must match.
         // Return the final comparison result.
 
-        return rightMatch;                                // left already matched, so the answer = right result
+        return rightMatch;                                     // left already matched, so the answer is the right result
     }
 
     // ==========================================
     // STEP 3: Main Method
     // ==========================================
 
-    public static void main(String[] args) {              // entry point
+    public static void main(String[] args) {
 
         // --------------------------------------
         // Create Tree 1
         // --------------------------------------
 
-        Node tree1 = new Node(10);                        // root
+        Node tree1 = new Node(10);
 
-        tree1.left = new Node(5);                         // root's left child
+        tree1.left = new Node(5);
 
-        tree1.right = new Node(20);                       // root's right child
+        tree1.right = new Node(20);
 
-        tree1.left.left = new Node(3);                    // 5's left child
+        tree1.left.left = new Node(3);
 
-        tree1.left.right = new Node(7);                   // 5's right child
+        tree1.left.right = new Node(7);
 
-        tree1.right.left = new Node(15);                  // 20's left child
+        tree1.right.left = new Node(15);
 
-        tree1.right.right = new Node(25);                 // 20's right child
+        tree1.right.right = new Node(25);
 
 
         // --------------------------------------
         // Create Tree 2
         // --------------------------------------
 
-        Node tree2 = new Node(10);                        // separate objects, same values and shape
+        Node tree2 = new Node(10);                             // separate objects, same values and shape
 
         tree2.left = new Node(5);
 
@@ -179,13 +151,13 @@ public class CompareBinaryTrees {                         // class name = file n
         // Compare Both Trees
         // --------------------------------------
 
-        boolean result = compareTrees(tree1, tree2);      // start the recursion at both roots
+        boolean result = compareTrees(tree1, tree2);           // start at both roots
 
         // Display result
 
         System.out.println("Are the two trees identical?");
 
-        System.out.println(result);                       // true
+        System.out.println(result);
     }
 }
 

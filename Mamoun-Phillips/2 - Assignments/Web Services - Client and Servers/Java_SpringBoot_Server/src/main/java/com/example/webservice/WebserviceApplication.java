@@ -1,44 +1,29 @@
 /*
- * =====================================================================================
- *  WebserviceApplication.java  -  the same /add web service written in Java Spring Boot
- * =====================================================================================
- *  WHAT THIS PROGRAM DOES
- *    Starts a web server (embedded Tomcat, port 8080 by default) with:
- *      GET  /                                      -> "Running" message
- *      GET  /add?firstNumber=10&secondNumber=20&comment=Hello   -> JSON result
- *      POST /add   body {"firstNumber":10,"secondNumber":20,"comment":"Hello"} -> JSON result
- *    Spring automatically turns the returned Result record into JSON.
+ * WebserviceApplication - the same /add web service in Java Spring Boot, on port 3000
+ * (set in application.properties). GET /add uses the query string; POST /add takes a JSON body.
+ * Spring turns the Result record into the JSON reply.
  *
- *  TERMINAL (from the CSC-20 folder; needs Maven: brew install maven):
- *    cd "Mamoun-Phillips/2 - Assignments/Web Services - Client and Servers/Java_SpringBoot_Server"
- *    mvn spring-boot:run
- *  TEST (in a second terminal):
- *    curl "http://127.0.0.1:3000/add?firstNumber=10&secondNumber=20&comment=Hello"
- *
- *  OOP / ANNOTATION CONCEPTS
- *    @SpringBootApplication  - marks the starting class; turns on auto-configuration.
- *    @RestController         - every method's return value is sent back as the HTTP body (JSON).
- *    @GetMapping/@PostMapping- connect a URL + HTTP method to a Java method.
- *    @RequestParam           - read a value from the query string (?firstNumber=10).
- *    @RequestBody            - turn the JSON body into a Java object (InputData).
- *    record                  - a short immutable data class: fields + constructor + getters.
- * =====================================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/2 - Assignments/Web Services - Client and Servers/Java_SpringBoot_Server"
+ *   mvn spring-boot:run
+ * (Needs Maven once: brew install maven)
  */
-package com.example.webservice;                                    // package = folder path src/main/java/com/example/webservice
 
-import org.springframework.boot.SpringApplication;                 // starts the Spring application
-import org.springframework.boot.autoconfigure.SpringBootApplication; // the @SpringBootApplication annotation
-import org.springframework.web.bind.annotation.*;                  // @RestController, @GetMapping, @PostMapping, ...
+package com.example.webservice;
 
-@SpringBootApplication                                             // this class is the app's starting point
-@RestController                                                    // this class also handles web requests
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.web.bind.annotation.*;
+
+@SpringBootApplication                                         // the app's starting point
+@RestController                                                // also answers web requests
 public class WebserviceApplication {
     public static void main(String[] args) {
-        SpringApplication.run(WebserviceApplication.class, args);  // boot Spring + start the web server
+        SpringApplication.run(WebserviceApplication.class, args);  // start Spring and the web server
     }
 
     // Browser health check: GET /
-    @GetMapping("/")                                               // GET http://127.0.0.1:8080/
+    @GetMapping("/")
     public String home() {
         return "Java Spring Boot Web Service is Running! Use /add to perform addition.";
     }
@@ -46,20 +31,20 @@ public class WebserviceApplication {
     // GET /add?firstNumber=10&secondNumber=20&comment=Hello
     @GetMapping("/add")
     public Result addGet(
-            @RequestParam double firstNumber,                      // required query parameter (400 if missing)
-            @RequestParam double secondNumber,                     // required query parameter
-            @RequestParam(defaultValue = "") String comment) {     // optional; "" if not given
-        return new Result(firstNumber, secondNumber,               // create a Result object ...
-                firstNumber + secondNumber, comment);              // ... Spring sends it back as JSON
+            @RequestParam double firstNumber,                  // required (400 if missing)
+            @RequestParam double secondNumber,
+            @RequestParam(defaultValue = "") String comment) {  // optional, "" if not given
+        return new Result(firstNumber, secondNumber,           // Spring sends this back as JSON
+                firstNumber + secondNumber, comment);
     }
 
     // POST /add: request body is JSON
     @PostMapping("/add")
-    public Result addPost(@RequestBody InputData data) {           // Spring converts the JSON body into an InputData object
-        return new Result(data.firstNumber(), data.secondNumber(), // record getters have the field names: firstNumber()
+    public Result addPost(@RequestBody InputData data) {       // the JSON body becomes an InputData object
+        return new Result(data.firstNumber(), data.secondNumber(),
                 data.firstNumber() + data.secondNumber(), data.comment());
     }
 
-    public record InputData(double firstNumber, double secondNumber, String comment) {}              // shape of the POST body
-    public record Result(double firstNumber, double secondNumber, double sum, String comment) {}     // shape of the JSON reply
+    public record InputData(double firstNumber, double secondNumber, String comment) {}  // shape of the POST body
+    public record Result(double firstNumber, double secondNumber, double sum, String comment) {}  // shape of the JSON reply
 }

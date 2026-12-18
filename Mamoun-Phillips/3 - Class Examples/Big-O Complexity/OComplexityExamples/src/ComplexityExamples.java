@@ -1,23 +1,15 @@
 /*
- * =====================================================================================
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/3 - Class Examples/Big-O Complexity/OComplexityExamples"
- *    javac -d out src/*.java
- *    java -cp out ComplexityExamples
+ * ComplexityExamples - a console menu of eight loop patterns: O(n), O(n^2), O(n*m), O(n^3),
+ * O(n/m), O(n log n), O(n log log n) and an O(n) trick. Each one asks for n (and m), counts how many
+ * times the loop body runs, and explains its time and space complexity. Option 9 compares them all.
  *
- *  BIG-O CHEAT SHEET (what each example demonstrates)
- *    1  for i < n                         -> n steps            O(n)
- *    2  for i < n { for j < n }           -> n * n steps        O(n^2)
- *    3  for i < n { for j < m }           -> n * m steps        O(n*m)
- *    4  three nested n-loops              -> n^3 steps          O(n^3)
- *    5  for (i = 0; i < n; i += m)        -> n/m steps          O(n/m)
- *    6  inner j doubles (j *= 2)          -> n * log2 n         O(n log n)
- *    7  inner j squares (j = j * j)       -> n * log log n      O(n log log n)
- *    8  inner j *= n                      -> inner runs once    O(n)
- *    All examples use O(1) extra (auxiliary) space - only a few counters.
- * =====================================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/3 - Class Examples/Big-O Complexity/OComplexityExamples"
+ *   javac -d out src/*.java
+ *   java -cp out ComplexityExamples
  */
-import java.util.Scanner;                                          // keyboard input
+
+import java.util.Scanner;
 
 /**
  * ComplexityExamples.java
@@ -30,14 +22,14 @@ import java.util.Scanner;                                          // keyboard i
  * 3. Auxiliary space excludes the input variables and the small, fixed output sample.
  */
 public class ComplexityExamples {
-    private static final int MAX_PRINT = 12;                       // print at most 12 sample lines per example
+    private static final int MAX_PRINT = 12;                   // print at most 12 sample lines per example
 
     public static void main(String[] args) {
-        try (Scanner input = new Scanner(System.in)) {             // try-with-resources: Scanner is closed automatically
-            printHeader();                                         // title banner
+        try (Scanner input = new Scanner(System.in)) {         // try-with-resources closes the Scanner automatically
+            printHeader();
 
-            System.out.println("\nChoose an example to run:");     // the menu
-            System.out.println(" 1. Single loop                 O(n)");  // each line: menu number, loop pattern, its Big-O
+            System.out.println("\nChoose an example to run:");
+            System.out.println(" 1. Single loop                 O(n)");
             System.out.println(" 2. Nested loops, same size     O(n^2)");
             System.out.println(" 3. Nested loops, n by m        O(n*m)");
             System.out.println(" 4. Three nested loops          O(n^3)");
@@ -48,26 +40,26 @@ public class ComplexityExamples {
             System.out.println(" 9. Compare the main patterns   Run all examples");
             System.out.print("\nEnter your choice (1-9): ");
 
-            int choice = readPositiveInt(input, 1, 9);             // keep asking until the user types 1..9
+            int choice = readPositiveInt(input, 1, 9);
 
-            switch (choice) {                                      // arrow-style switch (Java 14+): no "break" needed
-                case 1 -> singleLoop(input);                   // each case calls the method for that pattern
-                case 2 -> quadratic(input);                    // O(n^2)
-                case 3 -> rectangular(input);                  // O(n*m)
-                case 4 -> cubic(input);                        // O(n^3)
-                case 5 -> stepByM(input);                      // O(n/m)
-                case 6 -> nLogN(input);                        // O(n log n)
-                case 7 -> nLogLogN(input);                     // O(n log log n)
-                case 8 -> multiplyByN(input);                  // O(n)
-                case 9 -> runAll(input);                       // runs the main patterns one after another
-                default -> System.out.println("Invalid choice.");  // cannot happen (input was validated)
+            switch (choice) {                                  // arrow switch (Java 14+): no break needed
+                case 1 -> singleLoop(input);
+                case 2 -> quadratic(input);
+                case 3 -> rectangular(input);
+                case 4 -> cubic(input);
+                case 5 -> stepByM(input);
+                case 6 -> nLogN(input);
+                case 7 -> nLogLogN(input);
+                case 8 -> multiplyByN(input);
+                case 9 -> runAll(input);
+                default -> System.out.println("Invalid choice.");
             }
         }
     }
 
     /** Prints the title banner. */
     private static void printHeader() {
-        System.out.println("====================================================");  // banner lines
+        System.out.println("====================================================");
         System.out.println("       JAVA TIME & SPACE COMPLEXITY LAB");
         System.out.println("====================================================");
         System.out.println("Each example shows its loop pattern, sample work,");
@@ -76,14 +68,14 @@ public class ComplexityExamples {
 
     /** Reads an int between min and max (inclusive); re-asks on bad input. Used for the menu. */
     private static int readPositiveInt(Scanner input, int min, int max) {
-        while (true) {                                             // loop until a valid value is returned
-            if (input.hasNextInt()) {                              // is the next token a number?
-                int value = input.nextInt();                       // read it
-                if (value >= min && value <= max) {                // in range?
-                    return value;                                  // yes -> done
+        while (true) {
+            if (input.hasNextInt()) {
+                int value = input.nextInt();
+                if (value >= min && value <= max) {
+                    return value;
                 }
             } else {
-                input.next();                                      // throw away the non-number token (e.g. "abc")
+                input.next();                                  // throw away a non-number like "abc"
             }
             System.out.printf("Please enter an integer from %d to %d: ", min, max);
         }
@@ -91,23 +83,23 @@ public class ComplexityExamples {
 
     /** OVERLOADED version (same name, different parameters): prompt + minimum only. */
     private static int readPositiveInt(Scanner input, String prompt, int min) {
-        while (true) {                                         // loop until a valid value is returned
-            System.out.print(prompt);                              // e.g. "Enter n (>= 1): "
-            if (input.hasNextInt()) {                          // is the next token a number?
-                int value = input.nextInt();                   // read it
-                if (value >= min) {                            // big enough?
-                    return value;                              // yes -> done
+        while (true) {
+            System.out.print(prompt);
+            if (input.hasNextInt()) {
+                int value = input.nextInt();
+                if (value >= min) {
+                    return value;
                 }
             } else {
-                input.next();                                      // discard bad token
+                input.next();
             }
-            System.out.printf("Please enter an integer >= %d.%n", min); // %n = newline
+            System.out.printf("Please enter an integer >= %d.%n", min);
         }
     }
 
     /** Prints a section heading between two lines. */
     private static void section(String title) {
-        System.out.println("\n----------------------------------------------------");  // line, title, line
+        System.out.println("\n----------------------------------------------------");
         System.out.println(title);
         System.out.println("----------------------------------------------------");
     }
@@ -115,9 +107,9 @@ public class ComplexityExamples {
     /** Prints the loop pattern and its time/space complexity with reasons. */
     private static void report(String loopPattern, String time, String timeReason,
                                String space, String spaceReason) {
-        System.out.println("\nLoop pattern:");                 // print the loop code first
+        System.out.println("\nLoop pattern:");
         System.out.println(loopPattern);
-        System.out.println("\nCOMPLEXITY ANALYSIS");           // then the time and space analysis
+        System.out.println("\nCOMPLEXITY ANALYSIS");
         System.out.println("  Time:              " + time);
         System.out.println("  Why:               " + timeReason);
         System.out.println("  Auxiliary space:   " + space);
@@ -133,18 +125,18 @@ public class ComplexityExamples {
     private static void singleLoop(Scanner input) {
         section("EXAMPLE 1 — SINGLE LOOP: O(n)");
         int n = readPositiveInt(input, "Enter n (>= 1): ", 1);
-        int operations = 0;                                        // counts loop-body executions
+        int operations = 0;
 
         System.out.println("\nRunning loop (showing at most " + MAX_PRINT + " lines):");
-        for (int i = 0; i < n; i++) {                              // i = 0, 1, ..., n-1  -> n iterations
-            operations++;                                          // one unit of work
-            if (i < MAX_PRINT) {                                   // only print the first 12
+        for (int i = 0; i < n; i++) {                          // n iterations
+            operations++;
+            if (i < MAX_PRINT) {
                 printSample("  i = " + i);
             }
         }
         if (n > MAX_PRINT) System.out.println("  ... output truncated ...");
 
-        System.out.println("Loop iterations: " + operations);      // equals n
+        System.out.println("Loop iterations: " + operations);
         report("for (int i = 0; i < n; i++)",
                 "O(n)", "The loop runs n times.",
                 "O(1)", "Only a fixed number of variables are used.");
@@ -154,11 +146,11 @@ public class ComplexityExamples {
     private static void quadratic(Scanner input) {
         section("EXAMPLE 2 — TWO NESTED LOOPS: O(n^2)");
         int n = readPositiveInt(input, "Enter n (>= 1): ", 1);
-        long operations = 0;                                       // long: n*n can be bigger than an int
+        long operations = 0;                                   // long: n*n can be too big for an int
 
         System.out.println("\nRunning loop (showing at most " + MAX_PRINT + " lines):");
-        for (int i = 0; i < n; i++) {                              // outer: n times
-            for (int j = 0; j < n; j++) {                          // inner: n times for EACH i
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {                      // n times for EACH i
                 operations++;
                 if (operations <= MAX_PRINT) {
                     printSample("  i = " + i + ", j = " + j);
@@ -167,7 +159,7 @@ public class ComplexityExamples {
         }
         if (operations > MAX_PRINT) System.out.println("  ... output truncated ...");
 
-        System.out.println("Total inner-loop iterations: " + operations); // equals n*n
+        System.out.println("Total inner-loop iterations: " + operations);
         report("for i = 0..n-1\n    for j = 0..n-1",
                 "O(n^2)", "The inner loop runs n times for each of n outer iterations: n * n.",
                 "O(1)", "The counters and operation count use a fixed number of variables.");
@@ -181,8 +173,8 @@ public class ComplexityExamples {
         long operations = 0;
 
         System.out.println("\nRunning loop (showing at most " + MAX_PRINT + " lines):");
-        for (int i = 0; i < n; i++) {                              // n times
-            for (int j = 0; j < m; j++) {                          // m times per outer step
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
                 operations++;
                 if (operations <= MAX_PRINT) {
                     printSample("  i = " + i + ", j = " + j);
@@ -191,7 +183,7 @@ public class ComplexityExamples {
         }
         if (operations > MAX_PRINT) System.out.println("  ... output truncated ...");
 
-        System.out.println("Total inner-loop iterations: " + operations); // equals n*m
+        System.out.println("Total inner-loop iterations: " + operations);
         report("for i = 0..n-1\n    for j = 0..m-1",
                 "O(n*m)", "The outer loop runs n times and the inner loop m times per outer iteration.",
                 "O(1)", "The loops use only a fixed number of counters.");
@@ -204,9 +196,9 @@ public class ComplexityExamples {
         long operations = 0;
 
         System.out.println("\nRunning loop (showing at most " + MAX_PRINT + " lines):");
-        for (int i = 0; i < n; i++) {                              // n
-            for (int j = 0; j < n; j++) {                          // * n
-                for (int k = 0; k < n; k++) {                      // * n
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                for (int k = 0; k < n; k++) {
                     operations++;
                     if (operations <= MAX_PRINT) {
                         printSample("  i = " + i + ", j = " + j + ", k = " + k);
@@ -216,7 +208,7 @@ public class ComplexityExamples {
         }
         if (operations > MAX_PRINT) System.out.println("  ... output truncated ...");
 
-        System.out.println("Total innermost-loop iterations: " + operations); // equals n*n*n
+        System.out.println("Total innermost-loop iterations: " + operations);
         report("for i = 0..n-1\n    for j = 0..n-1\n        for k = 0..n-1",
                 "O(n^3)", "There are three nested loops, each running n times: n * n * n.",
                 "O(1)", "Only three loop counters and a fixed number of variables are used.");
@@ -230,7 +222,7 @@ public class ComplexityExamples {
         long operations = 0;
 
         System.out.println("\nRunning loop (showing at most " + MAX_PRINT + " lines):");
-        for (int i = 0; i < n; i += m) {                           // i = 0, m, 2m, 3m, ... while < n
+        for (int i = 0; i < n; i += m) {                       // i = 0, m, 2m, ... while < n
             operations++;
             if (operations <= MAX_PRINT) {
                 printSample("  i = " + i);
@@ -238,7 +230,7 @@ public class ComplexityExamples {
         }
         if (operations > MAX_PRINT) System.out.println("  ... output truncated ...");
 
-        System.out.println("Total iterations: " + operations);     // = ceil(n / m)
+        System.out.println("Total iterations: " + operations);
         report("for (int i = 0; i < n; i += m)",
                 "O(n/m) iterations (often written O(n/m) when m is a parameter)",
                 "The counter increases by m, so it visits about n/m values. If m is treated as a fixed constant, this simplifies to O(n).",
@@ -252,8 +244,8 @@ public class ComplexityExamples {
         long operations = 0;
 
         System.out.println("\nRunning loop (showing at most " + MAX_PRINT + " lines):");
-        for (int i = 0; i < n; i++) {                              // n times
-            for (int j = 1; j < n; j *= 2) {                       // j = 1, 2, 4, 8 ... < n  -> about log2(n) times
+        for (int i = 0; i < n; i++) {
+            for (int j = 1; j < n; j *= 2) {                   // j = 1, 2, 4, 8, ... -> about log2(n) times
                 operations++;
                 if (operations <= MAX_PRINT) {
                     printSample("  i = " + i + ", j = " + j);
@@ -262,7 +254,7 @@ public class ComplexityExamples {
         }
         if (operations > MAX_PRINT) System.out.println("  ... output truncated ...");
 
-        System.out.println("Total inner-loop iterations: " + operations); // about n * log2(n)
+        System.out.println("Total inner-loop iterations: " + operations);
         report("for i = 0..n-1\n    for (j = 1; j < n; j *= 2)",
                 "O(n log n)", "The outer loop runs n times; j doubles, so the inner loop runs about log2(n) times.",
                 "O(1)", "Only loop counters and a fixed number of variables are stored.");
@@ -275,15 +267,15 @@ public class ComplexityExamples {
         long operations = 0;
 
         System.out.println("\nRunning loop (showing at most " + MAX_PRINT + " lines):");
-        for (int i = 0; i < n; i++) {                              // n times
-            for (long j = 2; j < n; ) {                            // no update in the header; j is squared at the bottom
+        for (int i = 0; i < n; i++) {
+            for (long j = 2; j < n; ) {                        // j is squared at the bottom of the loop
                 operations++;
                 if (operations <= MAX_PRINT) {
                     printSample("  i = " + i + ", j = " + j);
                 }
                 // Avoid overflow while preserving the mathematical stopping behavior.
-                if (j > n / j) break;                              // same as j*j > n, but cannot overflow
-                j = j * j;                                         // 2 -> 4 -> 16 -> 256 ...
+                if (j > n / j) break;                          // same as j*j > n, but cannot overflow
+                j = j * j;                                     // 2 -> 4 -> 16 -> 256
             }
         }
         if (operations > MAX_PRINT) System.out.println("  ... output truncated ...");
@@ -301,19 +293,19 @@ public class ComplexityExamples {
         long operations = 0;
 
         System.out.println("\nRunning loop (showing at most " + MAX_PRINT + " lines):");
-        for (int i = 0; i < n; i++) {                              // n times
-            for (long j = 1; j < n; ) {                            // starts at 1
+        for (int i = 0; i < n; i++) {
+            for (long j = 1; j < n; ) {
                 operations++;
                 if (operations <= MAX_PRINT) {
                     printSample("  i = " + i + ", j = " + j);
                 }
                 // The first update makes j == n, so the next condition is false.
-                j *= n;                                            // 1 * n = n -> loop ends after one pass
+                j *= n;                                        // 1 * n = n: the loop ends after one pass
             }
         }
         if (operations > MAX_PRINT) System.out.println("  ... output truncated ...");
 
-        System.out.println("Total inner-loop iterations: " + operations); // equals n
+        System.out.println("Total inner-loop iterations: " + operations);
         report("for i = 0..n-1\n    for (j = 1; j < n; j = j * n)",
                 "O(n)", "For n >= 2, the inner loop runs once: j changes from 1 to n. The outer loop runs n times.",
                 "O(1)", "Only a fixed number of variables are used.");
@@ -327,13 +319,13 @@ public class ComplexityExamples {
 
         System.out.println("\nSummary using n = " + n + " and m = " + m);
         System.out.println("Each row shows the approximate number of loop-body executions.");
-        System.out.printf("%-28s %-22s %s%n", "Pattern", "Big-O time", "Approx. executions"); // %-28s = left-aligned, 28 wide
+        System.out.printf("%-28s %-22s %s%n", "Pattern", "Big-O time", "Approx. executions");  // %-28s = left-aligned, 28 wide
         System.out.println("----------------------------------------------------------------");
         System.out.printf("%-28s %-22s %d%n", "Single loop", "O(n)", n);
-        System.out.printf("%-28s %-22s %d%n", "Two n-sized loops", "O(n^2)", (long) n * n);         // cast to long first to avoid overflow
+        System.out.printf("%-28s %-22s %d%n", "Two n-sized loops", "O(n^2)", (long) n * n);  // cast to long to avoid overflow
         System.out.printf("%-28s %-22s %d%n", "n by m loops", "O(n*m)", (long) n * m);
         System.out.printf("%-28s %-22s %d%n", "Three n-sized loops", "O(n^3)", (long) n * n * n);
-        System.out.printf("%-28s %-22s %d%n", "Step by m", "O(n/m) iterations", ((long) n + m - 1) / m); // ceiling of n/m
+        System.out.printf("%-28s %-22s %d%n", "Step by m", "O(n/m) iterations", ((long) n + m - 1) / m);
         System.out.printf("%-28s %-22s %d%n", "j doubles", "O(n log n)", (long) n * ceilLog2(n));
         System.out.printf("%-28s %-22s %d%n", "j squares", "O(n log log n)", (long) n * squareLoopCount(n));
         System.out.printf("%-28s %-22s %d%n", "j multiplies by n", "O(n)", n);
@@ -347,7 +339,7 @@ public class ComplexityExamples {
     private static int ceilLog2(int n) {
         int count = 0;
         long value = 1;
-        while (value < n) {                                        // 1, 2, 4, 8, ...
+        while (value < n) {
             value *= 2;
             count++;
         }
@@ -358,9 +350,9 @@ public class ComplexityExamples {
     private static int squareLoopCount(int n) {
         int count = 0;
         long j = 2;
-        while (j < n) {                                            // 2, 4, 16, 256, ...
+        while (j < n) {
             count++;
-            if (j > n / j) break;                                  // next square would pass n
+            if (j > n / j) break;
             j *= j;
         }
         return Math.max(1, count);

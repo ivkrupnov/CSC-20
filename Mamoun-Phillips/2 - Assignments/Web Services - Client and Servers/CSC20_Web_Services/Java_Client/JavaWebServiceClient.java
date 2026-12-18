@@ -1,70 +1,57 @@
 /*
- * =====================================================================================
- *  JavaWebServiceClient.java  -  Java program that CALLS a web service (client side)
- * =====================================================================================
- *  WHAT THIS PROGRAM DOES
- *    Sends the numbers 10 and 20 plus a comment to a server's /add endpoint twice:
- *      1) as a GET request  (data in the URL query string)
- *      2) as a POST request (data in a JSON body)
- *    and prints each HTTP status code and response body. The server (Flask, Spring Boot,
- *    or TypeScript/Express) does the adding and replies with JSON.
+ * JavaWebServiceClient - the CLIENT: calls a web service's /add endpoint twice,
+ * first as GET (data in the URL) and then as POST (data as a JSON body), and prints each reply.
+ * Start a server on port 3000 first (the Flask server or the Express server).
  *
- *  TERMINAL (from the CSC-20 folder; start the Flask, Spring Boot or TypeScript server first):
- *    cd "Mamoun-Phillips/2 - Assignments/Web Services - Client and Servers/CSC20_Web_Services/Java_Client"
- *    javac -d out *.java
- *    java -cp out JavaWebServiceClient
- *
- *  WEB CONCEPTS
- *    GET  http://127.0.0.1:3000/add?firstNumber=10.0&secondNumber=20.0&comment=Hello+from+Java+client
- *    POST http://127.0.0.1:3000/add   body: {"firstNumber":10.0,"secondNumber":20.0,"comment":"Hello from Java client"}
- *    Expected reply: {"comment":"...","firstNumber":10.0,"secondNumber":20.0,"sum":30.0}  (HTTP 200)
- * =====================================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/2 - Assignments/Web Services - Client and Servers/CSC20_Web_Services/Java_Client"
+ *   javac -d out *.java
+ *   java -cp out JavaWebServiceClient
  */
-import java.net.URI;                                               // represents a web address
-import java.net.URLEncoder;                                        // makes text safe to put in a URL (spaces -> +)
-import java.net.http.HttpClient;                                   // object that sends HTTP requests (Java 11+)
-import java.net.http.HttpRequest;                                  // one request: URL, method, headers, body
-import java.net.http.HttpResponse;                                 // the server's reply: status code + body
-import java.nio.charset.StandardCharsets;                          // UTF-8 character set constant
+
+import java.net.URI;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 
 public class JavaWebServiceClient {
     // Assumes a server listening on this host/port with /add
-    private static final String BASE_URL = "http://127.0.0.1:3000"; // 127.0.0.1 = this computer, port 3000
-    private static final HttpClient client = HttpClient.newHttpClient(); // one shared client object, reused for both calls
+    private static final String BASE_URL = "http://127.0.0.1:3000";  // 127.0.0.1 = this computer
+    private static final HttpClient client = HttpClient.newHttpClient();  // one client, reused for both calls
 
     // Sends values via GET query parameters
-    // Inputs: two numbers and a comment.  Prints the server's reply.
     public static void sendDataGet(double firstNumber, double secondNumber, String comment) {
         try {
-            String encodedComment = URLEncoder.encode(comment, StandardCharsets.UTF_8); // "Hello from" -> "Hello+from"
-            String url = BASE_URL + "/add?firstNumber=" + firstNumber             // build the full URL with
-                    + "&secondNumber=" + secondNumber + "&comment=" + encodedComment; // ?key=value&key=value pairs
+            String encodedComment = URLEncoder.encode(comment, StandardCharsets.UTF_8);  // "Hello from" -> "Hello+from"
+            String url = BASE_URL + "/add?firstNumber=" + firstNumber
+                    + "&secondNumber=" + secondNumber + "&comment=" + encodedComment;
 
-            HttpRequest request = HttpRequest.newBuilder()         // BUILDER pattern: set options step by step
-                    .uri(URI.create(url))                          // where to send it
-                    .GET().build();                                // HTTP method GET, then create the request object
+            HttpRequest request = HttpRequest.newBuilder()     // builder: set the options step by step
+                    .uri(URI.create(url))
+                    .GET().build();
 
-            HttpResponse<String> response = client.send(request,  // send and WAIT for the reply (synchronous)
-                    HttpResponse.BodyHandlers.ofString());         // read the reply body as a String
-            System.out.println("\n===== GET RESPONSE (HTTP " + response.statusCode() + ") ====="); // 200 = OK, 400 = bad input
-            System.out.println(response.body());                   // the JSON text from the server
-        } catch (Exception e) {                                    // e.g. server not running -> ConnectException
+            HttpResponse<String> response = client.send(request,  // send and wait for the reply
+                    HttpResponse.BodyHandlers.ofString());
+            System.out.println("\n===== GET RESPONSE (HTTP " + response.statusCode() + ") =====");  // 200 = OK, 400 = bad input
+            System.out.println(response.body());
+        } catch (Exception e) {                                // e.g. the server is not running
             System.err.println("GET error: " + e.getMessage());
         }
     }
 
     // Sends values via POST JSON body
-    // Inputs: two numbers and a comment.  Prints the server's reply.
     public static void sendDataPost(double firstNumber, double secondNumber, String comment) {
         try {
-            String json = "{\"firstNumber\":" + firstNumber        // build the JSON text by hand;
-                    + ",\"secondNumber\":" + secondNumber          // \" is a double-quote character inside a Java string
-                    + ",\"comment\":\"" + escapeJson(comment) + "\"}"; // escape the comment so it is valid JSON
+            String json = "{\"firstNumber\":" + firstNumber    // JSON built by hand (\" = a quote inside a Java string)
+                    + ",\"secondNumber\":" + secondNumber
+                    + ",\"comment\":\"" + escapeJson(comment) + "\"}";
 
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(BASE_URL + "/add"))            // same endpoint, no query string
-                    .header("Content-Type", "application/json")   // tell the server the body is JSON
-                    .POST(HttpRequest.BodyPublishers.ofString(json)) // HTTP method POST with the JSON as the body
+                    .uri(URI.create(BASE_URL + "/add"))
+                    .header("Content-Type", "application/json")  // tell the server the body is JSON
+                    .POST(HttpRequest.BodyPublishers.ofString(json))
                     .build();
 
             HttpResponse<String> response = client.send(request,
@@ -78,19 +65,19 @@ public class JavaWebServiceClient {
 
     // Makes text safe to put inside a JSON string: escape backslashes, quotes, and line breaks.
     private static String escapeJson(String text) {
-        return text.replace("\\", "\\\\")                          // one backslash  -> two backslashes (do this FIRST)
-                .replace("\"", "\\\"")                             // double quote   -> backslash + quote
-                .replace("\n", "\\n")                              // newline char   -> the two characters \ n
-                .replace("\r", "\\r");                             // carriage return -> \ r
+        return text.replace("\\", "\\\\")                      // backslashes first
+                .replace("\"", "\\\"")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r");
     }
 
     public static void main(String[] args) {
-        double firstNumber = 10;                                   // test inputs
+        double firstNumber = 10;
         double secondNumber = 20;
         String comment = "Hello from Java client";
 
         // Run either Flask or Spring server at 127.0.0.1:3000 before testing.
-        sendDataGet(firstNumber, secondNumber, comment);           // call #1: GET
-        sendDataPost(firstNumber, secondNumber, comment);          // call #2: POST
+        sendDataGet(firstNumber, secondNumber, comment);       // call 1: GET
+        sendDataPost(firstNumber, secondNumber, comment);      // call 2: POST
     }
 }

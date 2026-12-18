@@ -1,81 +1,64 @@
 /*
- * ============================================================================
- *  Lab10.java  (package Main)  -  Iterators over an ArrayList and a Stack
- * ============================================================================
- *  WHAT IT DOES
- *    Fills an ArrayList<String> with "0".."9" and a Stack<Integer> with 0..9,
- *    then walks each collection with an Iterator (hasNext / next).
- *    For the stack it builds a list in POP order (top first), so it prints
- *    9 down to 0, and it puts every item back so the stack is unchanged.
+ * Lab10 - Iterators over an ArrayList and a Stack
+ * Fills a list with "0".."9" and a stack with 0..9, then walks each one with an Iterator (hasNext/next).
+ * getStackIterator() pops everything into a list (top first, so 9..0) and pushes it all back,
+ * so the stack ends up unchanged.
  *
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/1 - Labs/ArrayList and Stack Iterators - Lab10"
- *    javac -d out src/Main/*.java
- *    java -cp out Main.Lab10
- *
- *  KEY IDEAS
- *    Iterator : an object that remembers a position in a collection.
- *               hasNext() -> is there another item?  next() -> give it and move on.
- *    Why not st.iterator() directly? java.util.Stack extends Vector, so its
- *               own iterator goes BOTTOM to TOP (0..9). The lab wants LIFO
- *               order (top first), so getStackIterator pops into a list.
- *    temp stack: popping reverses the order; pushing everything back from
- *               temp restores the original stack (9 on top again).
- *
- *  BIG-O : printing each collection O(n); getStackIterator O(n) time and
- *          O(n) extra space (list + temp).
- * ============================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/1 - Labs/ArrayList and Stack Iterators - Lab10"
+ *   javac -d out src/Main/*.java
+ *   java -cp out Main.Lab10
  */
-package Main;                                             // file lives in src/Main
 
-import java.util.ArrayList;                               // resizable list
-import java.util.Iterator;                                // the Iterator interface
-import java.util.Stack;                                   // LIFO stack class
+package Main;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Stack;
 
 public class Lab10{
-	public static void main(String[] args){               // entry point
+	public static void main(String[] args){
 		// TEST PORTION (DO NOT MODIFY!)
 		ArrayList<String> alist = new ArrayList<String>();	// Created array list
 		Stack<Integer> st = new Stack<Integer>();			// Created stack
-		final int n = 10;                                 // number of items to add
-		for(int i = 0; i < n; i++){                       // i = 0..9
-			alist.add(Integer.toString(i));               // add "0".."9" (as Strings)
-			st.push(i);                                   // push 0..9 (autoboxed to Integer); 9 ends on top
+		final int n = 10;
+		for(int i = 0; i < n; i++){
+			alist.add(Integer.toString(i));                             // "0".."9" as Strings
+			st.push(i);                                                 // 0..9; 9 ends on top
 		}
 		// END TEST...CODE BELOW THIS LINE!
-		Iterator<String> alistIterator = alist.iterator(); // iterator object starting before index 0
+		Iterator<String> alistIterator = alist.iterator();
 
-		while(alistIterator.hasNext()){                   // loop while items remain
-			p(alistIterator.next());                      // get the next item and print it: 0 1 2 ... 9
+		while(alistIterator.hasNext()){                              // any items left?
+			p(alistIterator.next());                                    // prints 0 1 2 ... 9
 		}
 
-		pn("");                                           // end the line
+		pn("");
 
-		Iterator<Integer> stIterator = getStackIterator(st); // iterator in top-to-bottom order
+		Iterator<Integer> stIterator = getStackIterator(st);         // top-to-bottom order
 
 		while(stIterator.hasNext()){
-			p(stIterator.next());                         // prints 9 8 7 ... 0
+			p(stIterator.next());                                       // prints 9 8 7 ... 0
 		}
 
 	}
 
-	// Input: a stack. Returns an Iterator that visits items from TOP to BOTTOM.
-	// The stack is left exactly as it was.
+	// Returns an iterator from TOP to BOTTOM and leaves the stack unchanged.
 	public static Iterator<Integer> getStackIterator(Stack<Integer> st){
-		ArrayList<Integer> list = new ArrayList<Integer>(); // items in pop order
-		Stack<Integer> temp = new Stack<Integer>();         // holds items so we can restore st
+		ArrayList<Integer> list = new ArrayList<Integer>();          // items in pop order
+		Stack<Integer> temp = new Stack<Integer>();                  // to put the items back afterwards
 
-		while(!st.isEmpty()){                             // empty the original stack
-			int item = st.pop();                          // take the top (9 first)
-			list.add(item);                               // record it in order: 9, 8, 7, ...
-			temp.push(item);                              // save it (temp ends with 0 on top)
+		while(!st.isEmpty()){                                        // empty the stack, top first
+			int item = st.pop();
+			list.add(item);
+			temp.push(item);
 		}
 
-		while(!temp.isEmpty()){                           // move everything back
-			st.push(temp.pop());                          // 0 first ... 9 last -> 9 on top again
+		while(!temp.isEmpty()){
+			st.push(temp.pop());                                        // restore: 9 is on top again
 		}
 
-		return list.iterator();                           // iterator over [9, 8, ..., 0]
+		return list.iterator();                                      // iterator over [9, 8, ..., 0]
 	}
 
 

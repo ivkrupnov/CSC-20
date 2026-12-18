@@ -1,102 +1,84 @@
 
-# =====================================================================================
-#  app.py  -  Google Sheets Addition Logger (Flask web app + Google Sheets API)
-# =====================================================================================
-#  WHAT THIS PROGRAM DOES
-#    Serves a web page with a form for two numbers. When the form is submitted (POST),
-#    it adds the numbers, spells the result in English words, and appends one row
-#    (time, date, first, second, result, words, client IP) to a Google Sheet.
-#    Authentication uses a Google *service account* key file (credentials.json). Under
-#    the hood the gspread library signs a JSON Web Token (JWT) with that key to prove
-#    who it is to Google - see "JSON Web Token (JWT).pdf" in the parent folder.
+# Google Sheets Addition Logger - a Flask web page that adds two numbers, writes the answer in
+# words (30 -> "Thirty"), and appends a row (time, date, numbers, result, words, IP) to a Google Sheet.
+# It logs in with a Google service-account key (credentials.json); settings come from .env
+# (copy .env.example). Without them the page still adds, but shows an error instead of saving.
 #
-#  TERMINAL (from the CSC-20 folder; one-time .venv setup is in requirements.txt):
-#    source .venv/bin/activate
-#    cd "Mamoun-Phillips/2 - Assignments/Google Sheets Addition Logger"
-#    cp .env.example .env
-#    python app.py
-#  (fill in .env and add the service-account JSON key before the first run)
-#
-#  OOP / WEB TALKING POINTS
-#    - "app" is a Flask OBJECT; @app.route registers home() as the handler for "/".
-#    - When the user clicks the submit button, the browser sends POST "/", Flask calls
-#      home(), which reads request.form, computes, saves to the sheet, and re-renders the page.
-#    - gspread objects: gc (client) -> spreadsheet -> worksheet; worksheet.append_row(...)
-#      changes the remote sheet's state by adding a row.
-# =====================================================================================
+# Run (from the CSC-20 folder):
+#   source .venv/bin/activate
+#   cd "Mamoun-Phillips/2 - Assignments/Google Sheets Addition Logger"
+# Then open http://127.0.0.1:5000
 
-import os                                                          # read environment variables (os.getenv)
-from datetime import datetime                                      # current date and time
-from decimal import Decimal, InvalidOperation                      # exact decimal math (0.1 + 0.2 == 0.3)
-from zoneinfo import ZoneInfo                                      # time zones (America/Los_Angeles)
+import os
+from datetime import datetime
+from decimal import Decimal, InvalidOperation                  # exact decimals: 0.1 + 0.2 == 0.3
+from zoneinfo import ZoneInfo
 
-import gspread                                                     # Google Sheets client library
-from flask import Flask, request, render_template_string           # web framework pieces
-from num2words import num2words                                    # 42 -> "forty-two"
-from dotenv import load_dotenv                                     # loads KEY=value lines from the .env file
+import gspread
+from flask import Flask, request, render_template_string
+from num2words import num2words                                # 42 -> "forty-two"
+from dotenv import load_dotenv
 
-load_dotenv()                                                      # put .env values into the environment
+load_dotenv()                                                  # read KEY=value lines from .env
 
-app = Flask(__name__)                                              # create the web application object
+app = Flask(__name__)
 
-SPREADSHEET_ID = os.getenv("SPREADSHEET_ID")                       # which spreadsheet to write to (None if missing)
-WORKSHEET_NAME = os.getenv("WORKSHEET_NAME", "Addition Log")       # tab name; default "Addition Log"
-CREDENTIALS_FILE = os.getenv(                                      # path to the service-account key file
+SPREADSHEET_ID = os.getenv("SPREADSHEET_ID")
+WORKSHEET_NAME = os.getenv("WORKSHEET_NAME", "Addition Log")
+CREDENTIALS_FILE = os.getenv(
     "GOOGLE_APPLICATION_CREDENTIALS",
-    "credentials.json"                                             # default file name
+    "credentials.json"
 )
 
-TIME_ZONE = ZoneInfo("America/Los_Angeles")                        # log times in Pacific time
+TIME_ZONE = ZoneInfo("America/Los_Angeles")                    # log times in Pacific time
 
 
 # Convert numbers into English words
-# Input: a number (Decimal).  Returns: e.g. "Forty-two" or "Three point one four".
 def number_to_words(number):
-    number = Decimal(str(number))                                  # make sure we have an exact Decimal
+    number = Decimal(str(number))
 
-    if number == number.to_integral_value():                       # is it a whole number (e.g. 42.0)?
-        return num2words(int(number), lang="en").capitalize()      # "forty-two" -> "Forty-two"
+    if number == number.to_integral_value():                   # whole number?
+        return num2words(int(number), lang="en").capitalize()
 
-    sign = "negative " if number < 0 else ""                       # remember the sign separately
+    sign = "negative " if number < 0 else ""
 
-    absolute_number = abs(number)                                  # work with the positive value
-    integer_part = int(absolute_number)                            # 3.14 -> 3
-    decimal_part = format(absolute_number, "f").split(".")[1]      # "3.14" -> ["3", "14"] -> "14"
+    absolute_number = abs(number)
+    integer_part = int(absolute_number)                        # 3.14 -> 3
+    decimal_part = format(absolute_number, "f").split(".")[1]  # 3.14 -> "14"
 
-    integer_words = num2words(integer_part, lang="en")             # 3 -> "three"
+    integer_words = num2words(integer_part, lang="en")
 
-    decimal_words = " ".join(                                      # read each decimal digit separately:
-        num2words(int(digit), lang="en")                           # "1" -> "one", "4" -> "four"
-        for digit in decimal_part                                  # generator over the characters of "14"
-    )                                                              # -> "one four"
+    decimal_words = " ".join(                                  # say each decimal digit: "one four"
+        num2words(int(digit), lang="en")
+        for digit in decimal_part
+    )
 
     return (
-        sign + integer_words + " point " + decimal_words           # "three point one four"
-    ).capitalize()                                                 # first letter upper-case
+        sign + integer_words + " point " + decimal_words
+    ).capitalize()
 
 
 # Connect to Google Sheets
-# Returns: the worksheet object to append rows to. Creates the tab and header row if needed.
 def connect_to_google_sheet():
-    if not SPREADSHEET_ID:                                         # .env was not set up
+    if not SPREADSHEET_ID:
         raise ValueError("SPREADSHEET_ID is missing in .env")
 
-    gc = gspread.service_account(filename=CREDENTIALS_FILE)        # log in with the service-account key (JWT under the hood)
+    gc = gspread.service_account(filename=CREDENTIALS_FILE)    # log in with the service-account key
 
-    spreadsheet = gc.open_by_key(SPREADSHEET_ID)                   # open the spreadsheet by its id
+    spreadsheet = gc.open_by_key(SPREADSHEET_ID)
 
     try:
-        worksheet = spreadsheet.worksheet(WORKSHEET_NAME)          # find the tab by name
+        worksheet = spreadsheet.worksheet(WORKSHEET_NAME)
 
-    except gspread.WorksheetNotFound:                              # tab does not exist yet
-        worksheet = spreadsheet.add_worksheet(                     # create it
+    except gspread.WorksheetNotFound:                          # tab does not exist yet: create it
+        worksheet = spreadsheet.add_worksheet(
             title=WORKSHEET_NAME,
             rows=1000,
             cols=7
         )
 
-    if not worksheet.acell("A1").value:                            # cell A1 empty -> no header row yet
-        worksheet.append_row([                                     # write the column headings
+    if not worksheet.acell("A1").value:                        # empty A1: add the header row
+        worksheet.append_row([
             "Time",
             "Date",
             "First Number",
@@ -106,22 +88,16 @@ def connect_to_google_sheet():
             "Client IP Address"
         ])
 
-    return worksheet                                               # ready to use
+    return worksheet
 
 
 # Get client IP address
 def get_client_ip():
-    return request.remote_addr or "Unknown"                        # IP of the browser that sent the request
+    return request.remote_addr or "Unknown"
 
 
 # HTML application interface
-# This string is the whole web page. Parts to know:
-#   <style> ... </style>       CSS: colours, spacing, button look
-#   <form method="POST">        the two number inputs (name="first", name="second") + submit button;
-#                               submitting sends POST "/" which runs home() below
-#   {% if result is not none %} Jinja template block: only shown after a successful calculation;
-#                               {{ first }}, {{ result }} ... are filled in by render_template_string
-#   {% if error %}              shows the red error box when something went wrong
+# The whole web page: a form that posts the two numbers to "/"; the {{ }} and {% %} parts are filled in by Flask.
 HTML_PAGE = """
 <!DOCTYPE html>
 <html>
@@ -233,12 +209,11 @@ HTML_PAGE = """
 
 
 # Main application route
-# GET  "/" -> just show the empty form.
-# POST "/" -> (form submitted) calculate, save to Google Sheets, show the result.
+# GET shows the empty form; POST (form submitted) adds, saves to the sheet and shows the result.
 @app.route("/", methods=["GET", "POST"])
 def home():
 
-    result = None                                                  # start with nothing to show
+    result = None
     first = None
     second = None
     words = None
@@ -246,29 +221,29 @@ def home():
     message = None
     error = None
 
-    if request.method == "POST":                                   # the user clicked the submit button
+    if request.method == "POST":                               # the form was submitted
 
         try:
-            first = Decimal(request.form["first"])                 # form field "first" (text) -> Decimal
-            second = Decimal(request.form["second"])               # form field "second" -> Decimal
+            first = Decimal(request.form["first"])             # form text -> Decimal
+            second = Decimal(request.form["second"])
 
-            if not first.is_finite() or not second.is_finite():    # reject "Infinity" / "NaN"
+            if not first.is_finite() or not second.is_finite():  # reject "Infinity" / "NaN"
                 raise ValueError("Please enter finite numbers.")
 
-            result = first + second                                # THE ADDITION
+            result = first + second                            # the addition
 
-            words = number_to_words(result)                        # e.g. "Thirty"
+            words = number_to_words(result)
 
-            now = datetime.now(TIME_ZONE)                          # current Pacific time
+            now = datetime.now(TIME_ZONE)
 
-            current_time = now.strftime("%H:%M:%S")                # e.g. "14:05:09"
-            current_date = now.strftime("%Y-%m-%d")                # e.g. "2026-12-15"
+            current_time = now.strftime("%H:%M:%S")
+            current_date = now.strftime("%Y-%m-%d")
 
-            ip = get_client_ip()                                   # who submitted the form
+            ip = get_client_ip()
 
-            worksheet = connect_to_google_sheet()                  # log in and open the tab
+            worksheet = connect_to_google_sheet()
 
-            row = [                                                # one row = 7 cells, in header order
+            row = [                                            # one row, in header order
                 current_time,
                 current_date,
                 str(first),
@@ -278,36 +253,36 @@ def home():
                 ip
             ]
 
-            worksheet.append_row(                                  # add the row under the last one
+            worksheet.append_row(
                 row,
-                value_input_option="RAW"                           # store exactly as given (no formula parsing)
+                value_input_option="RAW"                       # store exactly as given (no formulas)
             )
 
             message = "Successfully saved to Google Sheets!"
 
-        except (InvalidOperation, ValueError) as e:                # bad number or missing SPREADSHEET_ID
+        except (InvalidOperation, ValueError) as e:            # bad number or missing SPREADSHEET_ID
             error = str(e)
 
-        except Exception as e:                                     # anything else (network, permissions, bad key file)
-            app.logger.exception("Failed to save calculation")     # full details go to the terminal log
-            error = "Unable to save to Google Sheets. Check configuration."  # shown on the page in red
+        except Exception as e:                                 # network, permissions or a bad key file
+            app.logger.exception("Failed to save calculation")
+            error = "Unable to save to Google Sheets. Check configuration."
 
-    return render_template_string(                                 # fill the {{ }} placeholders and send the page
-        HTML_PAGE,                                             # the page template defined above
-        result=result,                                         # each name=value fills the {{ name }} in the page
+    return render_template_string(                             # fill the {{ }} placeholders and send the page
+        HTML_PAGE,
+        result=result,
         first=first,
         second=second,
         words=words,
         ip=ip,
         message=message,
-        error=error                                            # None when nothing went wrong
+        error=error
     )
 
 
 # Run Flask application
-if __name__ == "__main__":                                         # only when started with "python app.py"
+if __name__ == "__main__":
     app.run(
-        host="127.0.0.1",                                          # only reachable from this computer
-        port=5000,                                                 # http://127.0.0.1:5000
+        host="127.0.0.1",
+        port=5000,
         debug=False
     )

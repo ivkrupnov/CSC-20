@@ -1,31 +1,18 @@
 /*
- * ============================================================================
- *  BinaryTree1.java (Iteration Example 2 - GUI)  -  array tree traversals
- *  that RETURN Strings instead of printing (so the GUI can display them)
- * ============================================================================
- *  Array layout: root = index 0, left = 2i + 1, right = 2i + 2,
- *  index >= tree.length means "no child".
+ * BinaryTree1 (Iteration Example 2) - the three traversals of the array tree, returned as
+ * Strings ("A B D E C F G") so the window can show them. Children of index i: 2i+1 and 2i+2;
+ * an index past the end means no child. No main() here: run Main7.
  *
- *  With {A, B, C, D, E, F, G}:
- *    getPreOrder()  -> "A B D E C F G"
- *    getInOrder()   -> "D B E A F C G"
- *    getPostOrder() -> "D E B F G C A"
- *
- *  PATTERN : each public getXxx() creates ONE StringBuilder and passes it to
- *            the recursive helper, which appends to it (an "accumulator").
- *            trim() removes the trailing space.
- *  BIG-O   : O(n) per traversal.
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/3 - Class Examples/Trees and Heaps/Iteration Example 2 - Tree Traversal GUI"
- *    javac -d out src/*.java
- *    java -cp out Main7
- * ============================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/3 - Class Examples/Trees and Heaps/Iteration Example 2 - Tree Traversal GUI"
+ *   javac -d out src/*.java
+ *   java -cp out Main7
  */
+
 public class BinaryTree1 {
 
-    private char[] tree;                                  // the tree stored level by level
+    private char[] tree;                                       // stored level by level
 
-    // Constructor receives data from TreeData1
     public BinaryTree1(char[] tree) {
         this.tree = tree;
     }
@@ -33,66 +20,66 @@ public class BinaryTree1 {
     // PREORDER: Root -> Left -> Right
     public void preOrder(int index, StringBuilder result) {
 
-        if (index >= tree.length) {                       // BASE CASE: no node at this index
+        if (index >= tree.length) {                            // base case: no node here
             return;
         }
 
-        result.append(tree[index]).append(" ");           // visit root first
+        result.append(tree[index]).append(" ");                // root first
 
-        preOrder(2 * index + 1, result);                  // left subtree
-        preOrder(2 * index + 2, result);                  // right subtree
+        preOrder(2 * index + 1, result);
+        preOrder(2 * index + 2, result);
     }
 
     // INORDER: Left -> Root -> Right
     public void inOrder(int index, StringBuilder result) {
 
-        if (index >= tree.length) {                       // BASE CASE
+        if (index >= tree.length) {
             return;
         }
 
-        inOrder(2 * index + 1, result);                   // left subtree
+        inOrder(2 * index + 1, result);
 
-        result.append(tree[index]).append(" ");           // visit root in the middle
+        result.append(tree[index]).append(" ");                // root in the middle
 
-        inOrder(2 * index + 2, result);                   // right subtree
+        inOrder(2 * index + 2, result);
     }
 
     // POSTORDER: Left -> Right -> Root
     public void postOrder(int index, StringBuilder result) {
 
-        if (index >= tree.length) {                       // BASE CASE
+        if (index >= tree.length) {
             return;
         }
 
-        postOrder(2 * index + 1, result);                 // left subtree
-        postOrder(2 * index + 2, result);                 // right subtree
+        postOrder(2 * index + 1, result);
+        postOrder(2 * index + 2, result);
 
-        result.append(tree[index]).append(" ");           // visit root last
+        result.append(tree[index]).append(" ");                // root last
     }
 
     // Return the PREORDER result
     public String getPreOrder() {
-        StringBuilder result = new StringBuilder();       // empty accumulator
-        preOrder(0, result);                              // fill it starting at the root
-        return result.toString().trim();                  // "A B D E C F G"
+        StringBuilder result = new StringBuilder();
+        preOrder(0, result);
+        return result.toString().trim();                       // "A B D E C F G"
     }
 
     // Return the INORDER result
     public String getInOrder() {
         StringBuilder result = new StringBuilder();
         inOrder(0, result);
-        return result.toString().trim();                  // "D B E A F C G"
+        return result.toString().trim();                       // "D B E A F C G"
     }
 
     // Return the POSTORDER result
     public String getPostOrder() {
         StringBuilder result = new StringBuilder();
         postOrder(0, result);
-        return result.toString().trim();                  // "D E B F G C A"
+        return result.toString().trim();                       // "D E B F G C A"
     }
 
     // Return the original tree array
-    public char[] getTree() {                             // used by the GUI to draw the nodes
+    public char[] getTree() {                                  // the GUI uses it to draw the nodes
         return tree;
     }
 }

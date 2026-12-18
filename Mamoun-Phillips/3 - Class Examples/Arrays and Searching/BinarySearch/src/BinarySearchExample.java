@@ -1,24 +1,16 @@
 /*
- * =====================================================================================
- *  BinarySearchExample.java  -  binary search that PRINTS every middle it checks
- * =====================================================================================
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/3 - Class Examples/Arrays and Searching/BinarySearch"
- *    javac -d out src/*.java
- *    java -cp out BinarySearchExample
+ * BinarySearchExample - binary search that prints every middle index it checks,
+ * so you can trace how the search range halves each step. Finds 30 at index 5.
  *
- *  TRACE target 30 in {5,10,15,20,25,30,35,40,45} (indexes 0..8):
- *    left=0 right=8 -> mid=4 (25)  30 > 25 -> left = 5
- *    left=5 right=8 -> mid=6 (35)  30 < 35 -> right = 5
- *    left=5 right=5 -> mid=5 (30)  found -> "Element found at index: 5"
- *  Time: O(log n). Requires a SORTED array.
- * =====================================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/3 - Class Examples/Arrays and Searching/BinarySearch"
+ *   javac -d out src/*.java
+ *   java -cp out BinarySearchExample
  */
 
 public class BinarySearchExample {
 
     // Binary Search method
-    // Inputs: sorted array + target.  Returns: index of target, or -1.
     public static int binarySearch(int[] arr, int target) {
 
         // Step 1: Define the search boundaries
@@ -29,9 +21,9 @@ public class BinarySearchExample {
         while (left <= right) {
 
             // Step 3: Calculate the middle index
-            int mid = left + (right - left) / 2;                   // same as (left+right)/2 but cannot overflow
+            int mid = left + (right - left) / 2;               // same as (left + right) / 2, but cannot overflow
 
-            System.out.println("Checking index: " + mid);          // show the trace
+            System.out.println("Checking index: " + mid);
             System.out.println("Middle value: " + arr[mid]);
 
             // Step 4: Check if the middle element is the target
@@ -63,13 +55,13 @@ public class BinarySearchExample {
         // IMPORTANT: Array must be sorted
         int[] numbers = {5, 10, 15, 20, 25, 30, 35, 40, 45};
 
-        int target = 30;                                           // value to look for
+        int target = 30;
 
         // Call Binary Search
-        int result = binarySearch(numbers, target);                // returns 5
+        int result = binarySearch(numbers, target);
 
         // Display the result
-        if (result != -1) {                                        // -1 means not found
+        if (result != -1) {
             System.out.println("Element found at index: " + result);
         } else {
             System.out.println("Element not found!");

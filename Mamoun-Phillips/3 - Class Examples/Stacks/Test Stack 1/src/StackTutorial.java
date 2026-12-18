@@ -1,73 +1,54 @@
 /*
- * =====================================================================================
- *  StackTutorial.java  -  a STACK built on an ArrayList, plus demos
- * =====================================================================================
- *  WHAT THIS PROGRAM DOES
- *    1) runTutorial(): push, peek, pop, overflow (too many pushes), underflow (pop on empty)
- *    2) dataTypeDemo(): the same generic stack holding String, Character and Double
- *    3) practicalExample(): checks if parentheses like "(()())" are balanced
- *    4) optional interactive menu (type y)
+ * StackTutorial - a generic stack (CustomStack<T>) built on an ArrayList, capacity 10.
+ * Shows push, peek, pop, overflow and underflow; the same stack holding Strings, Characters
+ * and Doubles; a balanced-parentheses checker; and an optional menu to try it yourself.
  *
- *  DATA STRUCTURE: STACK = LIFO (Last In, First Out) - like a pile of plates.
- *    CustomStack<T> stores items in an ArrayList. The END of the list is the TOP.
- *      push -> items.add(x)                  O(1) amortized
- *      pop  -> items.remove(size - 1)        O(1)
- *      peek -> items.get(size - 1)           O(1)
- *      display (copy + reverse)              O(n)
- *    <T> is a GENERIC type parameter: the same class works for Integer, String, Character...
- *    maxSize limits the stack so we can demonstrate "Stack Overflow".
- *
- *  TRACE (runTutorial): push 10,20,30,40,50 -> top is 50. pop x3 removes 50, 40, 30 -> [20, 10].
- *  BALANCED PARENTHESES "(()": push '(' , push '(' , ')' pops one -> stack not empty -> NOT balanced.
- *
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/3 - Class Examples/Stacks/Test Stack 1"
- *    javac -d out src/*.java
- *    java -cp out StackTutorial
- * =====================================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/3 - Class Examples/Stacks/Test Stack 1"
+ *   javac -d out src/*.java
+ *   java -cp out StackTutorial
  */
 
-import java.util.ArrayList;                                        // resizable array used to hold the stack items
-import java.util.Collections;                                      // Collections.reverse(...)
-import java.util.Scanner;                                          // keyboard input
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
 
     /**
      * Custom Stack Implementation for Tutorial
      * Demonstrates all stack operations with a maximum size of 10
      */
-    class CustomStack<T> {                                         // generic class: T is filled in when used, e.g. CustomStack<Integer>
-        private ArrayList<T> items;                                // the stored elements; last index = TOP of the stack
-        private int maxSize;                                       // capacity limit
+    class CustomStack<T> {                                     // generic: T is chosen when used, e.g. CustomStack<Integer>
+        private ArrayList<T> items;                            // last index = top of the stack
+        private int maxSize;
 
         /**
          * Constructor - Initialize stack with maximum size of 10
          */
         public CustomStack() {
-            this.items = new ArrayList<>();                        // start empty
-            this.maxSize = 10;                                     // default capacity
+            this.items = new ArrayList<>();
+            this.maxSize = 10;
         }
 
         /**
          * Constructor with custom max size
          */
-        public CustomStack(int maxSize) {                          // OVERLOADED constructor (different parameters)
+        public CustomStack(int maxSize) {                      // overloaded constructor
             this.items = new ArrayList<>();
-            this.maxSize = maxSize;                                // capacity chosen by the caller
+            this.maxSize = maxSize;
         }
 
         /**
          * Push operation - Add element to top of stack
          * @param item The item to be added
          * @return true if successful, false if stack is full
-         * Time: O(1) amortized.
          */
         public boolean push(T item) {
-            if (isFull()) {                                        // edge case: no room left
+            if (isFull()) {
                 System.out.println("Stack Overflow! Cannot push " + item + ". Stack is full.");
-                return false;                                      // push refused
+                return false;
             }
 
-            items.add(item);                                       // add to the END of the list = new top
+            items.add(item);                                   // end of the list = new top
             System.out.println("Pushed " + item + " to stack. Stack size: " + size());
             return true;
         }
@@ -75,23 +56,22 @@ import java.util.Scanner;                                          // keyboard i
         /**
          * Pop operation - Remove and return top element
          * @return the top element, or null if stack is empty
-         * Time: O(1) (removing the last element of an ArrayList shifts nothing).
+         // Time: O(1); removing the last element shifts nothing.
          */
         public T pop() {
-            if (isEmpty()) {                                       // edge case: nothing to remove
+            if (isEmpty()) {
                 System.out.println("Stack Underflow! Cannot pop from empty stack.");
                 return null;
             }
 
-            T item = items.remove(items.size() - 1);               // remove the LAST element (the top) and keep it
+            T item = items.remove(items.size() - 1);           // remove the last element (the top)
             System.out.println("Popped " + item + " from stack. Stack size: " + size());
-            return item;                                           // give the removed item back
+            return item;
         }
 
         /**
          * Peek operation - Return top element without removing it
          * @return the top element, or null if stack is empty
-         * Time: O(1).
          */
         public T peek() {
             if (isEmpty()) {
@@ -99,7 +79,7 @@ import java.util.Scanner;                                          // keyboard i
                 return null;
             }
 
-            T topItem = items.get(items.size() - 1);               // read the last element, do NOT remove it
+            T topItem = items.get(items.size() - 1);
             System.out.println("Top element is: " + topItem);
             return topItem;
         }
@@ -109,7 +89,7 @@ import java.util.Scanner;                                          // keyboard i
          * @return true if empty, false otherwise
          */
         public boolean isEmpty() {
-            return items.size() == 0;                              // no items
+            return items.size() == 0;
         }
 
         /**
@@ -117,7 +97,7 @@ import java.util.Scanner;                                          // keyboard i
          * @return true if full, false otherwise
          */
         public boolean isFull() {
-            return items.size() >= maxSize;                        // reached the capacity
+            return items.size() >= maxSize;
         }
 
         /**
@@ -138,15 +118,14 @@ import java.util.Scanner;                                          // keyboard i
 
         /**
          * Display current contents of stack
-         * Time: O(n) - copies and reverses the list.
          */
         public void display() {
             if (isEmpty()) {
                 System.out.println("Stack is empty: []");
             } else {
                 // Create a copy and reverse it to show top-to-bottom order
-                ArrayList<T> displayItems = new ArrayList<>(items); // copy so the real stack is not changed
-                Collections.reverse(displayItems);                 // last (top) element now comes first
+                ArrayList<T> displayItems = new ArrayList<>(items);  // copy, so the real stack is unchanged
+                Collections.reverse(displayItems);             // top comes first
                 System.out.println("Stack contents (top to bottom): " + displayItems);
                 System.out.println("Stack size: " + size() + "/" + maxSize);
             }
@@ -156,7 +135,7 @@ import java.util.Scanner;                                          // keyboard i
          * Clear all elements from stack
          */
         public void clear() {
-            items.clear();                                         // remove everything
+            items.clear();
             System.out.println("Stack cleared!");
         }
 
@@ -164,9 +143,9 @@ import java.util.Scanner;                                          // keyboard i
          * Get all items as array (for advanced operations)
          * @return array representation of stack
          */
-        @SuppressWarnings("unchecked")                             // hide the warning about the (T[]) cast
+        @SuppressWarnings("unchecked")
         public T[] toArray() {
-            return (T[]) items.toArray();                          // copy into a plain array (bottom to top)
+            return (T[]) items.toArray();
         }
     }
 
@@ -183,44 +162,44 @@ import java.util.Scanner;                                          // keyboard i
             System.out.println("Stack follows LIFO (Last In, First Out) principle\n");
 
             // Create a new stack
-            CustomStack<Integer> stack = new CustomStack<>(10);    // capacity 10, holds Integer objects
+            CustomStack<Integer> stack = new CustomStack<>(10);
             System.out.println("1. Created a new stack with maximum size 10");
-            stack.display();                                       // "Stack is empty: []"
+            stack.display();
             System.out.println();
 
             // Test push operation
             System.out.println("2. PUSH Operation - Adding elements to stack:");
             int[] testItems = {10, 20, 30, 40, 50};
             for (int item : testItems) {
-                stack.push(item);                                  // int is auto-boxed to Integer
+                stack.push(item);                              // int is auto-boxed to Integer
             }
-            stack.display();                                       // [50, 40, 30, 20, 10] top to bottom
+            stack.display();                                   // [50, 40, 30, 20, 10], top first
             System.out.println();
 
             // Test peek operation
             System.out.println("3. PEEK Operation - Looking at top element without removing:");
-            stack.peek();                                          // shows 50
+            stack.peek();
             stack.display(); // Stack remains unchanged
             System.out.println();
 
             // Test pop operation
             System.out.println("4. POP Operation - Removing elements from stack:");
             for (int i = 0; i < 3; i++) {
-                stack.pop();                                       // removes 50, then 40, then 30
+                stack.pop();
             }
-            stack.display();                                       // [20, 10]
+            stack.display();
             System.out.println();
 
             // Test stack full condition
             System.out.println("5. Testing STACK OVERFLOW (trying to exceed max size):");
             int[] itemsToFill = {60, 70, 80, 90, 100, 110, 120, 130};
             for (int item : itemsToFill) {
-                stack.push(item);                                  // 2 + 8 = 10 items -> now full
+                stack.push(item);                              // now full: 10 items
             }
             stack.display();
 
             // Try to add one more (should fail)
-            stack.push(999);                                       // prints "Stack Overflow!"
+            stack.push(999);                                   // prints "Stack Overflow!"
             System.out.println();
 
             // Test stack empty condition
@@ -234,9 +213,9 @@ import java.util.Scanner;                                          // keyboard i
             System.out.println("7. Testing utility methods:");
             stack.push(100);
             stack.push(200);
-            System.out.println("Is stack empty? " + stack.isEmpty()); // false
-            System.out.println("Is stack full? " + stack.isFull());   // false
-            System.out.println("Current stack size: " + stack.size()); // 2
+            System.out.println("Is stack empty? " + stack.isEmpty());
+            System.out.println("Is stack full? " + stack.isFull());
+            System.out.println("Current stack size: " + stack.size());
             stack.display();
         }
 
@@ -245,11 +224,11 @@ import java.util.Scanner;                                          // keyboard i
          */
         public static void interactiveDemo() {
             System.out.println("\n=== INTERACTIVE STACK DEMO ===");
-            CustomStack<String> stack = new CustomStack<>(10);     // stack of Strings
-            Scanner scanner = new Scanner(System.in);          // reads what the user types
+            CustomStack<String> stack = new CustomStack<>(10);
+            Scanner scanner = new Scanner(System.in);
 
-            while (true) {                                         // repeat until the user picks 9 (return)
-                System.out.println("\nChoose an operation:");  // print the menu every time around the loop
+            while (true) {
+                System.out.println("\nChoose an operation:");
                 System.out.println("1. Push");
                 System.out.println("2. Pop");
                 System.out.println("3. Peek");
@@ -262,53 +241,53 @@ import java.util.Scanner;                                          // keyboard i
 
                 try {
                     System.out.print("Enter your choice (1-9): ");
-                    int choice = scanner.nextInt();                // read the menu number
+                    int choice = scanner.nextInt();
                     scanner.nextLine(); // Consume newline
 
-                    switch (choice) {                          // run the operation for the chosen number
-                        case 1:                                // 1 = push the typed text
+                    switch (choice) {
+                        case 1:
                             System.out.print("Enter item to push: ");
-                            String item = scanner.nextLine();      // whole line, can contain spaces
-                            stack.push(item);                  // add it on top (prints overflow if full)
+                            String item = scanner.nextLine();  // whole line, spaces allowed
+                            stack.push(item);
                             break;
 
-                        case 2:                                // 2 = pop: remove the top item
+                        case 2:
                             stack.pop();
                             break;
 
-                        case 3:                                // 3 = peek: show the top item, keep it
+                        case 3:
                             stack.peek();
                             break;
 
-                        case 4:                                // 4 = print the whole stack
+                        case 4:
                             stack.display();
                             break;
 
-                        case 5:                                // 5 = empty?
+                        case 5:
                             System.out.println("Stack is empty: " + stack.isEmpty());
                             break;
 
-                        case 6:                                // 6 = full?
+                        case 6:
                             System.out.println("Stack is full: " + stack.isFull());
                             break;
 
-                        case 7:                                // 7 = how many items / capacity
+                        case 7:
                             System.out.println("Stack size: " + stack.size() + "/" + stack.getMaxSize());
                             break;
 
-                        case 8:                                // 8 = remove everything
+                        case 8:
                             stack.clear();
                             break;
 
-                        case 9:                                // 9 = quit the menu
+                        case 9:
                             System.out.println("Exiting interactive demo...");
-                            return;                                // leave the method (and the loop)
+                            return;
 
                         default:
                             System.out.println("Invalid choice. Please enter 1-9.");
                     }
 
-                } catch (Exception e) {                            // e.g. user typed letters instead of a number
+                } catch (Exception e) {                        // e.g. letters instead of a number
                     System.out.println("Error: Invalid input. Please enter a valid number.");
                     scanner.nextLine(); // Clear invalid input
                 }
@@ -323,27 +302,27 @@ import java.util.Scanner;                                          // keyboard i
 
             // String stack
             System.out.println("1. String Stack:");
-            CustomStack<String> stringStack = new CustomStack<>(5); // T = String
+            CustomStack<String> stringStack = new CustomStack<>(5);
             stringStack.push("Hello");
             stringStack.push("World");
             stringStack.push("Java");
-            stringStack.display();                                 // [Java, World, Hello]
+            stringStack.display();
 
             // Character stack
             System.out.println("\n2. Character Stack:");
-            CustomStack<Character> charStack = new CustomStack<>(5); // T = Character
+            CustomStack<Character> charStack = new CustomStack<>(5);
             charStack.push('A');
             charStack.push('B');
             charStack.push('C');
-            charStack.display();                                   // [C, B, A]
+            charStack.display();
 
             // Double stack
             System.out.println("\n3. Double Stack:");
-            CustomStack<Double> doubleStack = new CustomStack<>(5); // T = Double
+            CustomStack<Double> doubleStack = new CustomStack<>(5);
             doubleStack.push(3.14);
             doubleStack.push(2.71);
             doubleStack.push(1.41);
-            doubleStack.display();                                 // [1.41, 2.71, 3.14]
+            doubleStack.display();
         }
 
         /**
@@ -353,11 +332,11 @@ import java.util.Scanner;                                          // keyboard i
             System.out.println("\n=== PRACTICAL EXAMPLE: BALANCED PARENTHESES ===");
 
             String[] testExpressions = {
-                    "(())",                                        // balanced
-                    "(()",                                         // NOT balanced (one '(' left over)
-                    "())",                                         // NOT balanced (')' with nothing to match)
-                    "(()())",                                      // balanced
-                    "((()))"                                       // balanced
+                    "(())",
+                    "(()",                                     // not balanced: a '(' is left over
+                    "())",                                     // not balanced: a ')' with nothing to match
+                    "(()())",
+                    "((()))"
             };
 
             for (String expr : testExpressions) {
@@ -371,16 +350,16 @@ import java.util.Scanner;                                          // keyboard i
          * Each '(' is pushed; each ')' pops its matching '('. Time: O(n) for n characters.
          */
         private static boolean checkBalancedParentheses(String expression) {
-            CustomStack<Character> stack = new CustomStack<>(expression.length()); // can never need more room than the length
+            CustomStack<Character> stack = new CustomStack<>(expression.length());  // never needs more room than the length
 
-            for (char c : expression.toCharArray()) {              // look at each character
+            for (char c : expression.toCharArray()) {
                 if (c == '(') {
-                    stack.push(c);                                 // remember an unmatched opening
+                    stack.push(c);
                 } else if (c == ')') {
                     if (stack.isEmpty()) {
                         return false; // More closing than opening
                     }
-                    stack.pop();                                   // match it with the most recent '('
+                    stack.pop();                               // match the most recent '('
                 }
             }
 
@@ -402,13 +381,13 @@ import java.util.Scanner;                                          // keyboard i
 
             // Ask if user wants interactive demo
             System.out.print("\nWould you like to try the interactive demo? (y/n): ");
-            String response = scanner.nextLine().toLowerCase();    // "Y" -> "y"
+            String response = scanner.nextLine().toLowerCase();
 
-            if (response.equals("y") || response.equals("yes")) {  // only run the menu if the user said yes
+            if (response.equals("y") || response.equals("yes")) {
                 interactiveDemo();
             }
 
-            System.out.println("\nTutorial complete! 🎉");      // summary printed at the very end
+            System.out.println("\nTutorial complete! 🎉");
             System.out.println("You've learned all the essential stack operations:");
             System.out.println("- push(): Add elements to stack");
             System.out.println("- pop(): Remove elements from stack");
@@ -419,6 +398,6 @@ import java.util.Scanner;                                          // keyboard i
             System.out.println("- display(): Show stack contents");
             System.out.println("- clear(): Remove all elements");
 
-            scanner.close();                                   // done reading input
+            scanner.close();
         }
     }

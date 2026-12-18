@@ -1,64 +1,53 @@
 /*
- * ============================================================================
- *  StackList.java  (package Main)  -  A STACK of Strings built on an ArrayList
- * ============================================================================
- *  STACK = LIFO (Last In, First Out). The END of the ArrayList is the TOP.
- *    push  -> a.add(item)               adds at the end          O(1) amortized
- *    pop   -> a.remove(a.size() - 1)    removes the last item    O(1)
- *    peek  -> a.get(a.size() - 1)       reads the last item      O(1)
- *  Using the END as the top is important: removing from the FRONT (index 0)
- *  would shift every element and cost O(n).
+ * StackList - a stack of Strings built on an ArrayList. The END of the list is the top,
+ * so push (add), pop (remove last) and peek (get last) are all O(1); using the front would cost O(n).
+ * Unlike StackInt (Lab05) it never gets full, because an ArrayList grows by itself.
+ * No main() here: run Lab08.
  *
- *  Compared with StackInt (Lab05, fixed int[256]): an ArrayList grows by
- *  itself, so this stack never gets "full".
- *
- *  EMPTY STACK: pop() and peek() return the String "Empty" instead of
- *  throwing IndexOutOfBoundsException.
- *
- *  TERMINAL (from the CSC-20 folder):
- *    cd "Mamoun-Phillips/1 - Labs/ArrayList-Backed String Stack - Lab08"
- *    javac -d out src/Main/*.java
- *    java -cp out Main.Lab08
- * ============================================================================
+ * Run (from the CSC-20 folder):
+ *   cd "Mamoun-Phillips/1 - Labs/ArrayList-Backed String Stack - Lab08"
+ *   javac -d out src/Main/*.java
+ *   java -cp out Main.Lab08
  */
-package Main;                                             // same package as Lab08
 
-import java.util.ArrayList;                               // resizable array from the Java library
+package Main;
+
+import java.util.ArrayList;                                    // a resizable array
 
 public class StackList{
 	// Fields
 	private ArrayList<String> a;		// Declared object
 
 	// Constructor
-	public StackList(){                                   // runs on "new StackList()"
-		a = new ArrayList<String>();                      // create the empty list object
+	public StackList(){
+		a = new ArrayList<String>();
 	}
 
 	// Methods
 	// Put item on top of the stack (end of the list).
 	public void push(String item){
-		a.add(item);                                      // append to the end
+		a.add(item);
 	}
 
 	// Remove and return the top item, or "Empty".
 	public String pop(){
-		if(a.isEmpty()) {                                 // EDGE CASE: nothing to pop
+		if(a.isEmpty()) {                                            // nothing to pop
 			return "Empty";
 		}
-		return a.remove(a.size() - 1);                    // remove(index) returns the removed element
+		return a.remove(a.size() - 1);                               // removes and returns the last item
 	}
 
 	// Return the top item without removing it, or "Empty".
 	public String peek(){
-		if(a.isEmpty()) {                                 // EDGE CASE: nothing to look at
+		if(a.isEmpty()) {                                            // nothing to look at
 			return "Empty";
 		}
-		return a.get(a.size() - 1);                       // last index = size - 1
+		return a.get(a.size() - 1);                                  // last index = size - 1
 	}
 
 	// true when the stack has no items.
 	public boolean isEmpty(){
-		return a.isEmpty();                               // delegate to ArrayList
+		return a.isEmpty();
 	}
 
 	// Number of items on the stack.
@@ -68,6 +57,6 @@ public class StackList{
 
 	// Remove every item.
 	public void clear(){
-		a.clear();                                        // ArrayList.clear() empties the list
+		a.clear();
 	}
 }
