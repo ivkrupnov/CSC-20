@@ -29,7 +29,8 @@ Implement the interface you created into a Class that represents some card game.
 | File | What it does |
 | --- | --- |
 | [`Main2/Card.java`](src/Main2/Card.java) | One playing card: a suit and a number (Ace = 1, Jack = 11, Queen = 12, King = 13). No main() here: run Lab05. |
-| [`Main2/Lab05.java`](src/Main2/Lab05.java) | Lab Practice 5: Deck implements the card-deck interface (stack, shuffle, draw, drawMultiple); main() builds the deck, shuffles it and draws from it. |
+| [`Main2/HigherOrLower.java`](src/Main2/HigherOrLower.java) | The card game for Lab Practice 5. It implements the deck interface with an array of 52 Cards (index 0 = top): draw() takes the top card and moves it to the bottom, so the deck never runs out. play() shows a card and you guess if the next one is higher or lower. No main() here: run Lab05. |
+| [`Main2/Lab05.java`](src/Main2/Lab05.java) | Lab Practice 5: an interface for a deck of cards (stack, shuffle, draw, drawMultiple), implemented by HigherOrLower, a card game. main() tests each method, then lets you play: guess whether the next card is higher or lower than the one showing. |
 
 <!-- vscode-run:start -->
 ## Run

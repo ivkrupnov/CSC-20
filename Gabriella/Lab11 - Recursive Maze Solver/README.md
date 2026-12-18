@@ -38,4 +38,18 @@ There may be additional functionality required to run the maze properly.
 
 ## Code
 
-Not added yet.
+| File | What it does |
+| --- | --- |
+| [`Main21/MazeSolver.java`](src/Main21/MazeSolver.java) | Lab Practice 11: solves the 10x10 maze in maze.png with recursion and backtracking. Walls are -1 and open squares 0; the start is [1,1] and the exit [8,8] ([row, column]). From each square it tries East, South, West, North, marks the square it leaves as -1 so it never walks there again, and steps back when it hits a dead end. Prints every step, the path as letters (E, S, W, N) and the maze with the path drawn on it. |
+
+<!-- vscode-run:start -->
+## Run
+
+Open the **CSC-20** folder in VS Code, open a file that has `main`, and click **Run** above it. Or in the terminal, from the CSC-20 folder:
+
+```sh
+cd "Gabriella/Lab11 - Recursive Maze Solver"
+javac -d out $(find src -name "*.java")
+java -cp out Main21.MazeSolver
+```
+<!-- vscode-run:end -->

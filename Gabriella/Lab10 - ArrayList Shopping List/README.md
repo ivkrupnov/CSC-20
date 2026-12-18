@@ -26,4 +26,20 @@ You should create a **Driver** class that utilizes and tests each of the created
 
 ## Code
 
-Not added yet.
+| File | What it does |
+| --- | --- |
+| [`Main20/Driver.java`](src/Main20/Driver.java) | Lab Practice 10: tests every ShoppingList method (both addItem versions, display, remove, removeQuantity, totalPrice, sortID) and shows that a negative quantity or price is refused. |
+| [`Main20/Item.java`](src/Main20/Item.java) | Lab Practice 10: one item on a shopping list: name, quantity, price and id, with getters, setters and toString(). Quantity and price can never be negative. No main() here: run Driver. |
+| [`Main20/ShoppingList.java`](src/Main20/ShoppingList.java) | Lab Practice 10: an ArrayList of Items with addItem (two versions), display (in id order), remove, removeQuantity, totalPrice and sortID, plus find(). No main() here: run Driver. |
+
+<!-- vscode-run:start -->
+## Run
+
+Open the **CSC-20** folder in VS Code, open a file that has `main`, and click **Run** above it. Or in the terminal, from the CSC-20 folder:
+
+```sh
+cd "Gabriella/Lab10 - ArrayList Shopping List"
+javac -d out $(find src -name "*.java")
+java -cp out Main20.Driver
+```
+<!-- vscode-run:end -->

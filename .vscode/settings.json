@@ -59,7 +59,13 @@
     "Gabriella/Lab04 - Interfaces ChangingArrays and Tokenizer/src",
     "Gabriella/Lab05 - Deck of Cards Interface/src",
     "Gabriella/Lab06 - Stack Adventure Game/src",
-    "Gabriella/Lab07 - Browser History with Stacks/src"
+    "Gabriella/Lab07 - Browser History with Stacks/src",
+    "Gabriella/Lab08 - Recursion and Big-O/src",
+    "Gabriella/Lab09 - Searching and Sorting the Class Scheduler/src",
+    "Gabriella/Lab10 - ArrayList Shopping List/src",
+    "Gabriella/Lab11 - Recursive Maze Solver/src",
+    "Gabriella/Lab13 - Iterators/src",
+    "Gabriella/Lab14 - Final Practice - OOP Battle Game/src"
   ],
 
   // These folders carry their own Eclipse / Maven project files. Skipping them keeps all the code

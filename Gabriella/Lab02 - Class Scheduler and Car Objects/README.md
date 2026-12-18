@@ -36,6 +36,7 @@ Ex. When the user drives the car, the car's mileage should go up.
 | [`Main1/PointMain.java`](src/Main1/PointMain.java) | "Lab2 Practice" version: tests quadrant() and flip() on five points; the expected output is in the file's comment. |
 | [`Main10/ClockTime.java`](src/Main10/ClockTime.java) | Building Java Programs chapter 8 exercise: an hour:minute AM/PM time. advance(minutes) moves it forward and prints it, e.g. 6:27 PM + 1 -> 6:28 PM, and wraps past midnight. |
 | [`Main11/CheckPoint.java`](src/Main11/CheckPoint.java) | Checkpoint practice on int arrays (another version of Main3/Lab02.java): hasDifference (do two values differ by d?), countPairs (how many pairs MULTIPLY to the target) and closestPair (smallest gap between any two values). |
+| [`Main13/Truck.java`](src/Main13/Truck.java) | Lab Practice 2, Option 2: a car of one type (a pickup truck) you can drive from a Scanner menu. Driving adds to the mileage and burns fuel (more with cargo), refueling fills the tank, and the truck refuses to drive farther than its fuel allows. |
 | [`Main3/Lab02.java`](src/Main3/Lab02.java) | Checkpoint practice on int arrays: hasDifference (do two values differ by d?), countPairs (how many pairs MULTIPLY to the target) and closestPair (smallest gap between any two values). Same methods as Main11/CheckPoint.java. |
 | [`Main4/Hotel.java`](src/Main4/Hotel.java) | A hotel that keeps a list of Room objects (floor, number, type, availability). checkIn(type) gives out the first free room of that type, checkOut(number) frees it again, and countAvailable(type) counts the free rooms. main() adds 18 rooms and tries a few check-ins. |
 | [`Main4/Point.java`](src/Main4/Point.java) | Building Java Programs chapter 8 lab: an (x, y) point with distanceFromOrigin, distance, translate and toString. No main() here: run PointClient. |
@@ -64,6 +65,7 @@ java -cp out Main1.PointClient
 java -cp out Main1.PointMain
 java -cp out Main10.ClockTime
 java -cp out Main11.CheckPoint
+java -cp out Main13.Truck
 java -cp out Main3.Lab02
 java -cp out Main4.Hotel
 java -cp out Main4.PointClient

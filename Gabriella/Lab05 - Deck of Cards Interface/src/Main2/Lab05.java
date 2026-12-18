@@ -1,6 +1,7 @@
 /*
- * Lab05 - Lab Practice 5: Deck implements the card-deck interface (stack, shuffle, draw,
- * drawMultiple); main() builds the deck, shuffles it and draws from it.
+ * Lab05 - Lab Practice 5: an interface for a deck of cards (stack, shuffle, draw, drawMultiple),
+ * implemented by HigherOrLower, a card game. main() tests each method, then lets you play:
+ * guess whether the next card is higher or lower than the one showing.
  *
  * Run (from the CSC-20 folder):
  *   cd "Gabriella/Lab05 - Deck of Cards Interface"
@@ -9,29 +10,30 @@
  */
 package Main2;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
+import java.util.Scanner;
 
 public class Lab05 {
 	public static void main(String[] args) {
 		
 		// 1. Build the 52-card deck
-		Deck deck = new Deck();
+		HigherOrLower deck = new HigherOrLower();
 		deck.stack();
         System.out.println("--- Deck Created ---");
-        System.out.println("Starting deck size: " + deck.getSize() + " cards.\n");
+        System.out.println("Starting deck size: " + deck.getSize() + " cards.");
+        System.out.println("Top card: " + deck.peek() + "\n");          // Ace of Hearts (not shuffled yet)
         
         // 2. Shuffle the deck
         System.out.println("Shuffling the deck...");
         deck.shuffle();
         System.out.println();
 
-        // 3. Test drawing a single card
+        // 3. Test drawing a single card: it comes off the top and goes to the bottom
         System.out.println("--- Testing Single Draw ---");
         Card singleCard = deck.draw();
-        System.out.println("Card drawn: " + singleCard.getCard());
-        System.out.println("Cards remaining: " + deck.getSize() + "\n");
+        System.out.println("Card drawn: " + singleCard);
+        System.out.println("Bottom card is now: " + deck.bottom());     // the same card
+        System.out.println("Cards in deck: " + deck.getSize() + "\n");  // still 52
 
         // 4. Test drawing multiple cards (returns Card[])
         System.out.println("--- Testing Multiple Draws ---");
@@ -42,21 +44,22 @@ public class Lab05 {
         
         // Print the array contents nicely using Arrays.toString()
         System.out.println("Player's Hand: " + Arrays.toString(playerHand));
-        System.out.println("Cards remaining in deck: " + deck.getSize() + "\n");
+        System.out.println("Bottom card is now: " + deck.bottom() + " (the last card of the hand)\n");
         
-        // 5. Test safety guard (Trying to draw more cards than remaining)
-        System.out.println("--- Testing Edge Case (Empty Deck Guard) ---");
-        System.out.println("Attempting to draw 60 cards from a " + deck.getSize() + "-card deck...");
-        Card[] dynamicHand = deck.drawMultiple(60);
-        System.out.println("Actual array size returned: " + dynamicHand.length);
-        System.out.println("Cards left in deck now: " + deck.getSize());
-		
-		
+        // 5. Test the guard: asking for more cards than the deck has
+        System.out.println("--- Testing Edge Case (more cards than the deck) ---");
+        Card[] bigHand = deck.drawMultiple(60);
+        System.out.println("Asked for 60, got " + bigHand.length + " (one of each card)\n");
+
+        // 6. Play the game
+        Scanner input = new Scanner(System.in);
+        deck.play(input);
+        input.close();
 	}
 
 }
 
-// What any deck of cards must be able to do; Deck writes each method.
+// What any deck of cards must be able to do; HigherOrLower writes each method.
 interface Methods {
 	
 	void shuffle();
@@ -66,79 +69,4 @@ interface Methods {
 	Card[] drawMultiple(int num);
 
 	void stack();
-}
-
-class Deck implements Methods {
-	
-	private ArrayList<Card> cards;      // the top of the deck is the end of the list
-	
-	public Deck() { 
-		cards = new ArrayList<>(); 
-	}
-	
-	// Random order.
-	@Override
-	public void shuffle() {
-		Collections.shuffle(cards);
-		
-	}
-
-	// Takes the top card off the deck; null if the deck is empty.
-	@Override
-	public Card draw() {
-		
-		if (cards.isEmpty()) {
-            return null; 
-        }
-		
-		return cards.remove(cards.size() - 1);
-	}
-
-	// Takes num cards, or every card left if there are fewer.
-	@Override
-	public Card[] drawMultiple(int num) {
-		
-		int drawCount = Math.min(num, cards.size());   // never more than the deck has
-		Card[] hand = new Card[drawCount];
-		for(int i = 0; i < drawCount; i ++) {
-			hand[i] = cards.remove(cards.size() - 1);
-			
-		}
-		return hand;
-	}
-
-	// Fills the deck in order: 13 cards (Ace to King) for each of the 4 suits.
-	@Override
-	public void stack() {
-		
-		String suit = "";
-		
-		for(int i = 0; i < 4; i++) {               // i picks the suit
-			for(int k = 0; k < 13; k++) {
-				switch (i) {
-					case 0:
-						suit = "Heart";
-						break;
-					case 1:
-						suit = "Spade";
-						break;
-					case 2:
-						suit = "Club";
-						break;
-					case 3:
-						suit = "Diamond";
-						break;
-				}
-				
-				Card card = new Card(suit, k + 1);     // k is 0..12, the card number 1..13
-				cards.add(card);
-			}
-		}
-		
-	}
-	
-	public int getSize() {
-        return cards.size();
-    }
-	
 }

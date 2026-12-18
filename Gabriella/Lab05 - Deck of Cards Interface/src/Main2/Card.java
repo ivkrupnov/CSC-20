@@ -23,9 +23,24 @@ public class Card {
 		return suit + " " + number;     // e.g. "Spade 12"
 	}
 
-	// Used when a Card is printed, e.g. inside Arrays.toString(hand) (before this it printed Main2.Card@1b6d3586).
-	public String toString() {
-		return getCard();
+	public String getSuit() {
+		return suit;
 	}
-	
+
+	public int getNumber() {
+		return number;
+	}
+
+	// Used when a Card is printed: "Queen of Spades", "7 of Hearts".
+	public String toString() {
+		String name;
+		switch (number) {
+			case 1:  name = "Ace"; break;
+			case 11: name = "Jack"; break;
+			case 12: name = "Queen"; break;
+			case 13: name = "King"; break;
+			default: name = "" + number;
+		}
+		return name + " of " + suit + "s";
+	}
 }
