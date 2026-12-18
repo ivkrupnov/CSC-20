@@ -3,7 +3,7 @@
 ## Resources
 
 - [Building Java Programs lab: Chapter 13, Searching and Sorting](https://www.buildingjavaprograms.com/labs/6ed/ch13-searching-sorting.html)
-- Builds on the Class Scheduler from [Lab Practice 2](../Class%20Scheduler%20and%20Car%20Objects%20-%20Lab02/)
+- Builds on the Class Scheduler from [Lab Practice 2](../Lab02%20-%20Class%20Scheduler%20and%20Car%20Objects/)
 
 ## Instructions
 
