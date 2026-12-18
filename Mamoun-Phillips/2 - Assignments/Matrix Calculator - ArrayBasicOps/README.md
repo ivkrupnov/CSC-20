@@ -1,6 +1,10 @@
-# ArrayBasicOps - Matrix Calculator
+# Matrix Calculator - ArrayBasicOps
 
-Build a Swing calculator for numerical and string matrices.
+A Swing calculator for numerical and string matrices (merged here from the CSC20-Matrix-Calculator repo; also an Eclipse project). Its three tabs:
+
+- **Numerical Matrix:** addition, subtraction, element-wise multiplication and standard matrix multiplication.
+- **String Matrix:** combines the matching words of two word grids, using the word library.
+- **Word Library:** built-in word combinations (stored in a HashMap); add your own in the window.
 
 <!-- vscode-run:start -->
 ## Run

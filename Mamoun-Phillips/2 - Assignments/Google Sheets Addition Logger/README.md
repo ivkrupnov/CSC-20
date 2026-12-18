@@ -1,10 +1,21 @@
 # Google Sheets Addition Logger
 
-This [Flask application](app.py) adds two numbers, spells out the result, and appends the calculation to Google Sheets. Each row includes the time, date, inputs, result, result in words, and client IP address.
+A [Flask web page](app.py) that adds two numbers, writes the result in words (60 -> "Sixty"), and appends the calculation to a Google Sheet, logging in with a Google Cloud service account. Each row has the time, date, both numbers, the result, the result in words, and the client IP. The math uses `Decimal`, and times are Pacific (`America/Los_Angeles`).
 
-Copy [.env.example](.env.example) to `.env` and set the spreadsheet ID, worksheet name, and path to the service account credentials. Give the service account editor access to the sheet. Keep `.env` and the credentials file local.
+[Course handout](Python%20Application_%20Google%20Sheets%20Addition%20Logger.pdf) · [Submission PDF](docs/CSC20_Google_Sheets_Addition_Logger_Submission.pdf) · Screenshots: [the app](docs/screenshots/application.png), [the spreadsheet](docs/screenshots/spreadsheet.png)
 
-[Course handout](Python%20Application_%20Google%20Sheets%20Addition%20Logger.pdf) · [Original repository and setup guide](https://github.com/ivkrupnov/csc20-google-sheets-addition-logger)
+## One-time Google setup
+
+1. Create a Google Cloud service account and enable the Google Sheets API for its project.
+2. Download a JSON key for that service account and save it in this folder as `credentials.json`.
+3. Create or choose a Google spreadsheet and share it with the service account's email address as an **Editor**.
+4. Copy `.env.example` to `.env` and put the ID from the spreadsheet's URL in `SPREADSHEET_ID`.
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `SPREADSHEET_ID` | Spreadsheet ID from its URL | required |
+| `WORKSHEET_NAME` | Worksheet (tab) name; created if missing | `Addition Log` |
+| `GOOGLE_APPLICATION_CREDENTIALS` | Path to the service-account JSON key | `credentials.json` |
 
 <!-- vscode-run:start -->
 ## Run

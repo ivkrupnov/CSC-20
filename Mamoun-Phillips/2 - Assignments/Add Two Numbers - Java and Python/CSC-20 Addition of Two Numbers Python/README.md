@@ -3,6 +3,7 @@
 - [`addition.py`](addition.py): console calculator. Type two whole numbers, then `add`, `subtract`, `multiply` or `divide`.
 - [`additionGUI.py`](additionGUI.py): the same calculator in a Tkinter window. It reuses the functions in `addition.py`.
 - [`app.py`](app.py): Flask web service. `/add` returns the sum of `num1` and `num2` as JSON (GET or POST).
+- [`app_webpage.py`](app_webpage.py): the older Flask version with a calculator page at `/calculator` ([`templates/index.html`](templates/index.html)) and a JSON API at `/api/add`. Same port as `app.py`, so run one at a time.
 
 <!-- vscode-run:start -->
 ## Run
@@ -15,6 +16,7 @@ cd "Mamoun-Phillips/2 - Assignments/Add Two Numbers - Java and Python/CSC-20 Add
 python addition.py
 python additionGUI.py
 python app.py
+python app_webpage.py
 ```
 
 Test `app.py` from a second terminal: `curl "http://127.0.0.1:5000/add?num1=10&num2=20"`. Tkinter on Homebrew Python needs `brew install python-tk` once. One-time `.venv` setup, from the CSC-20 folder:

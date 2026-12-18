@@ -1,6 +1,6 @@
 # Tree Traversal important for Exam
 
-This [Week 8 assignment](https://github.com/ivkrupnov/CSC20-Tree-Traversal) shows how the order of visits changes when you traverse the same binary search tree three ways.
+This Week 8 assignment (merged here from the CSC20-Tree-Traversal repo; also an Eclipse project) shows how the order of visits changes when you traverse the same binary search tree three ways.
 
 ## Files
 
