@@ -29,4 +29,18 @@ Something like this isn't that complicated to do, especially once you've got a h
 
 ## Code
 
-Not added yet.
+| File | What it does |
+| --- | --- |
+| [`Main15/Exercise2.java`](src/Main15/Exercise2.java) | Building Java Programs chapter 14 (stacks and queues): stutter() doubles every value in a stack, equals() compares two stacks, and isPalindrome() checks a queue. equals() and isPalindrome() give the stack/queue back unchanged when they finish. |
+
+<!-- vscode-run:start -->
+## Run
+
+Open the **CSC-20** folder in VS Code, open a file that has `main`, and click **Run** above it. Or in the terminal, from the CSC-20 folder:
+
+```sh
+cd "Gabriella/Lab06 - Stack Adventure Game"
+javac -d out $(find src -name "*.java")
+java -cp out Main15.Exercise2
+```
+<!-- vscode-run:end -->

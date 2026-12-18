@@ -100,7 +100,7 @@
 
 | Question | Start file | What it does |
 | --- | --- | --- |
-| [Q1 - Tree Traversal Visualizer GUI with Quiz](4%20-%20Midterm%20Exam/Q1%20-%20Tree%20Traversal%20Visualizer%20GUI%20with%20Quiz/) | [`TreeTraversalVisualizer.java`](4%20-%20Midterm%20Exam/Q1%20-%20Tree%20Traversal%20Visualizer%20GUI%20with%20Quiz/src/TreeTraversalVisualizer.java) | Build a BST, step through three traversals, and try a seven-node quiz. |
+| [Q1 - Tree Traversal Visualizer GUI with Quiz](4%20-%20Midterm%20Exam/Q1%20-%20Tree%20Traversal%20Visualizer%20GUI%20with%20Quiz/) | [`TreeTraversalVisualizer.java`](4%20-%20Midterm%20Exam/Q1%20-%20Tree%20Traversal%20Visualizer%20GUI%20with%20Quiz/src/TreeTraversalVisualizer.java)<br>[`TreeTraversalVisualizer1.java`](4%20-%20Midterm%20Exam/Q1%20-%20Tree%20Traversal%20Visualizer%20GUI%20with%20Quiz/src/TreeTraversalVisualizer1.java) | Build a BST, step through three traversals, and try a seven-node quiz. |
 | [Q2 - OComplexityExamplesGUI](4%20-%20Midterm%20Exam/Q2%20-%20OComplexityExamplesGUI/) | [`ComplexityExamplesGUI.java`](4%20-%20Midterm%20Exam/Q2%20-%20OComplexityExamplesGUI/src/ComplexityExamplesGUI.java) | Compare eight loop patterns, their iteration counts and their complexity in Swing. |
 | [Q3 - SimpleNestedLoopExample](4%20-%20Midterm%20Exam/Q3%20-%20SimpleNestedLoopExample/) | [`Main.java`](4%20-%20Midterm%20Exam/Q3%20-%20SimpleNestedLoopExample/src/Main.java) | Trace `i` and `j` and count how often the inner loop runs. |
 | [Q4 - Tower of Hanoi - TOH](4%20-%20Midterm%20Exam/Q4%20-%20Tower%20of%20Hanoi%20-%20TOH/) | [`TOHPS.java`](4%20-%20Midterm%20Exam/Q4%20-%20Tower%20of%20Hanoi%20-%20TOH/src/TOHPS.java) | Print the seven moves that solve the Tower of Hanoi for three disks. |

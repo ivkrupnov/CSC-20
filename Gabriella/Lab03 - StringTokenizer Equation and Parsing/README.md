@@ -30,4 +30,20 @@ StringTokenizer st = new StringTokenizer("2+3-1*8/4", "+-*/");
 
 ## Code
 
-Not added yet.
+| File | What it does |
+| --- | --- |
+| [`main/Lab3.java`](src/main/Lab3.java) | Lab Assignment 3, part 1: reads an equation like 5 + 6 + 7 - 8 and prints its answer (10). Two StringTokenizers split it: one keeps the numbers (operators are the delimiters), the other keeps the operators (digits and spaces are the delimiters). * and / are done before + and -. |
+| [`main/PersonInfo.java`](src/main/PersonInfo.java) | Lab Assignment 3, part 2: parses text like "Name: Bob Age: 45 Hair Color: Brown Eye Color: Blue" with a StringTokenizer and stores the values in a PersonInfo object, then prints them. Press Enter at the prompt to use that example. |
+
+<!-- vscode-run:start -->
+## Run
+
+Open the **CSC-20** folder in VS Code, open a file that has `main`, and click **Run** above it. Or in the terminal, from the CSC-20 folder:
+
+```sh
+cd "Gabriella/Lab03 - StringTokenizer Equation and Parsing"
+javac -d out $(find src -name "*.java")
+java -cp out main.Lab3
+java -cp out main.PersonInfo
+```
+<!-- vscode-run:end -->

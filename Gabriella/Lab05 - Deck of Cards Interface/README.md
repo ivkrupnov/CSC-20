@@ -26,4 +26,19 @@ Implement the interface you created into a Class that represents some card game.
 
 ## Code
 
-Not added yet.
+| File | What it does |
+| --- | --- |
+| [`Main2/Card.java`](src/Main2/Card.java) | One playing card: a suit and a number (Ace = 1, Jack = 11, Queen = 12, King = 13). No main() here: run Lab05. |
+| [`Main2/Lab05.java`](src/Main2/Lab05.java) | Lab Practice 5: Deck implements the card-deck interface (stack, shuffle, draw, drawMultiple); main() builds the deck, shuffles it and draws from it. |
+
+<!-- vscode-run:start -->
+## Run
+
+Open the **CSC-20** folder in VS Code, open a file that has `main`, and click **Run** above it. Or in the terminal, from the CSC-20 folder:
+
+```sh
+cd "Gabriella/Lab05 - Deck of Cards Interface"
+javac -d out $(find src -name "*.java")
+java -cp out Main2.Lab05
+```
+<!-- vscode-run:end -->

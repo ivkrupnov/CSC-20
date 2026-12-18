@@ -50,4 +50,20 @@ Create a class that implements the above interface. It should have a String arra
 
 ## Code
 
-Not added yet.
+| File | What it does |
+| --- | --- |
+| [`Main/Practice1.java`](src/Main/Practice1.java) | Additional Lab Practice 4: a tokenizer written without StringTokenizer (setDelimiter, tokenizer, nextToken). Prints the delimiter, then Aba, rac, ada, bra and an empty line (no tokens left). |
+| [`Main12/Lab04.java`](src/Main12/Lab04.java) | Lab Practice 4: ChangingArrays implements an interface with set, remove, extend, shorten, size and get on an int array. Prints false, true, 5, -1. |
+
+<!-- vscode-run:start -->
+## Run
+
+Open the **CSC-20** folder in VS Code, open a file that has `main`, and click **Run** above it. Or in the terminal, from the CSC-20 folder:
+
+```sh
+cd "Gabriella/Lab04 - Interfaces ChangingArrays and Tokenizer"
+javac -d out $(find src -name "*.java")
+java -cp out Main.Practice1
+java -cp out Main12.Lab04
+```
+<!-- vscode-run:end -->

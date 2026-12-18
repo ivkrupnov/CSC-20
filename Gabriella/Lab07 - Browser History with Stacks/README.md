@@ -27,4 +27,18 @@ So far: History Stack, Future Stack, Current Website.
 
 ## Code
 
-Not added yet.
+| File | What it does |
+| --- | --- |
+| [`Main17/LabPractice07.java`](src/Main17/LabPractice07.java) | Lab Practice 7: a pretend web browser built on two stacks. Visit a domain (google.com, nasa.gov, csus.edu; endings like .xyz123 are rejected), go Back and Forward, show the History and Future stacks, Refresh (shows the current site and clears Future) or Delete History. |
+
+<!-- vscode-run:start -->
+## Run
+
+Open the **CSC-20** folder in VS Code, open a file that has `main`, and click **Run** above it. Or in the terminal, from the CSC-20 folder:
+
+```sh
+cd "Gabriella/Lab07 - Browser History with Stacks"
+javac -d out $(find src -name "*.java")
+java -cp out Main17.LabPractice07
+```
+<!-- vscode-run:end -->

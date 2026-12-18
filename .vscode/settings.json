@@ -51,7 +51,15 @@
     "Mamoun-Phillips/4 - Midterm Exam/Q5 - Test Stack 2 GUI/src",
     "Mamoun-Phillips/4 - Midterm Exam/Q6 - PolymorphicExample1/src",
     "Mamoun-Phillips/4 - Midterm Exam/Q7 - LinkListExample 1/src",
-    "Mamoun-Phillips/4 - Midterm Exam/Q8 - Find with Swing/src"
+    "Mamoun-Phillips/4 - Midterm Exam/Q8 - Find with Swing/src",
+    // Gabriella
+    "Gabriella/Lab01 - Arrays and Library Books/src",
+    "Gabriella/Lab02 - Class Scheduler and Car Objects/src",
+    "Gabriella/Lab03 - StringTokenizer Equation and Parsing/src",
+    "Gabriella/Lab04 - Interfaces ChangingArrays and Tokenizer/src",
+    "Gabriella/Lab05 - Deck of Cards Interface/src",
+    "Gabriella/Lab06 - Stack Adventure Game/src",
+    "Gabriella/Lab07 - Browser History with Stacks/src"
   ],
 
   // These folders carry their own Eclipse / Maven project files. Skipping them keeps all the code

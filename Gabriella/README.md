@@ -1,6 +1,6 @@
 # CSC-20 with Gabriella (lab)
 
-Lab practices 1 to 14: each folder's README has the instructions and links. Code will be added to the same folders.
+Lab practices 1 to 14: each folder's README has the instructions and links. Code from Eclipse is in each lab's `src/` folder (Labs 1-7 so far), finished and commented, with the run commands in that lab's README.
 
 | Lab | Topic |
 | --- | --- |
